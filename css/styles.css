@@ -605,7 +605,7 @@ img.fit-contain {
   gap: 0.2rem;
 }
 
-.type-specimen__sample {
+.type-specimen__sample:not(.font-khand) {
   line-height: 1;
   font-size: 3rem;
 }
@@ -982,6 +982,7 @@ img.fit-contain {
 /* Keep the footer at the bottom on short pages */
 main {
   flex: 1;
+  width: 100%; /* auto margins on a flex item would otherwise shrink it to fit its content */
 }
 
 /* ---------- Responsive ---------- */
@@ -1020,4 +1021,392 @@ main {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* ==========================================================
+   Editorial theme
+   Warm off-white page, serif text, small tracked sans labels,
+   flat full-width images with tiny captions, hairline rules.
+   ========================================================== */
+
+:root {
+  --color-primary: #2b2a28;
+  --color-accent: #2b2a28;
+  --color-text: #2b2a28;
+  --color-muted: #75726b;
+  --color-faint: #a19e96;
+  --color-border: #cfccc4;
+  --color-rule: #cfccc4;
+  --color-surface: #efeee9;
+  --color-page: #efeee9;
+
+  --serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --label-font: "Chivo", "Inter", system-ui, sans-serif;
+  --pad: clamp(1rem, 3vw, 2.75rem);
+  --wide: 1600px;
+
+  font-family: var(--serif);
+}
+
+body {
+  font-family: var(--serif);
+  line-height: 1.45;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--color-muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-text);
+}
+
+/* Small uppercase labels */
+.site-name,
+.site-nav a,
+.site-footer,
+.home-hero__label,
+.label,
+.toc__num,
+.swatch__name {
+  font-family: var(--label-font);
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Header */
+.site-header {
+  background: var(--color-page);
+  border-bottom: 0;
+}
+
+.site-header__inner {
+  max-width: var(--wide);
+  padding: 1.5rem var(--pad);
+}
+
+.site-name {
+  color: var(--color-text);
+  font-size: 0.68rem;
+}
+
+.site-name::after {
+  content: " / Graphic Designer";
+  color: var(--color-muted);
+}
+
+.site-nav ul {
+  gap: 1.25rem;
+}
+
+.site-nav a {
+  color: var(--color-text);
+  border-bottom: 1px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--color-text);
+  border-bottom-color: var(--color-text);
+}
+
+/* Footer */
+.site-footer {
+  background: none;
+  border-top: 1px solid var(--color-rule);
+  max-width: calc(var(--wide) - 2 * var(--pad));
+  width: calc(100% - 2 * var(--pad));
+  margin: 5rem auto 0;
+  padding: 1.5rem 0 2rem;
+  text-align: left;
+  color: var(--color-muted);
+}
+
+/* Headings: regular-weight serif, left aligned */
+.home-hero__name,
+.home-hero__tagline,
+.text-block__title,
+.text-block__title--page,
+.section-title,
+.sub-title,
+.featured__title,
+.project-card__title,
+.intro__title,
+.hero__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.body {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.caption,
+.home-hero small,
+.home-hero small a {
+  font-family: var(--serif);
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  color: var(--color-muted);
+}
+
+/* ---------- Home hero ---------- */
+
+.home-hero {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 1.5rem var(--pad) 0;
+  text-align: left;
+  place-items: initial;
+}
+
+.home-hero__top,
+.home-hero__bot {
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.home-hero__top { order: 2; }
+.home-hero__bot { order: 3; }
+.home-hero__mid { order: 1; display: contents; }
+
+.home-hero__name {
+  order: 0;
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
+  line-height: 1.05;
+}
+
+.home-hero__tagline {
+  order: 1;
+  margin-top: -0.75rem;
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
+  line-height: 1.05;
+  color: var(--color-muted);
+  max-width: 16em;
+}
+
+.home-hero__label {
+  color: var(--color-text);
+}
+
+.home-hero__images {
+  order: 4;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--pad);
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+.home-hero__image,
+.home-hero__image:not(:last-child) {
+  width: auto;
+  margin: 0;
+  rotate: none;
+  translate: none;
+  border-radius: 0;
+  box-shadow: none;
+  aspect-ratio: 4 / 5;
+}
+
+/* ---------- Sections (home, case studies list, about) ---------- */
+
+.home-section,
+.home-section--first {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 4rem var(--pad) 0;
+}
+
+.home-section--first {
+  padding-top: 1.5rem;
+}
+
+.text-block {
+  text-align: left;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.text-block__title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.text-block__title--page {
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
+  line-height: 1.05;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 2.5rem var(--pad);
+  justify-content: stretch;
+}
+
+.featured__slide {
+  width: auto;
+  align-items: stretch;
+  text-align: left;
+  gap: 0.4rem;
+}
+
+.featured__slide img,
+.featured__slide:nth-child(odd) img,
+.featured__slide:nth-child(even) img {
+  rotate: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: #e4e2dc;
+}
+
+.featured__slide:hover img {
+  transform: none;
+  opacity: 0.85;
+}
+
+.featured__slide img {
+  transition: opacity 0.2s ease;
+}
+
+.featured__title {
+  margin-top: 0.5rem;
+  font-size: 1.35rem;
+}
+
+.featured__slide:hover .featured__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.home-contact-block__links {
+  align-items: flex-start;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.home-contact-block__links a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+/* ---------- Case study pages ---------- */
+
+.case-study {
+  max-width: var(--wide);
+  padding: 1.5rem var(--pad) 0;
+  gap: 3.5rem;
+}
+
+.case-hero {
+  align-items: stretch;
+  text-align: left;
+  gap: 2rem;
+  padding-bottom: 0;
+}
+
+.case-hero .hero__banner {
+  rotate: none;
+  border-radius: 0;
+  box-shadow: none;
+  aspect-ratio: 16 / 7;
+}
+
+.case-hero .hero__banner .tipjar-logo {
+  width: 38%;
+}
+
+.case-hero .hero__banner--getting-there img {
+  width: 48%;
+}
+
+.case-study .section-title {
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-rule);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+
+.case-study .sub-title {
+  font-size: 1.35rem;
+  font-style: italic;
+}
+
+.case-study .card {
+  gap: 1.25rem;
+}
+
+.case-study .media img,
+.case-study .tile,
+.media img {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.compare .media img {
+  background: #f6f5f1;
+  border-color: var(--color-rule);
+}
+
+.finding img,
+.swatch,
+.logo-plate,
+.tile {
+  border-radius: 0;
+}
+
+.toc {
+  border-left: 1px solid var(--color-rule);
+}
+
+.toc a {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.05rem;
+}
+
+.toc__sub {
+  font-size: 0.85rem;
+}
+
+/* Type specimens show the projects' own fonts, not the site serif */
+.type-specimen__sample:not(.font-khand) {
+  font-family: "Inter", sans-serif;
+}
+
+.branding {
+  max-width: 900px;
+  margin-inline: 0;
+}
+
+@media (max-width: 600px) {
+  .home-hero__images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
