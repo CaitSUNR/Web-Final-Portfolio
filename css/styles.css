@@ -819,6 +819,14 @@ img.fit-contain {
   overflow-x: clip;
 }
 
+.home-section--first {
+  padding-top: clamp(3rem, 8vw, 6rem);
+}
+
+.text-block__title--page {
+  font-size: clamp(3rem, 8vw, 6.5rem);
+}
+
 .text-block {
   text-align: center;
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
