@@ -720,6 +720,17 @@ img.fit-contain {
   padding: 0 1.5rem;
 }
 
+/* ---------- About / résumé ---------- */
+
+.intro--narrow {
+  max-width: var(--column);
+  padding-inline: 1.25rem;
+}
+
+.about {
+  padding-top: 0;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 600px) {
