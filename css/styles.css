@@ -19,7 +19,7 @@
   --color-border: #d6d6d6;
   --color-rule: #e0e0e0;
   --color-surface: #ffffff;
-  --color-page: #3a64f0;
+  --color-page: #dfdfdf;
 
   /* Type scale (wireframe sizes × ~1.5 for the web) */
   --fs-title: clamp(2.5rem, 6vw, 3.5rem); /* 36px in wireframe */
