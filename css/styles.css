@@ -2581,3 +2581,13 @@ html {
 }
 
 .piece-grid--cover .piece-card img { object-fit: cover; }
+
+/* Work page: Design panel holds three cards */
+.work-cards--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 66rem;
+}
+
+@media (max-width: 900px) {
+  .work-cards--three { grid-template-columns: minmax(0, 22rem); justify-content: center; }
+}
