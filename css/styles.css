@@ -2300,10 +2300,10 @@ a:hover {
    ========================================================== */
 @media (max-width: 600px) {
 
-  /* Case study logo banners: taller box, bigger logo */
-  .case-hero .hero__banner { aspect-ratio: 4 / 3; }
-  .case-hero .hero__banner .tipjar-logo { width: 72%; }
-  .case-hero .hero__banner--getting-there img { width: 84%; }
+  /* Case study logo banners: a bit taller box and bigger logo than desktop */
+  .case-hero .hero__banner { aspect-ratio: 16 / 9; }
+  .case-hero .hero__banner .tipjar-logo { width: 50%; }
+  .case-hero .hero__banner--getting-there img { width: 60%; }
 
   /* Single full-width images (product mockups, screens, diagrams,
      personas): show the whole image at its own shape instead of
