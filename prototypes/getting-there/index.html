@@ -98,7 +98,7 @@ img{display:block}
 .stat .lnk{display:flex;align-items:center;gap:8px;padding:12px;border-radius:10px;color:#9fd6d6;font-size:16px;cursor:pointer}
 .stat .lnk:hover{background:rgba(159,214,214,.12)}
 .stat .lnk img{width:16px;height:16px}
-.acctrow{background:#004d5e;border-radius:8px;padding:15px 24px;display:grid;grid-template-columns:1fr auto;row-gap:7px;column-gap:4px;cursor:pointer;border:4px solid transparent;transition:border-color .15s}
+.acctrow{background:#004d5e;border-radius:8px;padding:15px 24px 15px 16px;display:grid;grid-template-columns:auto 1fr auto;row-gap:7px;column-gap:4px;cursor:pointer;border:4px solid transparent;transition:border-color .15s}
 .acctrow:hover{border-color:rgba(255,96,33,.5)}
 .acctrow.sel{border-color:#ff6021}
 .acctrow.err{border:2px dashed #ff3b3b}
@@ -137,6 +137,7 @@ select.bare option{background:#012d37}
 .amt{background:transparent;border:0;outline:none;width:500px}
 .amt::placeholder{color:rgba(255,248,239,.4)}
 .scr{position:relative;min-height:1024px}
+.logo-tile{flex:none;border-radius:6px;overflow:hidden;background:#fff;display:block;object-fit:contain}
 .fade{animation:fd .25s ease}
 @keyframes fd{from{opacity:0}to{opacity:1}}
 </style>
@@ -238,7 +239,7 @@ const MONTHS = {
 function dashboard() {
   if (!st.connected) return dashEmpty();
   const m = MONTHS[st.month];
-  const accts = [['em', 'SAVINGS: EMERGENCY', '$2,460.00', '3456', 'dollar.svg'], ['chk', 'CHECKING: WELLS FARGO' + (m.lowChecking ? ' · LOW BALANCE' : ''), '$386.42', '1234', 'card.svg'], ['cr', 'CREDIT: CAPITAL ONE', '$586.44 owed', '4567', 'card.svg'], ['car', 'SAVINGS: CAR FUND', money(m.saved), '2345']];
+  const accts = [['em', 'SAVINGS: EMERGENCY', '$2,460.00', '3456', 'wellsfargo.png'], ['chk', 'CHECKING: WELLS FARGO' + (m.lowChecking ? ' · LOW BALANCE' : ''), '$386.42', '1234', 'wellsfargo.png'], ['cr', 'CREDIT: CAPITAL ONE', '$586.44 owed', '4567', 'capitalone.png'], ['car', 'SAVINGS: CAR FUND', money(m.saved), '2345']];
   if (st.openAcc.__month !== st.month) { st.openAcc = { __month: st.month }; if (m.openAcct) st.openAcc[m.openAcct] = 1; if (m.open != null) st.openAcc['tip' + m.open] = 1; }
   const pct = Math.min(1, m.saved / 6000);
   return `<div class="scr fade">${header('dashboard')}
@@ -259,7 +260,7 @@ function dashboard() {
     </div>
     <div class="col" style="flex:1;gap:24px">
       <div class="col" style="gap:8px;min-height:372px">${accts.map(([k, l, bal, no, ico]) => `<div class="acc sm acct ${st.openAcc[k] ? 'open' : ''}"><button class="ah" data-act="acc:${k}">${l}<img src="${A('chevron.svg')}" alt=""></button>
-        <div class="ab"><div class="row" style="gap:24px">${k === 'car' ? `<img src="${A('car.jpg')}" alt="Car" style="width:100px;height:75px;object-fit:cover;border-radius:4px">` : `<div class="well row center" style="width:100px;height:75px"><img class="ico40" src="${A(ico)}" alt=""></div>`}
+        <div class="ab"><div class="row" style="gap:24px">${k === 'car' ? `<img src="${A('car.jpg')}" alt="Car" style="width:100px;height:75px;object-fit:cover;border-radius:4px">` : `<img class="logo-tile" src="${A(ico)}" alt="${ico.startsWith('wells') ? 'Wells Fargo' : 'Capital One'}" style="width:75px;height:75px;margin-right:25px">`}
         <div class="col"><span class="t48 cr">${bal}</span><span class="s20 cr">ACCOUNT..........${no}</span></div>
         <button class="btn ghost" style="margin-left:auto" data-go="${k === 'car' ? 'goals' : k === 'cr' ? 'credit' : 'accounts'}">View<img src="${A('arrow-right.svg')}" alt=""></button></div></div></div>`).join('')}</div>
       <div class="h24">Transactions</div>
@@ -299,14 +300,15 @@ function accounts() {
   const stat = (ico, t, l, go, nc) => `<div class="stat"><img class="ico40" src="${A(ico)}" alt=""><div class="col center" style="gap:4px"><div class="h24 nw">${t}</div>
     <div class="lnk nw" data-go="${go}">${nc ? 'Not connected' : l}<img src="${A('arrow-right.svg')}" alt=""></div></div></div>`;
   let rows = [
-    ['chk', failed ? 'CHECKING · NOT SYNCED' : 'CHECKING  /  •••• 1234', 'Wells Fargo', '$386.42'],
-    ['sav', 'SAVINGS  /  •••• 3456', 'Wells Fargo', '$2,460.00'],
-    ['goal', 'GOAL  /  •••• 2345', 'Car Fund', '$4,025.00'],
-    ['cr', 'CREDIT  /  •••• 4567', 'Capital One', '$586.44 owed']];
+    ['chk', failed ? 'CHECKING · NOT SYNCED' : 'CHECKING  /  •••• 1234', 'Wells Fargo', '$386.42', 'wellsfargo.png'],
+    ['sav', 'SAVINGS  /  •••• 3456', 'Wells Fargo', '$2,460.00', 'wellsfargo.png'],
+    ['goal', 'GOAL  /  •••• 2345', 'Car Fund', '$4,025.00', 'car.jpg'],
+    ['cr', 'CREDIT  /  •••• 4567', 'Capital One', '$586.44 owed', 'capitalone.png']];
   if (many) rows = rows.concat([['ally', 'SAVINGS  /  •••• 7781', 'Ally High-Yield', '$1,250.00'], ['emf', 'SAVINGS  /  •••• 7790', 'Emergency Fund', '$800.00']]);
   if (one) rows = rows.filter(r => r[0] === 'goal');
   const go = { goal: 'goals', cr: 'credit' };
   const rowH = r => `<div class="acctrow ${st.selAcct === r[0] ? 'sel' : ''} ${failed && r[0] === 'chk' ? 'err' : ''}" data-act="sel:${r[0]}" ${go[r[0]] ? `data-dbl="${go[r[0]]}"` : ''} style="${many ? 'padding:10px 24px;row-gap:2px' : ''}">
+      ${r[4] ? `<img class="logo-tile" src="${A(r[4])}" alt="${r[2]}" style="grid-row:1 / span 2;width:${many ? 44 : 52}px;height:${many ? 44 : 52}px;object-fit:${r[4] === 'car.jpg' ? 'cover' : 'contain'};align-self:center;margin-right:12px">` : '<span style="grid-row:1 / span 2"></span>'}
       <span class="b14s ${failed && r[0] === 'chk' ? 'red' : 'mint'}" style="white-space:pre">${r[1]}</span><span></span>
       <span class="h24">${r[2]}</span><span class="h24 ${r[0] === 'goal' ? 'or' : ''}" style="text-align:right">${r[3]}</span></div>`;
   return `<div class="scr fade">${header('accounts')}
@@ -482,7 +484,7 @@ function transfer() {
       <div class="panel col" style="padding:24px;gap:16px">
         ${failed ? `<div class="banner err"><span style="flex:none">${warnIco('#c4161c')}</span><div style="flex:1"><div class="b16s">Transfer didn’t go through.</div><div class="b14">We couldn’t reach Wells Fargo. No money was moved.</div></div><button class="btn o" data-act="sendXfer">Try again</button></div>` : ''}
         <div class="b16s mint">FROM</div>
-        <div class="well row between" style="height:100px;padding:13px 20px"><div class="col" style="height:100%;justify-content:space-between"><div class="h24">Wells Fargo · Checking •••• 4821</div><div class="b16 mint">$3,280.00 available</div></div><button class="btn ghost b16s" style="font-weight:600;margin-right:70px" data-act="toast:Only one eligible source account is connected">Change</button></div>
+        <div class="well row between" style="height:100px;padding:13px 20px"><img class="logo-tile" src="${A('wellsfargo.png')}" alt="Wells Fargo" style="width:74px;height:74px;margin-right:16px"><div class="col" style="height:100%;justify-content:space-between;flex:1"><div class="h24">Wells Fargo · Checking •••• 4821</div><div class="b16 mint">$3,280.00 available</div></div><button class="btn ghost b16s" style="font-weight:600;margin-right:70px" data-act="toast:Only one eligible source account is connected">Change</button></div>
         <div class="b16s mint">TO</div>
         <div class="well row between" style="height:96px;padding:13px 20px"><div class="col" style="height:100%;justify-content:space-between"><div class="h24">Car Fund · Savings •••• 2345</div><div class="b16 mint">Current balance: $4,025.00</div></div><button class="btn ghost b16s" style="font-weight:600;margin-right:70px" data-act="toast:Car Fund is your only goal account">Change</button></div>
         <div class="b16s mint">AMOUNT</div>
@@ -547,7 +549,7 @@ function credit() {
   const radio = ([k, l, v, d]) => `<div class="radio ${st.pay.choice === k ? 'on' : ''} ${dis ? 'dis' : ''}" data-act="${dis ? '' : 'pick:' + k}"><div class="rl"><span class="dot"></span><span class="s20">${l} · ${money(v)}</span></div><div class="rd b16 ${c.late && k === 'min' ? 'or' : 'mint'}">${d}</div></div>`;
   return `<div class="scr fade">${header('credit')}
   <div class="abs panel row center" style="left:62px;top:134px;width:1317px;height:248px;gap:32px;padding:32px">
-    <div class="well col" style="width:406px;height:185px;padding:16px;gap:4px;text-align:left"><div class="h24">BALANCE OWED</div><div class="t72 or">${money(c.owed)}</div><div class="b16 mint" style="white-space:pre">${c.sub}</div></div>
+    <div class="well col" style="width:406px;height:185px;padding:16px;gap:4px;text-align:left;position:relative"><img class="logo-tile abs" src="${A('capitalone.png')}" alt="Capital One" style="right:16px;top:16px;width:56px;height:56px"><div class="h24">BALANCE OWED</div><div class="t72 or">${money(c.owed)}</div><div class="b16 mint" style="white-space:pre">${c.sub}</div></div>
     ${stat('card.svg', '$2,000.00', 'Credit limit')}${stat('dollar.svg', money(c.avail), 'Available credit')}${stat('percent.svg', c.used, 'Of your limit used', c.high)}
   </div>
   <div class="abs row" style="left:62px;top:410px;width:1317px;height:580px;gap:32px">
@@ -564,7 +566,7 @@ function credit() {
       <div class="col" style="gap:8px"><label class="s20" for="payAmt">${st.pay.choice && st.pay.choice !== 'other' ? 'Payment amount' : 'Other amount'}</label>
         <input class="inp ${p.over ? 'bad' : ''}" id="payAmt" inputmode="decimal" placeholder="$0.00" value="${st.pay.amount ? '$' + st.pay.amount : ''}" style="color:${p.over || !st.pay.amount ? '#ff6021' : '#fff8ef'}">
         <div id="payErr" class="b14 red" style="${p.over ? '' : 'display:none'}">That’s more than the $386.42 in your checking account.</div></div>
-      <div class="col" style="gap:8px"><div class="s20">Pay from</div><div class="inp row between" style="padding:24px"><span>Wells Fargo Checking •••• 1234 · $386.42 available</span><img src="${A('chevron-o.svg')}" style="width:16px;height:16px" alt=""></div></div>
+      <div class="col" style="gap:8px"><div class="s20">Pay from</div><div class="inp row between" style="padding:16px 24px 16px 16px"><img class="logo-tile" src="${A('wellsfargo.png')}" alt="Wells Fargo" style="width:32px;height:32px;margin-right:12px"><span style="flex:1;white-space:nowrap;font-size:18px">Wells Fargo Checking •••• 1234 · $386.42 available</span><img src="${A('chevron-o.svg')}" style="width:16px;height:16px" alt=""></div></div>
       <div class="col" style="gap:8px"><div class="s20">Payment date</div><div class="row" style="gap:8px">${c.date.map((d, i) => `<input class="inp" value="${d}" aria-label="${['Day', 'Month', 'Year'][i]}" style="flex:1;min-width:0">`).join('')}</div></div>
       <div class="row between" style="margin-top:auto"><button class="btn" data-act="cancelPay">Cancel payment</button><button class="btn o" id="payBtn" data-act="confirmPay" ${p.over || p.empty ? 'disabled' : ''}>Confirm Payment</button></div>`}
     </div>
