@@ -2408,3 +2408,11 @@ html {
   margin-bottom: var(--space-4);
   border-radius: var(--radius);
 }
+
+/* Column photos share one square crop so the columns line up */
+.about-cols__photo {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.about-cols__photo--c3    { object-position: 50% 55%; }
+.about-cols__photo--laika { object-position: 70% 50%; }
