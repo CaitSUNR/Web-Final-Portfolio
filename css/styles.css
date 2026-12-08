@@ -1941,3 +1941,87 @@ a:hover {
 .swatch               { padding: var(--space-2); }
 .type-specimens       { gap: var(--space-4); }
 .type-specimen        { gap: var(--space-1); }
+
+/* ---------- Home hero: work section cards ---------- */
+
+.work-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 1100px;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--pink);
+  text-decoration: none;
+}
+
+.work-card__media {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--space-2);
+  overflow: hidden;
+  border: 6px solid var(--pink);
+  border-radius: var(--radius);
+  background: var(--pink);
+  box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease;
+}
+
+.work-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.work-card__media--empty {
+  background: var(--pink-soft);
+}
+
+.work-card__media--empty img {
+  width: 32%;
+  height: auto;
+  opacity: 0.55;
+}
+
+.work-card__title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.1;
+}
+
+.work-card__meta {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.work-card:hover {
+  color: #fff;
+}
+
+.work-card:hover .work-card__media {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 600px) {
+  .work-cards {
+    grid-template-columns: 1fr;
+    max-width: 20rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card__media {
+    transition: none;
+  }
+}
