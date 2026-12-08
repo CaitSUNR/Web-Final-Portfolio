@@ -2232,3 +2232,22 @@ a:hover {
   text-align: justify;
   hyphens: auto;
 }
+
+/* Hyphenation limits for justified text: only hyphenate long words,
+   keep at least 4 letters on each side of the break, and (where the
+   browser supports it) never hyphenate two lines in a row. */
+.body,
+.about-cols__text,
+.screen-caption .caption,
+.media figcaption .caption,
+.compare .caption,
+.before-after__text .caption,
+.finding__text .caption,
+.critique .caption,
+.branding > .caption {
+  hyphenate-limit-chars: 10 4 4;
+  -webkit-hyphenate-limit-before: 4;
+  -webkit-hyphenate-limit-after: 4;
+  -webkit-hyphenate-limit-lines: 1;
+  hyphenate-limit-lines: 1;
+}
