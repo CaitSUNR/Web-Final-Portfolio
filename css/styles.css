@@ -1837,3 +1837,26 @@ a:hover {
   line-height: 1.1;
   color: var(--plum);
 }
+
+/* ---------- Larger, higher-contrast labels ---------- */
+
+.site-nav a {
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+}
+
+.site-footer {
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+
+.label,
+.swatch__name {
+  font-size: 0.9rem;
+}
+
+.toc__num {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--wine);
+}
