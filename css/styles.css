@@ -2209,3 +2209,8 @@ a:hover {
   .about-cols { grid-template-columns: 1fr; }
   .about-split__photo { min-height: 20rem; }
 }
+
+.about-cols__text--justify {
+  text-align: justify;
+  hyphens: auto; /* avoids wide gaps between words in a narrow column */
+}
