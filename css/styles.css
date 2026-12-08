@@ -2339,3 +2339,26 @@ a:hover {
   .about-hello__title br { display: none; }
   .about-hello__title { font-size: 2.1rem; }
 }
+
+/* Phones: keep text at the set size (no automatic text enlarging,
+   which can resize type mid-zoom or on rotation) */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Library: smaller component tiles. 4 across on desktop (8 tiles = 2 rows),
+   2 across on tablets and phones */
+#library .grid-2 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+
+@media (max-width: 900px) {
+  #library .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  #library .grid-2 { gap: var(--space-4) var(--space-3); }
+  #library .caption { font-size: 0.78rem; }
+}

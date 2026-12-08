@@ -3,7 +3,7 @@
   Chrome and Firefox don't support `hyphenate-limit-lines`, so after
   layout this finds a word hyphenated on the line right after another
   hyphenated word and stops that second word from breaking. It reruns
-  on resize, since line breaks change with the width.
+  when the page width changes, since line breaks change with the width.
 */
 (function () {
   var NOHYPH = 'nohyph';
@@ -76,8 +76,15 @@
     justified().forEach(fix);
   }
 
+  // Only rerun when the layout width changes. Phones fire "resize" while
+  // pinch-zooming and when the address bar slides in or out; neither
+  // changes the line breaks, and rerunning then makes the text jump.
+  var lastWidth = document.documentElement.clientWidth;
   var timer;
   function schedule() {
+    var width = document.documentElement.clientWidth;
+    if (width === lastWidth) return;
+    lastWidth = width;
     clearTimeout(timer);
     timer = setTimeout(run, 150);
   }
