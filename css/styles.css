@@ -2214,3 +2214,21 @@ a:hover {
   text-align: justify;
   hyphens: auto; /* avoids wide gaps between words in a narrow column */
 }
+
+/* ---------- Justified body text, site-wide ----------
+   Paragraphs of running text are justified; headings, labels,
+   links and short centered captions keep their alignment.
+   Hyphenation keeps narrow columns from opening wide gaps. */
+
+.body,
+.about-cols__text,
+.screen-caption .caption,
+.media figcaption .caption,
+.compare .caption,
+.before-after__text .caption,
+.finding__text .caption,
+.critique .caption,
+.branding > .caption {
+  text-align: justify;
+  hyphens: auto;
+}
