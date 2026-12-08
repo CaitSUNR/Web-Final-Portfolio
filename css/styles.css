@@ -2267,9 +2267,20 @@ a:hover {
 
 /* Work page: one card per Design subsection, centered */
 .work-cards--single {
-  grid-template-columns: minmax(0, 23rem);
+  /* same width as one of the two home cards: (46rem - 2rem gap) / 2 */
+  grid-template-columns: minmax(0, 22rem);
   justify-content: center;
   margin: 0 auto;
+}
+
+/* Plum patterned panel behind Work page cards, matching the home hero */
+.work-panel {
+  padding: var(--space-7) var(--pad);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(rgba(44, 17, 27, 0.72), rgba(44, 17, 27, 0.9)),
+    url("../images/brand/pattern-panel.svg") center top / 360px auto repeat;
+  background-color: var(--plum);
 }
 
 /* Case Studies page: link back to My Work */
