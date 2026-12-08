@@ -2591,3 +2591,26 @@ html {
 @media (max-width: 900px) {
   .work-cards--three { grid-template-columns: minmax(0, 22rem); justify-content: center; }
 }
+
+/* Work page: Design panel holds four cards, two by two */
+.work-cards--four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 46rem;
+}
+
+@media (max-width: 600px) {
+  .work-cards--four { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Posters page: tall cards to fit portrait posters */
+.featured--posters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 66rem;
+  margin-inline: auto;
+}
+
+.featured--posters .featured__slide img { aspect-ratio: 2 / 3; }
+
+@media (max-width: 760px) {
+  .featured--posters { grid-template-columns: minmax(0, 17rem); justify-content: center; }
+}
