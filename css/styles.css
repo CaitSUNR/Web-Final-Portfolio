@@ -2264,3 +2264,22 @@ a:hover {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: 46rem;
 }
+
+/* Work page: one card per Design subsection, centered */
+.work-cards--single {
+  grid-template-columns: minmax(0, 23rem);
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* Case Studies page: link back to My Work */
+.back-link {
+  max-width: var(--wide);
+  margin: 0 auto var(--space-4);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.back-link a { text-decoration: none; }
+.back-link a:hover { text-decoration: underline; }
