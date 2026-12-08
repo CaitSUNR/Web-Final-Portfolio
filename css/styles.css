@@ -2399,3 +2399,12 @@ html {
     margin-top: -8.602%;   /* 32 / 372 */
   }
 }
+
+/* About › My Path: photo at the top of a column */
+.about-cols__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius);
+}
