@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting There · Kakeibo prototype</title>
+<meta name="claude:search" content="Getting There Kakeibo savings app interactive prototype: dashboard, accounts, transfer, goals, credit with empty, loading, error and goal states">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#012d37;color:#fff8ef;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+#stage{width:1440px;min-height:1024px;position:relative;margin:0 auto;background:#012d37;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+img{display:block}
+/* type */
+.h24{font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.48px}
+.t48{font-weight:700;font-size:48px;line-height:1.2;letter-spacing:-.96px}
+.t72{font-weight:700;font-size:72px;line-height:1.2;letter-spacing:-2.16px}
+.t100{font-weight:700;font-size:100px;line-height:1.2;letter-spacing:-3px}
+.s20{font-size:20px;line-height:1.2}
+.b16{font-size:16px;line-height:1.4}
+.b16s{font-size:16px;line-height:1.4;font-weight:600}
+.b14{font-size:14px;line-height:1.4}
+.b14s{font-size:14px;line-height:1.4;font-weight:600}
+.it{font-style:italic}
+.or{color:#ff6021}.mint{color:#9fd6d6}.cr{color:#fff8ef}.red{color:#ff5a5a}
+.nw{white-space:nowrap}
+.panel{background:#004d5e;border-radius:8px}
+.well{background:#012d37;border-radius:8px}
+.abs{position:absolute}
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.between{justify-content:space-between}
+.center{align-items:center;justify-content:center;text-align:center}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:10px;font-size:16px;line-height:1.4;font-weight:600;background:#012d37;color:#fff8ef;white-space:nowrap;transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(1.25)}
+.btn:active{transform:translateY(1px)}
+.btn.o{background:#ff6021}
+.btn.o:hover{filter:brightness(1.1)}
+.btn.light{background:#fff8ef;color:#004d5e;font-weight:400}
+.btn.light:hover{filter:brightness(.93)}
+.btn.ghost{background:transparent;color:#9fd6d6;font-weight:400}
+.btn.ghost:hover{background:rgba(159,214,214,.12);filter:none}
+.btn.danger{background:#f0222f}
+.btn:disabled{background:#d9d9d9;color:#b3b3b3;cursor:default;filter:none;transform:none}
+.btn img{width:16px;height:16px}
+.link{cursor:pointer}
+.link:hover{text-decoration:underline}
+/* header */
+.hdr{position:absolute;left:0;top:0;width:1440px;height:95px;background:linear-gradient(90deg,#012d37,#03819d);display:flex;align-items:center;gap:24px;padding:0 32px;z-index:5}
+.logo{width:194px;height:80px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.logo img{width:136px;height:40px;object-fit:cover}
+.nav{flex:1;display:flex;align-items:center;gap:8px}
+.pill{padding:8px;border-radius:8px;font-size:16px;line-height:1.4;color:#fff8ef;transition:background .15s}
+.pill:hover{background:rgba(255,248,239,.12)}
+.pill.on{background:#ff6021;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.48px}
+.pill.on:hover{background:#ff6021}
+.prev{display:flex;align-items:center;gap:8px;padding:8px 12px;font-weight:600}
+.prev img{width:16px;height:16px}
+.hright{display:flex;align-items:center;gap:24px}
+.welcome{width:258px;padding:0 8px}
+.av{width:40px;height:40px;border-radius:50%;overflow:hidden;margin:0 8px;cursor:pointer;transition:box-shadow .15s}
+.av:hover{box-shadow:0 0 0 3px #ff6021}
+.av img{width:40px;height:40px;object-fit:cover}
+.menubtn{width:32px;height:32px;border-radius:6px}
+.menubtn:hover{background:rgba(255,248,239,.12)}
+.menubtn img{width:32px;height:32px}
+/* menu */
+.menu{position:absolute;right:24px;top:84px;width:320px;background:#004d5e;border-radius:8px;padding:8px;z-index:30;box-shadow:0 16px 32px rgba(0,0,0,.35);display:none}
+.menu.open{display:block}
+.menu h4{font-size:14px;font-weight:600;color:#9fd6d6;padding:10px 12px 4px;letter-spacing:.02em}
+.menu button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:8px 12px;border-radius:6px;font-size:15px}
+.menu button:hover{background:rgba(255,248,239,.1)}
+.menu button.sel::after{content:'●';color:#ff6021;font-size:10px}
+.menu hr{border:0;border-top:1px solid rgba(217,217,217,.4);margin:6px 12px}
+/* accordions */
+.acc{background:#8bbcbc;color:#004d5e;border-radius:8px;overflow:hidden}
+.acc>.ah{display:flex;justify-content:space-between;align-items:center;padding:16px;width:100%;font-size:16px;font-weight:600;line-height:1.4;text-align:left;color:#004d5e}
+.acc>.ah:hover{background:rgba(255,255,255,.12)}
+.acc>.ah img{width:20px;height:20px;transition:transform .2s}
+.acc.open>.ah img{transform:rotate(180deg)}
+.acc .ab{display:none;padding:0 16px 16px;font-size:14px;line-height:1.4}
+.acc.open .ab{display:block}
+.acc.sm>.ah{font-size:14px;padding:12px 16px}
+.acc.dark{background:#004d5e;color:#fff8ef}
+.acc.dark>.ah{color:#fff8ef}
+.acc.acct.open{background:#004d5e}
+.acc.acct.open>.ah{color:#fff8ef}
+/* misc */
+.ico40{width:40px;height:40px}
+.ico20{width:20px;height:20px}
+.stat{background:#012d37;border-radius:8px;padding:24px;min-width:240px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.stat .lnk{display:flex;align-items:center;gap:8px;padding:12px;border-radius:10px;color:#9fd6d6;font-size:16px;cursor:pointer}
+.stat .lnk:hover{background:rgba(159,214,214,.12)}
+.stat .lnk img{width:16px;height:16px}
+.acctrow{background:#004d5e;border-radius:8px;padding:15px 24px;display:grid;grid-template-columns:1fr auto;row-gap:7px;column-gap:4px;cursor:pointer;border:4px solid transparent;transition:border-color .15s}
+.acctrow:hover{border-color:rgba(255,96,33,.5)}
+.acctrow.sel{border-color:#ff6021}
+.acctrow.err{border:2px dashed #ff3b3b}
+.mi{display:flex;gap:16px;padding:12px 16px;border-radius:8px}
+.mi:hover{background:rgba(255,248,239,.06)}
+.mi .bd{flex:1}
+.rule{height:1px;background:#d9d9d9;margin:8px 16px}
+.inp{background:#012d37;border-radius:8px;padding:24px;border:2px solid transparent;outline:none;width:100%;font-size:20px;line-height:1.2}
+.inp:focus{border-color:#9fd6d6}
+.inp.bad{border-color:#ff3b3b}
+.inp::placeholder{color:#ff6021}
+.radio{display:flex;flex-direction:column;cursor:pointer}
+.radio .rl{display:flex;align-items:center;gap:12px}
+.radio .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid #9fd6d6;background:#012d37;flex:none;display:flex;align-items:center;justify-content:center}
+.radio.on .dot{border-color:#ff6021}
+.radio.on .dot::after{content:'';width:8px;height:8px;border-radius:50%;background:#ff6021}
+.radio:hover .dot{border-color:#ff6021}
+.radio .rd{padding-left:28px}
+.radio.dis{opacity:.55;cursor:default}
+.track{background:#012d37;border-radius:8px;overflow:hidden;position:relative}
+.fill{position:absolute;left:0;top:0;bottom:0;background:#ff6021;border-radius:8px;transition:width .4s}
+.banner{display:flex;align-items:center;gap:12px;border-radius:8px;padding:12px 16px}
+.banner.err{background:#fde8e6;color:#c4161c}
+.banner.err2{background:#012d37;border:2px solid #ff3b3b}
+.skel{background:linear-gradient(90deg,#0b4250 0%,#155a6a 50%,#0b4250 100%);background-size:200% 100%;animation:sh 1.2s infinite linear;border-radius:8px}
+@keyframes sh{to{background-position:-200% 0}}
+.spin{width:40px;height:40px;border:4px solid rgba(159,214,214,.25);border-top-color:#ff6021;border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.overlay{position:absolute;inset:0;background:rgba(1,30,37,.6);backdrop-filter:blur(2px);z-index:40;display:flex;align-items:center;justify-content:center}
+.dialog{background:#004d5e;border-radius:8px;padding:32px;width:520px;box-shadow:0 16px 32px rgba(0,0,0,.4)}
+.toast{position:absolute;left:50%;top:115px;transform:translateX(-50%);background:#fff8ef;color:#004d5e;padding:14px 20px;border-radius:10px;font-weight:600;z-index:50;box-shadow:0 10px 24px rgba(0,0,0,.35);opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+.chk{width:16px;height:16px;accent-color:#ff6021}
+select.bare{background:transparent;border:0;outline:none;appearance:none;cursor:pointer}
+select.bare option{background:#012d37}
+.amt{background:transparent;border:0;outline:none;width:500px}
+.amt::placeholder{color:rgba(255,248,239,.4)}
+.scr{position:relative;min-height:1024px}
+.fade{animation:fd .25s ease}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="app"></div><div id="menu" class="menu"></div><div id="toast" class="toast"></div><div id="modal"></div></div>
+<script>
+const A = n => 'assets/' + n;
+const $ = s => document.querySelector(s);
+const money = (n, d = 2) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+// ---------- state ----------
+const st = {
+  auth: true, connected: true,
+  goal: 'default',   // none | zero | default | ontrack | behind | met
+  month: 'typical',  // typical | good | bad | overdraft
+  accts: 'three',    // three | one | many | failed
+  credit: 'due',     // due | overdue | high | paid
+  loading: false,
+  contribution: 130,
+  xfer: { amount: '130.00', freq: 'One-time', status: null, failedOnce: false, sending: false },
+  pay: { choice: null, amount: '' },
+  openAcc: {},
+  selAcct: 'goal'
+};
+
+// ---------- shared pieces ----------
+const PAGES = [['dashboard', 'Dashboard'], ['accounts', 'Accounts'], ['transfer', 'Transfer'], ['goals', 'Goals'], ['credit', 'Credit']];
+function header(active) {
+  return `<header class="hdr">
+    <div class="logo" data-go="dashboard"><img src="${A('logo.png')}" alt="Getting There"></div>
+    <nav class="nav">
+      ${active !== 'dashboard' ? `<button class="pill prev" data-act="back"><img src="${A('arrow-left.svg')}" alt="">Previous</button>` : ''}
+      ${PAGES.map(([k, l]) => `<button class="pill ${k === active ? 'on' : ''}" data-go="${k}">${l}</button>`).join('')}
+    </nav>
+    <div class="hright">
+      <div class="welcome h24 nw">Welcome Back, Ava!</div>
+      <div class="av" data-go="accounts" title="Accounts"><img src="${A('avatar.png')}" alt="Ava"></div>
+      <button class="menubtn" data-act="menu" title="Preview states"><img src="${A('list.svg')}" alt="Menu"></button>
+    </div>
+  </header>`;
+}
+const warnIco = (c = '#ff3b3b', s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>`;
+const refreshIco = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff3b3b" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>`;
+const emptyCard = (ico, title, body, extra = '') => `<div class="col center" style="gap:12px;padding:0 40px">
+  <img class="ico40" src="${A(ico)}" alt=""><div class="h24" style="margin-top:12px">${title}</div>
+  <div class="s20 mint" style="max-width:560px">${body}</div>${extra}</div>`;
+const postedList = () => [['$50.00', '11/15/26'], ['$45.00', '11/08/26'], ['$45.00', '10/31/26'], ['$70.00', '10/25/26'], ['$60.00', '10/20/26'], ['$80.00', '10/16/26'], ['$90.00', '10/05/26']]
+  .map(([a, d]) => `<div class="mi"><img class="ico20" src="${A('target20.svg')}" alt=""><div class="bd"><div class="row between b16"><span>Goal Contribution</span><span>${a}</span></div><div class="b14 mint">Posted Date: ${d}</div></div></div>`).join('');
+
+// ---------- SIGN UP (first login) ----------
+function signup() {
+  const f = (l, ph, id, type = 'text') => `<label class="col" style="gap:8px;flex:1"><span class="b16">${l}</span><input class="inp" id="${id}" type="${type}" placeholder="${ph}" style="padding:12px 16px;font-size:16px"></label>`;
+  return `<div class="scr fade">
+  <header class="hdr"><div class="logo"><img src="${A('logo.png')}" alt="Getting There"></div><div style="flex:1"></div>
+    <button class="btn ghost" style="color:#fff8ef;font-weight:600" data-act="login">Log in</button><button class="btn o" data-act="focusSignup">Create account</button></header>
+  <div class="abs col" style="left:72px;top:210px;width:572px;gap:32px">
+    <div class="t100 or" style="font-size:84px">Your Goals<br>Start here.</div>
+    <div class="s20 mint" style="color:#cfe9e9">Getting There brings your accounts into one place, turns a big goal into small weekly steps, and shows you exactly how close you are.</div>
+    <div class="panel col" style="padding:32px;gap:16px;margin-top:40px">
+      <img class="ico40" src="${A('target-o.svg')}" alt=""><div class="h24">How it works</div>
+      <ol class="s20 mint" style="padding-left:24px;line-height:1.3"><li>Create your free account</li><li>Connect your bank and name your goal</li><li>Save a little each week and watch it grow</li></ol>
+      <div><button class="btn" data-act="login" style="padding:12px 32px">Log in instead</button></div>
+    </div>
+  </div>
+  <form class="abs panel col" id="signupForm" style="left:693px;top:230px;width:676px;padding:48px 56px;gap:20px" novalidate>
+    <div class="b14s or">STEP 1 OF 3</div>
+    <div class="t48" style="margin-top:-8px">Create your account</div>
+    <div class="b16 mint" style="margin-top:-12px">Free to use and takes about a minute. You'll connect your bank next.</div>
+    <div class="row" style="gap:16px">${f('First name', 'First name', 'fn')}${f('Last name', 'Last name', 'ln')}</div>
+    ${f('Email', 'Enter your email', 'em', 'email')}
+    ${f('Password', 'At least 8 characters, with one number', 'pw', 'password')}
+    <label class="row b16" style="gap:12px;cursor:pointer"><input type="checkbox" class="chk" id="tos"> I agree to the Terms of Service and Privacy Policy</label>
+    <div id="suErr" class="b14 red" style="display:none;margin:-8px 0"></div>
+    <button class="btn o" type="submit" style="width:100%">Create my account</button>
+    <div class="b16 mint" style="text-align:center">Already have an account? <span class="link cr" data-act="login">Log in</span></div>
+  </form></div>`;
+}
+
+// ---------- DASHBOARD ----------
+const MONTHS = {
+  typical: { left: 1975, saved: 4025, title: 'Amazing Job, Ava!', tc: 'mint', body: 'You have put $4025 into your CAR FUND. Keep up the good work and you will reach your goal of $6000 in time.', cta: 'Add to Car Funds', act: 'go:transfer',
+    intro: 'In order to achieve your goal before the deadline of<br>DEC 31st, 2026 we would suggest doing these things:',
+    tips: [['Change Contribution Value', 'Bumping your weekly contribution from $130 to $150 gets you there about two weeks sooner.'], ['Adjust Budget', 'Dining and subscriptions are your most flexible categories this month.'], ['Change Goal Date', 'Not in a rush? Moving your date to Feb 2027 lowers your weekly target.']],
+    tx: [['$75.80', 'Pending', 'zap', 'Gas', 'COSTCO'], ['$450.00', 'Upcoming', 'calendar', 'Subscription', 'ADOBE'], ['$35.00', 'Authorized', 'target40', 'Car Fund Contribution', 'GETTING THERE'], ['$15.00', 'Pending', 'tool', 'Automotive', 'AUTO ZONE']] },
+  good: { left: 1450, saved: 4550, title: 'Great month, Ava!', tc: 'mint', body: 'You added $525 to your CAR FUND this month, $45 more than planned. At this pace you’ll hit $6,000 by Dec 12.', cta: 'Add to Car Funds', act: 'go:transfer',
+    intro: 'You’re ahead of schedule. A few ways to keep the momentum going:', open: 0, openAcct: 'car',
+    tips: [['Keep your contribution steady', 'You’re averaging $150 a week, above your $130 plan. Keep it up and you’ll finish about 19 days early.'], ['Add an extra $50 this month', 'A one-time $50 boost puts you at 84% before the holidays.'], ['Start planning your next goal', 'An emergency fund is a great next step once the car is covered.']],
+    tx: [['$42.10', 'Pending', 'zap', 'Gas', 'COSTCO'], ['$520.00', 'Deposited', 'calendar', 'Paycheck', 'PART-TIME JOB'], ['$150.00', 'Completed', 'target40', 'Car Fund Contribution', 'GETTING THERE'], ['$15.00', 'Pending', 'tool', 'Automotive', 'AUTO ZONE']] },
+  bad: { left: 2315, saved: 3685, title: 'Tough month, Ava.', tc: 'or', body: 'A $340 car repair came out of your CAR FUND this month. You’re about $300 short, but there’s still time to catch up.', cta: 'Add to Car Funds', act: 'go:transfer',
+    intro: 'To still reach $6,000 by DEC 31st, 2026, we suggest these changes:', open: 0, openAcct: 'car', lowChecking: true,
+    tips: [['Raise your weekly contribution', 'You’ve averaged $95 a week this month. About $370 a week until Dec 31 closes the gap, or move your date to Feb 2027.'], ['Trim dining and subscriptions', 'DoorDash and Adobe add up to about $480 this month.'], ['Move your goal date to Feb 2027', 'Your weekly target drops back to about $150.']],
+    tx: [['$340.00', 'Posted', 'tool', 'Car Repair', 'PEP BOYS'], ['$450.00', 'Upcoming · checking is low', 'calendar', 'Subscription', 'ADOBE', true], ['$35.00', 'Authorized', 'target40', 'Car Fund Contribution', 'GETTING THERE'], ['$34.40', 'Pending', 'zap', 'Dining', 'DOORDASH']] },
+  overdraft: { left: 1975, saved: 4025, title: 'Heads up, Ava.', tc: 'or', body: 'Your $450.00 Adobe charge hits Checking on Dec 3, but there\'s only $386.42 there. Move $100 from Savings to avoid an overdraft fee.', cta: 'Move $100 to Checking', act: 'fixOverdraft',
+    intro: 'You\'re still on track for your $6,000 goal. Here\'s how to cover Dec 3 without slowing down:', open: 0, openAcct: 'car', lowChecking: true,
+    tips: [['Move $100 from Emergency Savings', 'Moving $100 today leaves Checking at $36.42 after the Adobe charge. Your car fund isn\'t touched.'], ['Pause this week\'s $130 contribution', 'You\'d still finish before Dec 31 with $250 a week after.'], ['Change the Adobe billing date', 'Move it to the 15th, after your next paycheck lands.']],
+    tx: [['$75.80', 'Pending', 'zap', 'Gas', 'COSTCO'], ['$450.00', 'Due Dec 3 · low funds', 'calendar', 'Subscription', 'ADOBE', true], ['$35.00', 'Authorized', 'target40', 'Car Fund Contribution', 'GETTING THERE'], ['$15.00', 'Pending', 'tool', 'Automotive', 'AUTO ZONE']] }
+};
+function dashboard() {
+  if (!st.connected) return dashEmpty();
+  const m = MONTHS[st.month];
+  const accts = [['em', 'SAVINGS: EMERGENCY', '$2,460.00', '3456', 'dollar.svg'], ['chk', 'CHECKING: WELLS FARGO' + (m.lowChecking ? ' · LOW BALANCE' : ''), '$386.42', '1234', 'card.svg'], ['cr', 'CREDIT: CAPITAL ONE', '$586.44 owed', '4567', 'card.svg'], ['car', 'SAVINGS: CAR FUND', money(m.saved), '2345']];
+  if (st.openAcc.__month !== st.month) { st.openAcc = { __month: st.month }; if (m.openAcct) st.openAcc[m.openAcct] = 1; if (m.open != null) st.openAcc['tip' + m.open] = 1; }
+  const pct = Math.min(1, m.saved / 6000);
+  return `<div class="scr fade">${header('dashboard')}
+  <div class="abs row" style="left:85px;top:119px;width:1269px;gap:80px;align-items:flex-start">
+    <div class="col" style="width:573px;gap:23px">
+      <div class="t100 or">${money(m.left, 0)} to<br>Your Goal</div>
+      <div style="position:relative;width:516px;height:57px;background:#004d5e;border-radius:0 30px 30px 0;overflow:hidden;margin-top:-14px">
+        <div style="position:absolute;inset:0 auto 0 0;width:${(pct * 0.9 * 100).toFixed(1)}%;background:linear-gradient(90deg,#f24e4e,#ff6021)"></div>
+        <div class="h24 abs" style="left:108px;top:14px">${money(m.saved).replace(',', '')}</div>
+      </div>
+      <div class="panel col" style="padding:8px;gap:8px">
+        <div class="t48 ${m.tc}">${m.title}</div>
+        <div class="s20">${m.body}</div>
+        <div><button class="btn" data-act="${m.act}" style="font-weight:400">${m.cta}<img src="${A('arrow-right-dark.svg')}" alt=""></button></div>
+      </div>
+      <div class="s20" style="margin-top:8px">${m.intro}</div>
+      <div class="col" style="gap:9px;width:518px">${m.tips.map(([t, b], i) => `<div class="acc ${st.openAcc['tip' + i] ? 'open' : ''}"><button class="ah" data-act="acc:tip${i}">${t}<img src="${A('chevron.svg')}" alt=""></button><div class="ab">${b}</div></div>`).join('')}</div>
+    </div>
+    <div class="col" style="flex:1;gap:24px">
+      <div class="col" style="gap:8px;min-height:372px">${accts.map(([k, l, bal, no, ico]) => `<div class="acc sm acct ${st.openAcc[k] ? 'open' : ''}"><button class="ah" data-act="acc:${k}">${l}<img src="${A('chevron.svg')}" alt=""></button>
+        <div class="ab"><div class="row" style="gap:24px">${k === 'car' ? `<img src="${A('car.jpg')}" alt="Car" style="width:100px;height:75px;object-fit:cover;border-radius:4px">` : `<div class="well row center" style="width:100px;height:75px"><img class="ico40" src="${A(ico)}" alt=""></div>`}
+        <div class="col"><span class="t48 cr">${bal}</span><span class="s20 cr">ACCOUNT..........${no}</span></div>
+        <button class="btn ghost" style="margin-left:auto" data-go="${k === 'car' ? 'goals' : k === 'cr' ? 'credit' : 'accounts'}">View<img src="${A('arrow-right.svg')}" alt=""></button></div></div></div>`).join('')}</div>
+      <div class="h24">Transactions</div>
+      <div style="display:grid;grid-template-columns:300px 300px;gap:24px 20px">${m.tx.map(([a, s, ic, n, sub, warn]) => `<div class="panel col" style="height:224px;padding:24px;gap:24px;${warn ? 'border:2px solid #ff6021;' : ''}">
+        <div><div class="t48 or">${a}</div><div class="b16 mint" style="margin-top:20px">${s}</div></div>
+        <div class="row" style="gap:12px"><img class="ico40" src="${A(ic + '.svg')}" alt=""><div class="nw"><div class="s20">${n}</div><div class="b14">${sub}</div></div></div></div>`).join('')}</div>
+    </div>
+  </div></div>`;
+}
+function dashEmpty() {
+  return `<div class="scr fade">${header('dashboard')}
+  <div class="abs col" style="left:107px;top:210px;width:572px;gap:24px">
+    <div class="t100 or" style="font-size:80px">Big goals.<br>Start small.</div>
+    <div class="s20">Welcome, Ava. Connect an account to see your money in one place and start saving for what matters.</div>
+    <div><button class="btn o" data-act="connect" style="padding:12px 36px">Connect an account</button></div>
+    <div class="panel col" style="padding:32px;gap:12px;margin-top:40px;height:316px">
+      <img class="ico40" src="${A('target-o.svg')}" alt=""><div class="h24" style="margin-top:8px">No goals yet. Plenty of possibilities.</div>
+      <div class="s20 mint">A new car, a rainy day, a little more freedom. Give your next big thing a name and a target.</div>
+      <div style="margin-top:20px"><button class="btn" data-act="createGoal" style="padding:12px 36px">Create a goal</button></div>
+    </div>
+  </div>
+  <div class="abs col" style="left:760px;top:168px;width:615px;gap:16px">
+    <div class="h24">Accounts</div>
+    <div class="panel col center" style="height:316px">${emptyCard('card.svg', 'Your accounts belong here', 'Connect your first account to bring your balances and activity into view.', '<div class="b14 mint" style="margin-top:20px">Start with “Connect an account” on the left.</div>')}</div>
+    <div class="h24" style="margin-top:24px">Transactions</div>
+    <div class="panel col center" style="height:305px">${emptyCard('card.svg', 'No transactions yet', 'Once you connect an account, your recent spending and transfers will appear here.', '<div class="b14 mint" style="margin-top:20px">Your activity will update automatically.</div>')}</div>
+  </div></div>`;
+}
+
+// ---------- ACCOUNTS ----------
+function accounts() {
+  if (st.loading) return accountsLoading();
+  if (!st.connected) return accountsEmpty();
+  const mode = st.accts, failed = mode === 'failed', one = mode === 'one', many = mode === 'many';
+  const total = one ? '$4,025.00' : many ? '$8,967.60' : '$6,853.42';
+  const sub = failed ? 'May be out of date · 1 account didn’t sync' : one ? 'Across 1 account' : many ? 'Across 6 cash accounts' : 'Across 3 cash accounts';
+  const stat = (ico, t, l, go, nc) => `<div class="stat"><img class="ico40" src="${A(ico)}" alt=""><div class="col center" style="gap:4px"><div class="h24 nw">${t}</div>
+    <div class="lnk nw" data-go="${go}">${nc ? 'Not connected' : l}<img src="${A('arrow-right.svg')}" alt=""></div></div></div>`;
+  let rows = [
+    ['chk', failed ? 'CHECKING · NOT SYNCED' : 'CHECKING  /  •••• 1234', 'Wells Fargo', '$386.42'],
+    ['sav', 'SAVINGS  /  •••• 3456', 'Wells Fargo', '$2,460.00'],
+    ['goal', 'GOAL  /  •••• 2345', 'Car Fund', '$4,025.00'],
+    ['cr', 'CREDIT  /  •••• 4567', 'Capital One', '$586.44 owed']];
+  if (many) rows = rows.concat([['ally', 'SAVINGS  /  •••• 7781', 'Ally High-Yield', '$1,250.00'], ['emf', 'SAVINGS  /  •••• 7790', 'Emergency Fund', '$800.00']]);
+  if (one) rows = rows.filter(r => r[0] === 'goal');
+  const go = { goal: 'goals', cr: 'credit' };
+  const rowH = r => `<div class="acctrow ${st.selAcct === r[0] ? 'sel' : ''} ${failed && r[0] === 'chk' ? 'err' : ''}" data-act="sel:${r[0]}" ${go[r[0]] ? `data-dbl="${go[r[0]]}"` : ''} style="${many ? 'padding:10px 24px;row-gap:2px' : ''}">
+      <span class="b14s ${failed && r[0] === 'chk' ? 'red' : 'mint'}" style="white-space:pre">${r[1]}</span><span></span>
+      <span class="h24">${r[2]}</span><span class="h24 ${r[0] === 'goal' ? 'or' : ''}" style="text-align:right">${r[3]}</span></div>`;
+  return `<div class="scr fade">${header('accounts')}
+  <div class="abs panel row center" style="left:62px;top:134px;width:1317px;height:248px;gap:32px;padding:32px">
+    <div class="well col" style="width:406px;height:185px;padding:16px;text-align:left"><div class="h24">TOTAL ASSETS</div><div class="t72 or">${total}</div><div class="b16s mint" style="padding:12px">${sub}</div></div>
+    ${stat('target-o.svg', '“CAR FUND”', 'See Goal Details', 'goals')}
+    ${stat('dollar.svg', 'SAVINGS', 'See Savings Details', 'accounts', one)}
+    ${stat('card.svg', 'DEBT', 'See Credit Details', 'credit', one)}
+  </div>
+  <div class="abs row" style="left:62px;top:410px;gap:40px;align-items:flex-start;width:1317px">
+    <div class="col" style="width:430px;gap:${many ? 12 : failed ? 16 : 32}px">
+      ${failed ? `<div class="banner err2"><span style="flex:none">${warnIco()}</span><div style="flex:1"><div class="b14s">Wells Fargo Checking didn’t sync.</div><div class="b14 mint">Last updated Nov 15, 9:12 AM</div></div><button class="btn light" style="color:#c4161c;font-weight:600" data-act="retrySync">${refreshIco}Try again</button></div>` : ''}
+      ${rows.map(rowH).join('')}
+      ${one ? `<div class="b16 mint">Only your Car Fund is connected. Add checking, savings, or credit to see your full picture.</div>` : ''}
+      <div class="row" style="gap:16px"><button class="btn light" data-act="connect"><img src="${A('plus.svg')}" alt="">Connect Account</button>${many ? `<button class="btn ghost" data-act="toast:Showing all 8 accounts">Show all 8 accounts</button>` : ''}</div>
+    </div>
+    <div class="panel col" style="width:487px;height:580px;padding:16px;gap:20px">
+      <div class="h24">Car Fund / •••• 2345</div>
+      <div style="height:253px;overflow:hidden;border-radius:2px"><img src="${A('car.jpg')}" alt="Car Fund goal: silver SUV" style="width:100%;height:134%;object-fit:cover;margin-top:-8.8%"></div>
+      <div><div class="t48 or">$4,025 / $6,000</div><div class="s20 mint" style="margin-top:4px">Remaining Balance of $1,975</div></div>
+      <div><div class="track" style="height:21px;border-radius:20px"><div class="fill" style="width:61%;border-radius:20px;background:linear-gradient(90deg,#f24e4e,#ff6021)"></div></div><div class="b16s mint" style="margin-top:12px">67% Completed</div></div>
+      <div class="row between"><button class="btn" style="font-weight:400" data-go="transfer">Transfer Money<img src="${A('arrow-right-dark.svg')}" alt=""></button><button class="btn ghost" style="color:#fff8ef" data-go="goals">More Details</button></div>
+    </div>
+    <div class="panel col" style="width:319px;height:580px;padding:8px;overflow:hidden">
+      <div class="h24" style="padding:8px 16px 4px">Posted Transactions</div><div class="rule"></div>${postedList()}
+    </div>
+  </div></div>`;
+}
+function accountsEmpty() {
+  const stat = (ico, t, l) => `<div class="stat"><img class="ico40" src="${A(ico)}" alt=""><div class="col center" style="gap:4px"><div class="h24 nw">${t}</div><div class="lnk nw" data-act="connect">${l}<img src="${A('arrow-right.svg')}" alt=""></div></div></div>`;
+  return `<div class="scr fade">${header('accounts')}
+  <div class="abs panel row center" style="left:62px;top:134px;width:1317px;height:248px;gap:32px;padding:32px">
+    <div class="well col" style="width:406px;height:185px;padding:16px;text-align:left"><div class="h24">TOTAL ASSETS</div><div class="t72 or">$0.00</div><div class="b16 cr" style="padding-top:8px">No accounts connected yet</div></div>
+    ${stat('target-o.svg', 'GOAL', 'Not started yet')}${stat('dollar.svg', 'SAVINGS', 'Not connected')}${stat('card.svg', 'CREDIT', 'Not connected')}
+  </div>
+  <div class="abs panel col center" style="left:62px;top:410px;width:955px;height:578px">${emptyCard('card.svg', 'No accounts connected yet', 'Link your checking, savings, and credit accounts to see your total assets, balances, and car fund progress all in one place.',
+    `<button class="btn light" data-act="connect" style="margin-top:24px"><img src="${A('plus.svg')}" alt="">Connect Account</button><div class="b14 mint" style="margin-top:12px">It only takes a few minutes, and you can disconnect anytime.</div>`)}</div>
+  <div class="abs panel col" style="left:1060px;top:410px;width:319px;height:578px;padding:8px">
+    <div class="h24" style="padding:8px 16px 4px">Posted Transactions</div><div class="rule"></div>
+    <div class="col center" style="flex:1;gap:12px;padding:0 24px"><img class="ico40" src="${A('card.svg')}" alt=""><div class="h24">No transactions yet</div><div class="b14 mint">Deposits, transfers, and goal contributions will show up here once an account is connected.</div></div>
+  </div></div>`;
+}
+function accountsLoading() {
+  const sk = (w, h, s = '') => `<div class="skel" style="width:${w}px;height:${h}px;${s}"></div>`;
+  return `<div class="scr fade">${header('accounts')}
+  <div class="abs panel row center" style="left:62px;top:134px;width:1317px;height:248px;gap:32px;padding:32px">
+    <div class="well col" style="width:406px;height:185px;padding:16px;gap:14px;text-align:left"><div class="h24">TOTAL ASSETS</div>${sk(300, 60)}<div class="b16s mint">Syncing your accounts…</div></div>
+    ${[0, 1, 2].map(() => `<div class="stat" style="width:240px;height:185px">${sk(40, 40)}${sk(150, 24)}${sk(170, 18)}</div>`).join('')}
+  </div>
+  <div class="abs row" style="left:62px;top:410px;gap:40px;align-items:flex-start">
+    <div class="col" style="width:430px;gap:32px">${[0, 1, 2, 3].map(() => sk(430, 84)).join('')}</div>
+    <div class="panel col center" style="width:487px;height:580px;gap:16px"><div class="spin"></div><div class="b16 mint">Loading…</div></div>
+    <div class="panel col" style="width:319px;height:580px;padding:16px;gap:20px"><div class="h24">Posted Transactions</div>${[0, 1, 2, 3, 4, 5].map(() => sk(287, 44)).join('')}</div>
+  </div></div>`;
+}
+
+// ---------- GOALS ----------
+const GOALS = {
+  default: { saved: 4025, pctTxt: '67% of your goal', togo: '$1,975 to go', date: 'Goal date: December 31, 2026', secTitle: 'Suggestions', sTitle: 'A little more<br>each week.', l1: 'Current weekly contribution', v1: () => money(st.contribution), l2: 'Suggested weekly contribution', v2: '$282.00', note: 'Increase your contribution to help reach your goal by December 31.', cta: 'Adjust contribution', act: 'adjust',
+    bars: [[4025, 'Nov ’26'], [4545, 'Dec ’26'], [5065, 'Jan ’27']], est: 'Estimate created assuming $130 deposit 4 times per month.', msHead: 'NEXT MILESTONE', msBig: '$475 to go', msSub: 'Reach $4,500 to be 75% funded.',
+    ms: [['50% · $3,000', 'Reached', '$1,025 above this milestone'], ['75% · $4,500', 'Up next', '$475 remaining'], ['100% · $6,000', 'Goal', '$1,975 remaining']], tx: 'list' },
+  zero: { saved: 0, pctTxt: '0% of your goal', togo: '$6,000 to go', date: 'Goal date: December 31, 2027 · Created Nov 17', secTitle: 'Suggestions', sTitle: 'Start with your<br>first deposit.', l1: 'Current weekly contribution', v1: () => '$0.00', l2: 'Suggested weekly contribution', v2: '$1,000.00', note: '$1,000 a week reaches $6,000 by Dec 31. At $130 a week you’d finish around Oct 2027, so consider moving your date.', cta: 'Make first deposit', act: 'go:transfer',
+    bars: [[0, 'Nov ’26'], [520, 'Dec ’26'], [1040, 'Jan ’27']], est: 'Estimate assumes $130 deposits 4 times per month.', msHead: 'NEXT MILESTONE', msBig: '$3,000 to go', msSub: 'Reach $3,000 to be 50% funded.',
+    ms: [['50% · $3,000', 'Up next', '$3,000 remaining'], ['75% · $4,500', 'Upcoming', '$4,500 remaining'], ['100% · $6,000', 'Goal', '$6,000 remaining']], tx: 'none', badge: 'Just getting started' },
+  ontrack: { saved: 4550, pctTxt: '76% of your goal', togo: '$1,450 to go', date: 'Goal date: December 31, 2026', secTitle: 'Suggestions', sTitle: 'You’re right<br>on pace.', l1: 'Current weekly contribution', v1: () => money(Math.max(250, st.contribution)), l2: 'Needed to finish on time', v2: '$242.00', note: 'Keep $250 a week and you’ll reach $6,000 by Dec 27, four days early.', cta: 'Adjust contribution', act: 'adjust',
+    bars: [[4550, 'Nov ’26'], [5550, 'Dec ’26'], [6000, 'Jan ’27']], est: 'Estimate assumes $250 deposits 4 times per month.', msHead: 'NEXT MILESTONE', msBig: '$1,450 to go', msSub: 'Reach $6,000 to be fully funded.',
+    ms: [['50% · $3,000', 'Reached', '$1,550 above this milestone'], ['75% · $4,500', 'Reached', '$50 above this milestone'], ['100% · $6,000', 'Up next', '$1,450 remaining']], tx: 'list', badge: 'On track to finish Dec 27' },
+  behind: { saved: 3100, pctTxt: '52% of your goal', togo: '$2,900 to go', date: 'Goal date: December 31, 2026', secTitle: 'Suggestions', sTitle: 'Let’s get back<br>on pace.', l1: 'Current weekly contribution', v1: () => money(st.contribution), l2: 'Suggested weekly contribution', v2: '$485.00', note: 'At $130 a week you’ll have $3,880 by Dec 31. Raise to $485 a week, or move your date to Apr 2027.', cta: 'Adjust contribution', act: 'adjust',
+    bars: [[3100, 'Nov ’26'], [3620, 'Dec ’26'], [4140, 'Jan ’27']], est: 'Estimate assumes $130 deposits 4×/month. $1,860 short of goal.', msHead: 'NEXT MILESTONE', msBig: '$1,400 to go', msSub: 'Reach $4,500 to be 75% funded.',
+    ms: [['50% · $3,000', 'Reached', '$100 above this milestone'], ['75% · $4,500', 'Up next', '$1,400 remaining'], ['100% · $6,000', 'Goal', '$2,900 remaining']], tx: 'list', badge: 'Behind pace' },
+  met: { saved: 6040, pctTxt: '100% of your goal', togo: '$40 over your goal', date: 'Goal reached November 14, 2026 · 47 days early', secTitle: 'What’s next', sTitle: 'You did it,<br>Ava!', l1: 'Saved for your car', v1: () => '$6,040.00', l2: 'Next goal idea: emergency fund', v2: '$1,000.00', note: 'Put the extra $40 toward registration, then keep $130 a week going into a new goal.', cta: 'Start a new goal', act: 'newGoal',
+    bars: [[6040, 'Nov ’26'], [6040, 'Dec ’26'], [6040, 'Jan ’27']], est: 'Contributions paused after the goal was reached.', msHead: 'ALL MILESTONES', msBig: 'Goal complete', msSub: 'You reached every checkpoint.',
+    ms: [['50% · $3,000', 'Reached', '$3,040 above this milestone'], ['75% · $4,500', 'Reached', '$1,540 above this milestone'], ['100% · $6,000', 'Goal met', '$40 above goal']], tx: 'list' }
+};
+function goals() {
+  if (st.goal === 'none') return goalsEmpty();
+  const g = GOALS[st.goal];
+  const pct = Math.min(1, g.saved / 6000);
+  const bh = v => v / 2000 * 49.33;
+  const msColor = s => (s === 'Up next' ? 'or' : 'mint');
+  return `<div class="scr fade" style="min-height:1100px">${header('goals')}
+  <div class="abs row between" style="left:59px;top:124px;width:1322px;align-items:flex-start">
+    <div class="col" style="width:774px;gap:36px">
+      <div class="col" style="gap:12px"><div class="h24">Goal Progress</div>
+        <div class="panel" style="height:279px;position:relative">
+          <button class="abs well row center" data-act="adjust" title="Goal settings" style="left:699px;top:13px;width:46px;height:46px;border-radius:32px;border:1px solid #2c2c2c"><img class="ico20" src="${A('settings.svg')}" alt="Settings"></button>
+          <div class="abs t72" style="left:16px;top:21px">${money(g.saved, 0)}</div>
+          <div class="abs s20 mint" style="left:16px;top:119px">of $6,000 saved</div>
+          ${g.badge ? `<div class="abs b14s" style="left:560px;top:122px;width:183px;text-align:right;color:${st.goal === 'behind' ? '#ff6021' : '#9fd6d6'}">${g.badge}</div>` : ''}
+          <div class="abs track" style="left:16px;top:165px;width:727px;height:20px"><div class="fill" style="width:${(pct * 100).toFixed(1)}%"></div></div>
+          <div class="abs h24" style="left:16px;top:206px">${g.pctTxt}</div>
+          <div class="abs h24 or" style="right:31px;top:206px;text-align:right">${g.togo}</div>
+          <div class="abs b16 mint" style="left:16px;top:243px">${g.date}</div>
+        </div></div>
+      <div class="row" style="gap:52px;align-items:flex-start">
+        <div class="panel col" style="width:319px;height:580px;padding:8px;overflow:hidden">
+          <div class="h24" style="padding:8px 16px 4px">Posted Transactions</div><div class="rule"></div>
+          ${g.tx === 'none' ? `<div class="col center" style="flex:1;gap:12px;padding:0 24px"><img class="ico40" src="${A('dollar.svg')}" alt=""><div class="h24">No contributions yet</div><div class="b14 mint">Your first deposit will show here</div></div>` : postedList()}
+        </div>
+        <div class="col" style="width:403px;gap:12px"><div class="h24">${g.secTitle}</div>
+          <div class="panel col" style="height:491px;padding:32px;gap:12px">
+            <div class="t48">${g.sTitle}</div>
+            <div class="s20 mint">${g.l1}</div><div class="t48" id="curContrib">${g.v1()}</div>
+            <div class="s20 mint">${g.l2}</div><div class="t48 or">${g.v2}</div>
+            <div class="b16 it">${g.note}</div>
+            <button class="btn" data-act="${g.act}" style="margin-top:auto;width:100%;height:50px">${g.cta}</button>
+          </div></div>
+      </div>
+    </div>
+    <div class="col" style="width:496px;gap:36px">
+      <div class="col" style="gap:12px"><div class="h24">Balance Prediction</div>
+        <div class="panel" style="height:354px;padding:32px;box-shadow:0 16px 16px rgba(12,12,13,.1)">
+          <div style="position:relative;width:432px;height:306px">
+            <div class="abs b16s" style="left:0;top:0">Car Fund balances (USD)</div>
+            <div class="abs b16 mint" style="left:0;top:28px">Nov: current · Dec/Jan: projected</div>
+            ${[[0, 220], ['2k', 170.67], ['4k', 121.33], ['6k', 72]].map(([l, y], i) => `<div class="abs b16 mint" style="left:0;width:40px;text-align:right;top:${y - 9}px">$${l}</div><div class="abs" style="left:48px;top:${y}px;width:368px;height:1px;background:#9fd6d6;opacity:${i ? .2 : .55}"></div>`).join('')}
+            ${g.bars.map(([v, l], i) => `<div class="abs" style="left:${76 + i * 120}px;top:${220 - bh(v)}px;width:64px;height:${bh(v)}px;border-radius:8px 8px 0 0;background:${i ? '#ff6021' : '#9fd6d6'};transition:all .4s"></div>
+              <div class="abs b16s" style="left:${54 + i * 120}px;width:108px;text-align:center;top:${194 - bh(v)}px">${v ? money(v, 0) : '$0'}</div>
+              <div class="abs b16s" style="left:${54 + i * 120}px;width:108px;text-align:center;top:236px">${l}</div>`).join('')}
+            <div class="abs b14 mint" style="left:0;top:266px;width:432px">${g.est}</div>
+          </div></div></div>
+      <div class="col" style="gap:12px"><div class="h24">Savings milestones</div>
+        <div class="panel" style="height:396px;padding:32px">
+          <div class="b16 mint">${g.msHead}</div><div class="h24 or" style="margin-top:6px">${g.msBig}</div><div class="b16 mint" style="margin-top:16px">${g.msSub}</div>
+          <div style="height:1px;background:rgba(159,214,214,.25);margin:16px 0 12px"></div>
+          ${g.ms.map(([a, s, d], i) => `${i ? '<div style="height:1px;background:rgba(159,214,214,.16);margin:12px 0"></div>' : ''}<div class="row between b16s"><span>${a}</span><span class="${msColor(s)}">${s}</span></div><div class="b16 mint">${d}</div>`).join('')}
+        </div></div>
+    </div>
+  </div></div>`;
+}
+function goalsEmpty() {
+  return `<div class="scr fade">${header('goals')}
+  <div class="abs col" style="left:59px;top:124px;width:774px;gap:12px"><div class="h24">Goal Progress</div>
+    <div class="panel col" style="height:265px;padding:32px 32px 24px;gap:16px">
+      <div class="row" style="gap:24px;padding-left:16px"><img class="ico40" src="${A('target-o.svg')}" alt=""><div><div class="h24">No goal yet. Let’s set one.</div><div class="s20 mint" style="margin-top:6px">Give your next big thing a name, an amount, and a date. We’ll track every dollar you put toward it here.</div></div></div>
+      <div class="track" style="height:20px"></div>
+      <div class="row between b16"><span>0% of your goal</span><span class="mint">No goal date set</span></div>
+      <div><button class="btn light" data-act="createGoal"><img src="${A('plus.svg')}" alt="">Create a goal</button></div>
+    </div></div>
+  <div class="abs col" style="left:59px;top:470px;width:319px;gap:12px"><div class="h24">Posted Transactions</div>
+    <div class="panel col center" style="height:466px;gap:12px;padding:0 32px"><img class="ico40" src="${A('dollar.svg')}" alt=""><div class="h24">No contributions yet</div><div class="b14 mint">Deposits into your goal will be listed here, newest first.</div></div></div>
+  <div class="abs col" style="left:430px;top:470px;width:403px;gap:12px"><div class="h24">Suggestions</div>
+    <div class="panel col" style="height:466px;padding:32px;gap:16px"><div class="h24">Suggestions show up once you have a goal.</div>
+      <div class="s20 mint">We’ll look at your target and your deadline, then recommend a weekly contribution that keeps you on track.</div>
+      <div style="height:1px;background:rgba(159,214,214,.3)"></div>
+      <div class="row between b16 mint"><span>Current weekly contribution</span><span class="cr">—</span></div>
+      <div class="row between b16 mint"><span>Suggested weekly contribution</span><span class="cr">—</span></div></div></div>
+  <div class="abs col" style="left:885px;top:124px;width:496px;gap:12px"><div class="h24">Balance Prediction</div>
+    <div class="panel col center" style="height:350px;gap:12px;padding:0 40px">
+      <div class="row" style="gap:40px;align-items:flex-end;border-bottom:1px solid rgba(159,214,214,.5);padding:0 36px;margin-bottom:12px">${[46, 64, 88].map(h => `<div style="width:80px;height:${h}px;background:rgba(159,214,214,.3);border-radius:4px 4px 0 0"></div>`).join('')}</div>
+      <div class="h24">No prediction yet</div><div class="b14 mint">Once you set a goal and connect an account, we’ll project your balance for the next few months.</div></div></div>
+  <div class="abs col" style="left:885px;top:530px;width:496px;gap:12px"><div class="h24">Savings milestones</div>
+    <div class="panel" style="height:406px;padding:24px">
+      <div class="b14 mint">NEXT MILESTONE</div><div class="h24" style="margin-top:8px">Milestones unlock with a goal</div><div class="b16 mint" style="margin-top:8px">We’ll break your goal into checkpoints so you can celebrate progress along the way.</div>
+      ${['50% milestone', '75% milestone', '100% · Goal'].map(l => `<div style="height:1px;background:rgba(159,214,214,.3);margin:16px 0"></div><div class="row between b16"><span>${l}</span><span class="mint">Not set</span></div>`).join('')}
+    </div></div></div>`;
+}
+
+// ---------- TRANSFER ----------
+const XF = { car: 4025, chk: 3280 };
+function xferCalc() {
+  const raw = st.xfer.amount.replace(/[^0-9.]/g, '');
+  const n = parseFloat(raw) || 0;
+  return { n, empty: n <= 0, over: n > XF.chk };
+}
+function transfer() {
+  if (!st.connected) return transferEmpty();
+  const x = st.xfer, c = xferCalc();
+  const failed = x.status === 'failed';
+  return `<div class="scr fade" style="min-height:${failed ? 1100 : 1024}px">${header('transfer')}
+  <div class="abs col" style="left:71px;top:132px;width:1275px;gap:18px"><div class="row" style="gap:39px;align-items:flex-start">
+    <div class="col" style="width:760px;gap:16px"><div class="h24">Transfer</div>
+      <div class="panel col" style="padding:24px;gap:16px">
+        ${failed ? `<div class="banner err"><span style="flex:none">${warnIco('#c4161c')}</span><div style="flex:1"><div class="b16s">Transfer didn’t go through.</div><div class="b14">We couldn’t reach Wells Fargo. No money was moved.</div></div><button class="btn o" data-act="sendXfer">Try again</button></div>` : ''}
+        <div class="b16s mint">FROM</div>
+        <div class="well row between" style="height:100px;padding:13px 20px"><div class="col" style="height:100%;justify-content:space-between"><div class="h24">Wells Fargo · Checking •••• 4821</div><div class="b16 mint">$3,280.00 available</div></div><button class="btn ghost b16s" style="font-weight:600;margin-right:70px" data-act="toast:Only one eligible source account is connected">Change</button></div>
+        <div class="b16s mint">TO</div>
+        <div class="well row between" style="height:96px;padding:13px 20px"><div class="col" style="height:100%;justify-content:space-between"><div class="h24">Car Fund · Savings •••• 2345</div><div class="b16 mint">Current balance: $4,025.00</div></div><button class="btn ghost b16s" style="font-weight:600;margin-right:70px" data-act="toast:Car Fund is your only goal account">Change</button></div>
+        <div class="b16s mint">AMOUNT</div>
+        <div class="well row between" id="amtBox" style="height:80px;padding:0 20px;border:2px solid ${c.over ? '#ff3b3b' : 'transparent'}">
+          <input class="amt t48" id="amt" inputmode="decimal" placeholder="$0.00" value="${x.amount ? '$' + x.amount : ''}" aria-label="Transfer amount">
+          <span class="s20 mint" style="width:76px">USD</span></div>
+        <div id="amtErr" class="b14 red" style="margin-top:-8px;${c.over ? '' : 'display:none'}">Amount is more than the $3,280.00 available in Checking.</div>
+        <div style="display:grid;grid-template-columns:272px 200px;row-gap:12px;width:489px">
+          <span class="b16 mint">Transfer date</span><span class="b16 mint">Frequency</span>
+          <span class="h24 nw">Today · Nov 14, 2026</span>
+          <select class="bare h24" id="freq" aria-label="Frequency"><option value="" ${!x.freq ? 'selected' : ''} disabled>Choose frequency</option><option ${x.freq === 'One-time' ? 'selected' : ''}>One-time</option><option ${x.freq === 'Weekly' ? 'selected' : ''}>Weekly</option></select>
+        </div>
+        <div class="row between"><button class="btn" data-act="cancelXfer">Cancel</button><button class="btn o" id="reviewBtn" data-act="sendXfer" ${c.empty || c.over || !x.freq || x.sending ? 'disabled' : ''}>${x.sending ? 'Sending…' : 'Review transfer'}</button></div>
+        <div class="b16 mint" id="xfNote" style="${c.over ? 'display:none' : ''}">Transfers are reviewed before you confirm. Your balances update after a transfer is completed.</div>
+      </div></div>
+    <div class="col" style="width:476px;gap:16px"><div class="h24">Balance Comparison</div>
+      <div class="panel col" style="padding:22px 32px 32px;gap:18px" id="cmp">${cmpInner()}</div></div>
+  </div>
+  <div class="col" style="width:1268px;gap:16px"><div class="h24">Transfer tips</div>
+    <div class="panel row" style="padding:16px 32px;gap:32px;align-items:flex-start">
+      ${[['Check your accounts', 'Confirm the source and destination before sending.'], ['Keep a buffer', 'Leave enough in checking for upcoming bills.'], ['Stay on track', 'Choose an amount that fits your savings plan.']].map(([t, b]) => `<div class="col" style="flex:1;gap:8px"><div class="b16s">${t}</div><div class="b16 mint">${b}</div></div>`).join('')}
+    </div></div></div></div>`;
+}
+function cmpInner() {
+  const x = st.xfer, c = xferCalc(), ok = !c.empty && !c.over;
+  const after = XF.car + (ok ? c.n : 0), pct = after / 6000;
+  const sub = ok ? `${money(c.n)} towards your goal.` : c.over ? 'Fix the amount to see what changes.' : 'Enter an amount to see what changes.';
+  const note = x.status === 'failed' ? 'Your balances haven’t changed. Nothing moves until a transfer goes through.' : 'You’ll review timing and any fees before confirming. No money has moved yet.';
+  const box = (t, b, a, or) => `<div class="well" style="height:110px;padding:14px 16px;position:relative"><div class="b16s">${t}</div><div class="abs s20 mint" style="left:16px;top:54px">${money(b)}</div><div class="abs h24 ${ok && or ? 'or' : ''}" style="right:16px;top:50px">${ok ? money(a) : '—'}</div></div>`;
+  return `<div class="t48">See what this move changes.</div><div class="s20 mint">${sub}</div>
+    <div class="row between b14 mint"><span>BEFORE</span><span>AFTER TRANSFER</span></div>
+    ${box('Car Fund •••• 2345', XF.car, XF.car + c.n, 1)}${box('Checking •••• 4821', XF.chk, XF.chk - c.n, 0)}
+    <div class="row between b16"><span class="b16s">${Math.floor(pct * 100)}% of $6,000 goal</span><span class="mint">${money(Math.max(0, 6000 - after), 0)} left to save</span></div>
+    <div class="track" style="height:8px;border-radius:99px"><div class="fill" style="width:${(Math.min(1, pct) * 100).toFixed(1)}%;border-radius:99px"></div></div>
+    <div class="b16 mint">${note}</div>`;
+}
+function transferEmpty() {
+  return `<div class="scr fade">${header('transfer')}
+  <div class="abs col" style="left:71px;top:132px;width:760px;gap:16px"><div class="h24">Transfer</div>
+    <div class="panel col center" style="height:600px">${emptyCard('card.svg', 'Connect your accounts to make your first move.', 'Choose where your money comes from and where it goes. Connect your accounts to get started.', `<button class="btn o" data-act="connect" style="margin-top:24px;padding:12px 36px">Connect an account</button>`)}</div></div>
+  <div class="abs col" style="left:870px;top:132px;width:476px;gap:16px"><div class="h24">Before you transfer</div>
+    <div class="panel col" style="padding:32px;gap:16px"><div class="t48">Two accounts, one move.</div><div class="s20 mint">You’ll need eligible source and destination accounts.</div></div></div></div>`;
+}
+
+// ---------- CREDIT ----------
+const CREDIT = {
+  due: { owed: 586.44, avail: 1413.56, used: '29%', sub: 'Capital One •••• 4567  ·  current balance', due: 'Minimum payment due Dec 5, 2026', date: ['17', '11', '2026'],
+    opts: [['stmt', 'Statement balance', 298.70, 'Pays your Nov 10 statement in full, so no interest is charged.'], ['min', 'Minimum payment', 35, 'The least you can pay by Dec 5 to avoid a late fee.'], ['cur', 'Current balance', 586.44, 'More than the $386.42 in your checking account.']] },
+  overdue: { owed: 586.44, avail: 1413.56, used: '29%', sub: 'Capital One •••• 4567  ·  current balance', due: 'Your $35.00 minimum payment was due Dec 5, 2026', late: true, date: ['08', '12', '2026'],
+    opts: [['stmt', 'Statement balance', 298.70, 'Pays your Nov 10 statement in full, so no interest is charged.'], ['min', 'Minimum payment', 35, '3 days late. Pay now to avoid more late fees.'], ['cur', 'Current balance', 586.44, 'More than the $386.42 in your checking account.']] },
+  high: { owed: 1712.40, avail: 287.60, used: '86%', high: true, sub: 'Capital One •••• 4567  ·  current balance', due: 'Minimum payment due Dec 5, 2026', date: ['17', '11', '2026'],
+    opts: [['stmt', 'Statement balance', 1486.20, 'More than the $386.42 in your checking account.'], ['min', 'Minimum payment', 45, 'The least you can pay by Dec 5 to avoid a late fee.'], ['cur', 'Current balance', 1712.40, 'More than the $386.42 in your checking account.']] },
+  paid: { owed: 0, avail: 2000, used: '0%', paid: true, sub: 'Capital One •••• 4567 · paid in full', due: 'No payment due. Your balance is paid in full.', date: ['17', '11', '2026'],
+    opts: [['stmt', 'Statement balance', 0, 'Your Nov 10 statement is paid.'], ['min', 'Minimum payment', 0, 'Nothing is due Dec 5.'], ['cur', 'Current balance', 0, 'There is no balance on this card.']] }
+};
+const CHECKING = 386.42;
+function payCalc() { const n = parseFloat((st.pay.amount || '').replace(/[^0-9.]/g, '')) || 0; return { n, over: n > CHECKING, empty: n <= 0 }; }
+function credit() {
+  if (!st.connected) return creditEmpty();
+  const c = CREDIT[st.credit], p = payCalc(), dis = c.paid;
+  const stat = (ico, v, l, hot) => `<div class="stat" style="width:240px"><img class="ico40" src="${A(ico)}" alt=""><div class="col center" style="gap:4px"><div class="h24 ${hot ? 'or' : ''}">${v}</div><div class="b16">${l}</div></div></div>`;
+  const radio = ([k, l, v, d]) => `<div class="radio ${st.pay.choice === k ? 'on' : ''} ${dis ? 'dis' : ''}" data-act="${dis ? '' : 'pick:' + k}"><div class="rl"><span class="dot"></span><span class="s20">${l} · ${money(v)}</span></div><div class="rd b16 ${c.late && k === 'min' ? 'or' : 'mint'}">${d}</div></div>`;
+  return `<div class="scr fade">${header('credit')}
+  <div class="abs panel row center" style="left:62px;top:134px;width:1317px;height:248px;gap:32px;padding:32px">
+    <div class="well col" style="width:406px;height:185px;padding:16px;gap:4px;text-align:left"><div class="h24">BALANCE OWED</div><div class="t72 or">${money(c.owed)}</div><div class="b16 mint" style="white-space:pre">${c.sub}</div></div>
+    ${stat('card.svg', '$2,000.00', 'Credit limit')}${stat('dollar.svg', money(c.avail), 'Available credit')}${stat('percent.svg', c.used, 'Of your limit used', c.high)}
+  </div>
+  <div class="abs row" style="left:62px;top:410px;width:1317px;height:580px;gap:32px">
+    <div class="panel col" style="flex:1;height:100%;padding:32px;gap:32px">
+      <div class="col" style="gap:8px"><div class="h24">Make a payment</div><div class="b16 ${c.late ? 'or b16s' : 'mint'}">${c.late ? warnIco('#ff6021', 16) + ' ' : ''}${c.due}</div></div>
+      <div class="col between" style="flex:1">
+        <div class="s20">How much do you want to pay?</div>
+        ${c.opts.map(radio).join('')}
+        <div class="radio ${st.pay.choice === 'other' ? 'on' : ''} ${dis ? 'dis' : ''}" data-act="${dis ? '' : 'pick:other'}"><div class="rl"><span class="dot"></span><span class="s20">Other amount</span></div><div class="rd b16 mint">Enter any amount up to $386.42, the balance in your checking account.</div></div>
+      </div></div>
+    <div class="panel col" style="flex:1;height:100%;padding:32px;gap:32px">
+      <div class="h24">Payment details</div>
+      ${dis ? `<div class="col center" style="flex:1;gap:16px"><img class="ico40" src="${A('card.svg')}" alt=""><div class="h24">Nothing to pay right now.</div><div class="b16 mint">Your Capital One card has no balance. New purchases will show here.</div></div>` : `
+      <div class="col" style="gap:8px"><label class="s20" for="payAmt">${st.pay.choice && st.pay.choice !== 'other' ? 'Payment amount' : 'Other amount'}</label>
+        <input class="inp ${p.over ? 'bad' : ''}" id="payAmt" inputmode="decimal" placeholder="$0.00" value="${st.pay.amount ? '$' + st.pay.amount : ''}" style="color:${p.over || !st.pay.amount ? '#ff6021' : '#fff8ef'}">
+        <div id="payErr" class="b14 red" style="${p.over ? '' : 'display:none'}">That’s more than the $386.42 in your checking account.</div></div>
+      <div class="col" style="gap:8px"><div class="s20">Pay from</div><div class="inp row between" style="padding:24px"><span>Wells Fargo Checking •••• 1234 · $386.42 available</span><img src="${A('chevron-o.svg')}" style="width:16px;height:16px" alt=""></div></div>
+      <div class="col" style="gap:8px"><div class="s20">Payment date</div><div class="row" style="gap:8px">${c.date.map((d, i) => `<input class="inp" value="${d}" aria-label="${['Day', 'Month', 'Year'][i]}" style="flex:1;min-width:0">`).join('')}</div></div>
+      <div class="row between" style="margin-top:auto"><button class="btn" data-act="cancelPay">Cancel payment</button><button class="btn o" id="payBtn" data-act="confirmPay" ${p.over || p.empty ? 'disabled' : ''}>Confirm Payment</button></div>`}
+    </div>
+  </div></div>`;
+}
+function creditEmpty() {
+  const stat = (ico, t) => `<div class="stat" style="width:240px"><img class="ico40" src="${A(ico)}" alt=""><div class="col center" style="gap:4px"><div class="h24 nw">${t}</div><div class="b14">Not connected yet</div></div></div>`;
+  return `<div class="scr fade">${header('credit')}
+  <div class="abs panel row center" style="left:62px;top:134px;width:1317px;height:248px;gap:32px;padding:32px">
+    <div class="well col" style="width:406px;height:185px;padding:16px;text-align:left"><div class="h24">BALANCE OWED</div><div class="t72 or">$0.00</div><div class="b14" style="padding-top:8px">No credit card connected yet</div></div>
+    ${stat('card.svg', 'CREDIT LIMIT')}${stat('dollar.svg', 'AVAILABLE CREDIT')}${stat('percent.svg', 'LIMIT USED')}</div>
+  <div class="abs panel col center" style="left:62px;top:410px;width:1317px;height:578px">${emptyCard('card.svg', 'No credit card connected yet', 'Connect your credit card to see how much you owe, how close you are to your limit, and make payments from your checking account.',
+    `<button class="btn light" data-act="connect" style="margin-top:24px"><img src="${A('plus.svg')}" alt="">Connect a Card</button><div class="b14 mint" style="margin-top:12px">It only takes a few minutes, and you can disconnect anytime.</div>`)}</div></div>`;
+}
+
+// ---------- state menu ----------
+function menuHTML() {
+  const b = (label, key, val, go) => `<button class="${st[key] === val && st.auth && (key !== 'connected' || true) ? 'sel' : ''}" data-act="set:${key}:${val}:${go}">${label}</button>`;
+  return `<h4>DASHBOARD MONTH</h4>${b('Typical month', 'month', 'typical', 'dashboard')}${b('A good month', 'month', 'good', 'dashboard')}${b('A bad month', 'month', 'bad', 'dashboard')}${b('Overdraft warning', 'month', 'overdraft', 'dashboard')}
+  <hr><h4>ACCOUNTS</h4>${b('3 accounts', 'accts', 'three', 'accounts')}${b('A single account', 'accts', 'one', 'accounts')}${b('Many accounts', 'accts', 'many', 'accounts')}${b('Failed to sync', 'accts', 'failed', 'accounts')}
+  <hr><h4>GOAL</h4>${b('In progress', 'goal', 'default', 'goals')}${b('Zero progress', 'goal', 'zero', 'goals')}${b('On track', 'goal', 'ontrack', 'goals')}${b('Behind', 'goal', 'behind', 'goals')}${b('Goal met', 'goal', 'met', 'goals')}
+  <hr><h4>CREDIT</h4>${b('Payment due soon', 'credit', 'due', 'credit')}${b('Payment overdue', 'credit', 'overdue', 'credit')}${b('High utilization', 'credit', 'high', 'credit')}${b('Paid in full', 'credit', 'paid', 'credit')}
+  <hr><button data-act="signout">Sign out · start as a new user</button>`;
+}
+
+// ---------- router ----------
+const SCREENS = { signup, dashboard, accounts, transfer, goals, credit };
+let route = 'signup';
+function render() {
+  const h = location.hash.slice(1);
+  route = SCREENS[h] ? h : (st.auth ? 'dashboard' : 'signup');
+  if (route !== 'signup' && !st.auth) st.auth = true;
+  $('#app').innerHTML = SCREENS[route]();
+  $('#menu').classList.remove('open');
+  window.scrollTo(0, 0);
+  fit();
+}
+function go(r) { if (location.hash === '#' + r) render(); else location.hash = r; }
+window.addEventListener('hashchange', render);
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+function modal(html) { $('#modal').innerHTML = html ? `<div class="overlay" data-act="closeModal">${html}</div>` : ''; }
+
+function connect() {
+  st.loading = true; st.connected = true; if (st.goal === 'none') st.goal = 'default';
+  go('accounts');
+  setTimeout(() => { st.loading = false; if (route === 'accounts') render(); toast('Accounts connected'); }, 1800);
+}
+
+const ACTS = {
+  back() { if (history.length > 1) history.back(); else go('dashboard'); },
+  menu() { const m = $('#menu'); m.innerHTML = menuHTML(); m.classList.toggle('open'); },
+  login() { st.auth = true; st.connected = true; if (st.goal === 'none') st.goal = 'default'; go('dashboard'); },
+  focusSignup() { $('#fn')?.focus(); },
+  signout() { Object.assign(st, { auth: false, connected: false, goal: 'none', month: 'typical', accts: 'three', credit: 'due' }); go('signup'); },
+  connect, createGoal() { st.goal = 'zero'; go('goals'); toast('Car Fund goal created: $6,000'); },
+  newGoal() { st.goal = 'none'; render(); },
+  fixOverdraft() { st.month = 'typical'; render(); toast('Moved $100 from Emergency Savings to Checking'); },
+  retrySync() { st.loading = true; render(); setTimeout(() => { st.loading = false; st.accts = 'three'; if (route === 'accounts') render(); toast('Wells Fargo Checking synced'); }, 1500); },
+  adjust() {
+    modal(`<div class="dialog" onclick="event.stopPropagation()"><div class="h24">Adjust weekly contribution</div><div class="b16 mint" style="margin:8px 0 20px">Suggested: $282 a week to reach $6,000 by Dec 31.</div>
+      <input class="inp" id="contrib" inputmode="decimal" value="${st.contribution}" style="font-size:32px;font-weight:700">
+      <div class="row between" style="margin-top:24px"><button class="btn" data-act="closeModal">Cancel</button><button class="btn o" data-act="saveContrib">Save contribution</button></div></div>`);
+    setTimeout(() => $('#contrib')?.select(), 30);
+  },
+  saveContrib() {
+    const v = parseFloat($('#contrib').value.replace(/[^0-9.]/g, '')) || 0; st.contribution = v; modal('');
+    if (v >= 242 && (st.goal === 'default' || st.goal === 'behind')) st.goal = 'ontrack';
+    else if (v < 242 && st.goal === 'ontrack') st.goal = 'default';
+    render(); toast(`Weekly contribution set to ${money(v)}`);
+  },
+  closeModal() { modal(''); },
+  sendXfer() {
+    st.xfer.sending = true; st.xfer.status = null; render();
+    setTimeout(() => {
+      st.xfer.sending = false;
+      if (!st.xfer.failedOnce) { st.xfer.failedOnce = true; st.xfer.status = 'failed'; render(); return; }
+      const n = xferCalc().n; XF.car += n; XF.chk -= n; st.xfer.status = null; st.xfer.amount = ''; render();
+      toast(`Done! ${money(n)} moved to your Car Fund`);
+    }, 1100);
+  },
+  cancelXfer() {
+    if (st.xfer.freq === 'Weekly') {
+      modal(`<div class="dialog" onclick="event.stopPropagation()">${warnIco('#ff3b3b', 28)}<div class="h24" style="margin:12px 0">Cancel this recurring transfer?</div>
+        <div class="b16">Your weekly $130 transfer from Checking to Car Fund will stop. That’s about $780 less saved by your Dec 31 goal.</div><div class="b16" style="margin-top:14px">You can set it up again anytime.</div>
+        <div class="row" style="justify-content:flex-end;gap:12px;margin-top:20px"><button class="btn" data-act="closeModal">Keep transfer</button><button class="btn danger" data-act="confirmCancelXfer">Cancel transfer</button></div></div>`);
+    } else { st.xfer.amount = ''; st.xfer.freq = ''; st.xfer.status = null; render(); }
+  },
+  confirmCancelXfer() { modal(''); st.xfer.amount = ''; st.xfer.freq = ''; st.xfer.status = null; render(); toast('Recurring transfer canceled'); },
+  cancelPay() { st.pay = { choice: null, amount: '' }; render(); },
+  confirmPay() {
+    const n = payCalc().n, c = CREDIT[st.credit];
+    c.owed = Math.max(0, +(c.owed - n).toFixed(2)); c.avail = +(2000 - c.owed).toFixed(2); c.used = Math.round(c.owed / 20) + '%';
+    st.pay = { choice: null, amount: '' }; render(); toast(`Payment of ${money(n)} scheduled for ${c.date.join('/')}`);
+  }
+};
+function act(name, el) {
+  if (!name) return;
+  const [k, ...rest] = name.split(':'); const arg = rest.join(':');
+  if (k === 'go') return go(arg);
+  if (k === 'toast') return toast(arg);
+  if (k === 'acc') { st.openAcc[arg] = !st.openAcc[arg]; el.closest('.acc').classList.toggle('open'); return; }
+  if (k === 'sel') { if (st.selAcct === arg && el.dataset.dbl) return go(el.dataset.dbl); st.selAcct = arg; document.querySelectorAll('.acctrow').forEach(r => r.classList.toggle('sel', r === el)); if (el.dataset.dbl) go(el.dataset.dbl); return; }
+  if (k === 'pick') {
+    st.pay.choice = arg;
+    const o = CREDIT[st.credit].opts.find(o => o[0] === arg);
+    st.pay.amount = o ? o[2].toFixed(2) : '';
+    render(); if (arg === 'other') $('#payAmt')?.focus(); return;
+  }
+  if (k === 'set') { const [key, val, to] = rest; st.auth = true; st.connected = true; st.loading = false; st[key] = val; if (key !== 'goal' && st.goal === 'none') st.goal = 'default'; st.pay = { choice: null, amount: '' }; go(to); return; }
+  ACTS[k]?.(arg, el);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-act]');
+  if (!e.target.closest('#menu') && !e.target.closest('.menubtn')) $('#menu').classList.remove('open');
+  if (!t) return;
+  if (t.dataset.act === 'closeModal' && t.classList.contains('overlay') && e.target !== t) return;
+  if (t.dataset.go) { e.preventDefault(); go(t.dataset.go); } else act(t.dataset.act, t);
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'signupForm') return; e.preventDefault();
+  const v = id => $('#' + id).value.trim(), err = $('#suErr');
+  let m = '';
+  if (!v('fn') || !v('ln')) m = 'Please enter your first and last name.';
+  else if (!/^\S+@\S+\.\S+$/.test(v('em'))) m = 'Enter a valid email address.';
+  else if (v('pw').length < 8 || !/\d/.test(v('pw'))) m = 'Password needs at least 8 characters, with one number.';
+  else if (!$('#tos').checked) m = 'Please agree to the Terms of Service and Privacy Policy.';
+  document.querySelectorAll('#signupForm .inp').forEach(i => i.classList.toggle('bad', !!m && !i.value.trim()));
+  if (m) { err.textContent = m; err.style.display = 'block'; return; }
+  Object.assign(st, { auth: true, connected: false, goal: 'none' }); go('dashboard'); toast(`Welcome, ${v('fn')}! Your account is ready.`);
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'amt') {
+    st.xfer.amount = t.value.replace(/[^0-9.]/g, ''); st.xfer.status = null;
+    const c = xferCalc();
+    $('#amtBox').style.borderColor = c.over ? '#ff3b3b' : 'transparent';
+    $('#amtErr').style.display = c.over ? '' : 'none';
+    $('#xfNote').style.display = c.over ? 'none' : '';
+    $('#reviewBtn').disabled = c.empty || c.over || !st.xfer.freq;
+    $('#cmp').innerHTML = cmpInner();
+  }
+  if (t.id === 'payAmt') {
+    st.pay.amount = t.value.replace(/[^0-9.]/g, ''); if (st.pay.choice !== 'other') { st.pay.choice = 'other'; document.querySelectorAll('.radio').forEach(r => r.classList.toggle('on', r.dataset.act === 'pick:other')); }
+    const p = payCalc();
+    t.classList.toggle('bad', p.over); t.style.color = p.over || !st.pay.amount ? '#ff6021' : '#fff8ef';
+    $('#payErr').style.display = p.over ? '' : 'none'; $('#payBtn').disabled = p.over || p.empty;
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'freq') { st.xfer.freq = e.target.value; const c = xferCalc(); $('#reviewBtn').disabled = c.empty || c.over || !st.xfer.freq; }
+});
+document.addEventListener('focusout', e => {
+  if (e.target.id === 'amt' && st.xfer.amount) { const n = parseFloat(st.xfer.amount) || 0; st.xfer.amount = n.toFixed(2); e.target.value = '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2 }); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { modal(''); $('#menu').classList.remove('open'); } });
+
+// ---------- scale to window ----------
+function fit() {
+  const s = Math.min(window.innerWidth / 1440, 1.6);
+  $('#stage').style.zoom = s;
+}
+window.addEventListener('resize', fit);
+if (location.hash && location.hash !== '#signup') st.auth = true; else { st.auth = false; st.connected = false; st.goal = 'none'; }
+render();
+</script>
+</body>
+</html>

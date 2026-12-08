@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Tip Jar prototype</title>
+<meta name="claude:search" content="A clickable mobile app prototype for Tip Jar, a tip calculator. Scan a receipt or enter a bill, pick a tip percentage, see the mental-math steps and save the tip. Cream screens with teal type, soft blue waves and green buttons filling the screen like a phone app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Khand:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, plain-spoken tipping helper, built straight from the Figma file
+   IDEA: a tip jar you fill one step at a time
+   PICTURE: the app itself, 402×874 phone screen, scaled to fit
+   COLOUR and TYPE: cream #F7F9E2, teal #214555, green #A8C46E, sky #ABE0F1; Khand + Inter
+   LAYOUT: absolute positions copied from the Figma frames, one screen visible at a time */
+:root{--bg:#f7f9e2;--teal:#214555;--ink:#243c2c;--green:#a8c46e;--green-h:#97b35c;--sky:#abe0f1;--dot:#5979a0;--grey:#a5a5a2;--err:#b3261e;
+  color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);display:grid;place-items:center;overflow:hidden;font-family:Khand,system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+#stage{width:402px;height:874px;position:fixed;left:50%;top:50%;transform-origin:center center;transform:translate(-50%,-50%)}
+#phone{position:absolute;inset:0;overflow:hidden;background:var(--bg);}
+.scr{position:absolute;inset:0;display:none;background:var(--bg);overflow:hidden}
+.scr.on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.scr.on{animation:none}}
+.a{position:absolute}
+img.a,.a>img{display:block}
+.fill{width:100%;height:100%}
+.blob{left:144px;top:0;width:257.8px;height:240.6px;transform:scaleY(-1)}
+.wave{left:0;top:724px;width:402px;height:150px}
+.k{font-family:Khand,sans-serif;font-weight:700;line-height:normal}
+.kr{font-family:Khand,sans-serif;font-weight:400;line-height:normal}
+.i{font-family:Inter,system-ui,sans-serif;font-weight:700}
+button{white-space:nowrap;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #5979a0;outline-offset:3px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:var(--teal);border-radius:10px;font:700 16px/1.2 Inter,sans-serif;transition:background .15s, transform .1s}
+.btn:hover{background:var(--green-h)}.btn:active{transform:scale(.97)}
+.tipbtn{height:40px;padding:0 32px}
+.title{left:20px;width:362px;top:54px;text-align:center;font-size:48px;color:var(--ink)}
+.prog{left:107px;top:126px;width:180px;height:29px;display:flex;gap:8px;align-items:center}
+.prog>*{width:29px;height:29px;border-radius:999px;background:var(--dot);flex:none}
+.prog>.cur{width:69px;background:var(--teal)}
+.prog>button{cursor:pointer}.prog>button:hover{background:#4a6a90}
+.h36{font-size:36px;color:var(--ink)}
+/* option buttons */
+.opts{left:41px;top:348px;display:flex;flex-direction:column;gap:12px}
+.opt{width:280px;display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:10px;background:var(--teal);border:1.5px solid var(--teal);color:var(--bg);font:700 16px/normal Inter,sans-serif;text-align:left}
+.opt svg{width:24px;height:24px;flex:none}
+.opt[aria-pressed=true]{background:var(--green);color:var(--teal);border:2px solid var(--teal);padding:15.5px 19.5px}
+/* bill field */
+.field{left:20px;top:253px;width:362px;display:flex;align-items:center;gap:6px;padding:6px 16px;border:1.5px solid var(--teal);border-radius:10px;background:var(--bg)}
+.field:focus-within{border-width:2.5px;padding:5px 15px}
+.field.err{border-color:var(--err)}
+.field .cur{font:400 32px/normal Khand,sans-serif;color:var(--ink)}
+.field input{flex:1;width:100%;border:0;background:transparent;font:700 40px/normal Khand,sans-serif;color:var(--teal);padding:0;outline:none}
+.field input::placeholder{color:var(--grey)}
+.help{left:22px;top:330px;font:400 16px/1 Khand,sans-serif;color:var(--err)}
+.chips{left:20px;top:408px;width:362px;height:48px;display:flex;justify-content:space-between}
+.chip{width:80px;height:48px;border-radius:10px;background:var(--teal);border:1.5px solid var(--teal);color:var(--bg);font:700 16px/normal Inter,sans-serif}
+.chip[aria-pressed=true]{background:var(--green);color:var(--teal);border-width:2px}
+.chip:hover:not([aria-pressed=true]){background:#2c5668}
+.fb{left:29px;width:339px;font:400 16px/normal Khand,sans-serif;color:var(--ink)}
+.face{left:151px;width:96px;height:96px}
+/* math */
+.res{left:20px;top:218px;width:362px;display:flex;flex-direction:column;align-items:center;text-align:center;white-space:nowrap}
+.res p:first-child{font-size:32px;margin-bottom:-10px;color:var(--ink)}
+.res p:last-child{font-size:80px;color:var(--teal)}
+.card{left:20px;width:362px;background:var(--sky);border-radius:16px;display:flex;flex-direction:column;gap:10px}
+.steps{top:391px;padding:16px 24px}
+.row{display:flex;gap:12px;align-items:center}
+.num{width:32px;height:32px;border-radius:16px;background:var(--teal);color:var(--bg);display:grid;place-items:center;flex:none;font:700 16px/1 Inter,sans-serif}
+.row p{font:400 20px/normal Khand,sans-serif;color:var(--ink)}
+.line{display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
+/* modals */
+.dim{position:absolute;inset:0;background:rgba(15,30,38,.45);display:none;place-items:center;z-index:10}
+.dim.on{display:grid;animation:fade .18s ease}
+.panel{width:288px;background:var(--teal);border-radius:24px;color:var(--bg)}
+.sp{padding:20px 24px 24px;display:flex;flex-direction:column;gap:18px}
+.sp header{display:flex;align-items:center}
+.sp header h2{flex:1;text-align:center;font:700 36px/38px Khand,sans-serif;color:var(--bg)}
+.dt{display:flex;justify-content:space-between}
+.dt button{width:52px;height:40px;border-radius:10px;border:1.5px solid var(--bg);color:var(--bg);font:700 16px/normal Inter,sans-serif}
+.dt button[aria-pressed=true]{background:var(--green);color:var(--teal);border-width:2px}
+.tg{display:flex;justify-content:space-between;align-items:center;font:400 22px/normal Khand,sans-serif}
+.tg button{width:48px;height:28px}
+.ob{border:2px solid var(--bg);color:var(--bg);background:transparent}
+.ob:hover{background:rgba(247,249,226,.1)}
+.full{width:100%;padding:12px;line-height:1}
+.del{display:flex;gap:8px;align-items:center;justify-content:center;height:30px;color:#f2b8b5;font:700 16px/1 Inter,sans-serif;width:100%}
+.del:hover{text-decoration:underline}
+.shut{left:166px;top:756px;width:71px;height:71px;border-radius:50%}
+.hint{left:31px;top:510px;width:340px;font:400 24px/normal Khand,sans-serif;color:var(--ink);text-align:center;opacity:.8}
+</style>
+</head>
+<body>
+<div id="stage"><div id="phone">
+
+<!-- 1. Loading / landing -->
+<section class="scr on" id="landing" role="button" tabindex="0" aria-label="Tip Jar. Tap to start">
+  <img class="a" src="assets/wordmark.svg" alt="Tip Jar" style="left:39px;top:285.2px;width:177.1px;height:176.8px">
+  <div class="a" style="left:229.42px;top:285px;width:123.58px;height:174.67px">
+    <img class="a" src="assets/jar-body.svg" alt="" style="left:0;top:11.48%;width:99.9%;height:88.51%">
+    <img class="a" src="assets/jar-lid.svg" alt="" style="left:9.22%;top:0;width:79.59%;height:10.16%">
+    <img class="a" src="assets/jar-shade.svg" alt="" style="left:50.82%;top:30.43%;width:49.18%;height:69.57%;mix-blend-mode:multiply">
+    <img class="a" src="assets/jar-label.svg" alt="" style="left:17.33%;top:38.74%;width:64.42%;height:30.79%">
+    <div class="a k" style="left:31.58px;top:84px;width:61px;height:26px;display:grid;place-items:center;font-size:36px;color:#21464e;line-height:26px">T</div>
+  </div>
+  <img class="a" src="assets/landing-wave.svg" alt="" style="left:1.05px;top:650.3px;width:403.5px;height:224.1px">
+</section>
+
+<!-- 2. Home -->
+<section class="scr" id="home">
+  <img class="a blob" src="assets/blob-top.svg" alt="" style="top:-12px">
+  <img class="a" src="assets/wordmark.svg" alt="Tip Jar" style="left:21px;top:65px;width:51px;height:51px">
+  <button class="a" id="gear" aria-label="Settings" style="left:330px;top:67px;width:44px;height:44px"><img class="fill" src="assets/settings.svg" alt=""></button>
+  <h1 class="a k" style="left:58px;top:156px;width:285px;font-size:36px;text-align:center;color:var(--ink)">SCAN YOUR RECEIPT TO GET STARTED!</h1>
+  <p class="a kr" style="left:32px;top:292px;width:340px;font-size:24px;text-align:center">We’ll help calculate your tip using your bill amount and your service experience</p>
+  <div class="a" style="left:48px;top:394px;width:306px;height:279px;background:#d0d0d0;border:10px dashed var(--teal);border-radius:8px"></div>
+  <img class="a" src="assets/receipt-graphic.svg" alt="" style="left:141px;top:437px;width:120px;height:193px">
+  <button class="a btn" id="openCam" style="left:123px;top:694px;padding:12px;line-height:1"><img src="assets/camera.svg" alt="" width="16" height="16">Open Camera</button>
+  <button class="a i" id="manual" style="left:127px;top:755px;width:147px;height:19px;font-size:16px;color:var(--teal);text-decoration:underline">ENTER MANUALLY</button>
+</section>
+
+<!-- 3. Receipt scan -->
+<section class="scr" id="scan" style="background:var(--teal)">
+  <img class="a" src="assets/receipt.png" alt="Sample restaurant receipt in the camera view, total $198.00" style="left:-129px;top:-18px;width:659px;height:878.7px;object-fit:cover">
+  <img class="a" src="assets/scan1-overlay.svg" alt="" style="inset:0;width:402px;height:874px">
+  <button class="a shut" id="shutter" aria-label="Take photo"><img class="fill" id="shutImg" src="assets/shutter.svg" alt=""></button>
+</section>
+
+<!-- 4. Build tip 1 -->
+<section class="scr" id="b1">
+  <img class="a blob" src="assets/blob-top.svg" alt=""><img class="a wave" src="assets/wave-bottom.svg" alt="">
+  <h1 class="a k title">BUILD YOUR TIP</h1>
+  <div class="a prog"><span class="cur"></span><span></span><span></span><span></span></div>
+  <h2 class="a k h36" style="left:39px;top:194px;width:285px">How do you normally figure out a tip?</h2>
+  <div class="a opts" id="opts">
+    <button class="opt" aria-pressed="false"><svg aria-hidden="true" preserveAspectRatio="none" overflow="visible" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="Icon/Calculator"> <path id="Vector" d="M6 2H18C19.1046 2 20 2.89543 20 4V20C20 21.1046 19.1046 22 18 22H6C4.89543 22 4 21.1046 4 20V4C4 2.89543 4.89543 2 6 2Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/> <path id="Vector_2" d="M8 6H16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/> <path id="Vector_3" d="M16 14V18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/> <path id="Vector_4" d="M16 10H16.01M12 10H12.01M8 10H8.01M12 14H12.01M8 14H8.01M12 18H12.01M8 18H8.01" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/> </g> </svg>Calculator</button>
+    <button class="opt" aria-pressed="false"><svg aria-hidden="true" preserveAspectRatio="none" overflow="visible" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="File text"> <path id="Icon" d="M20 8L14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8ZM14 2V8H20M16 13H8M16 17H8M10 9H8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/> </g> </svg>Receipt suggestions</button>
+    <button class="opt" aria-pressed="false"><svg aria-hidden="true" preserveAspectRatio="none" overflow="visible" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="Help circle" clip-path="url(#clip0_0_61)"> <path id="Icon" d="M9.09 9C9.3251 8.33167 9.78915 7.76811 10.4 7.40913C11.0108 7.05016 11.7289 6.91894 12.4272 7.03871C13.1255 7.15849 13.7588 7.52152 14.2151 8.06353C14.6713 8.60553 14.9211 9.29152 14.92 10C14.92 12 11.92 13 11.92 13M12 17H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/> </g> <defs> <clipPath id="clip0_0_61"> <rect width="24" height="24" fill="white"/> </clipPath> </defs> </svg>Guess</button>
+    <button class="opt" aria-pressed="false"><svg aria-hidden="true" preserveAspectRatio="none" overflow="visible" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="Icon"> <path id="Vector" d="M12 4.99999C12.0011 4.60002 11.9223 4.20385 11.7681 3.83479C11.614 3.46572 11.3876 3.13122 11.1022 2.85093C10.8169 2.57065 10.4784 2.35026 10.1066 2.20272C9.73485 2.05518 9.33733 1.98347 8.93745 1.9918C8.53756 2.00014 8.14338 2.08835 7.77809 2.25126C7.4128 2.41416 7.08377 2.64847 6.81035 2.94039C6.53694 3.23232 6.32466 3.57597 6.186 3.95114C6.04735 4.32631 5.98511 4.72542 6.00295 5.12499C5.41515 5.27613 4.86945 5.55904 4.40718 5.9523C3.94491 6.34556 3.57819 6.83886 3.3348 7.39484C3.0914 7.95081 2.97771 8.55488 3.00234 9.1613C3.02697 9.76772 3.18927 10.3606 3.47695 10.895C2.97113 11.3059 2.57338 11.8342 2.31829 12.4339C2.0632 13.0336 1.95851 13.6866 2.01332 14.336C2.06812 14.9854 2.28077 15.6115 2.63276 16.16C2.98475 16.7085 3.46542 17.1626 4.03295 17.483C3.96287 18.0252 4.00469 18.5761 4.15584 19.1015C4.30699 19.627 4.56425 20.1158 4.91174 20.5379C5.25923 20.9601 5.68956 21.3065 6.17617 21.5557C6.66278 21.805 7.19533 21.9519 7.74093 21.9873C8.28653 22.0227 8.83359 21.9459 9.34834 21.7616C9.86309 21.5773 10.3346 21.2894 10.7337 20.9157C11.1328 20.5421 11.4511 20.0906 11.6689 19.5891C11.8867 19.0876 11.9994 18.5467 12 18V4.99999Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/> <path id="Vector_2" d="M12 4.99999C11.9988 4.60002 12.0776 4.20385 12.2318 3.83479C12.386 3.46572 12.6124 3.13122 12.8977 2.85093C13.1831 2.57065 13.5216 2.35026 13.8934 2.20272C14.2651 2.05518 14.6626 1.98347 15.0625 1.9918C15.4624 2.00014 15.8566 2.08835 16.2219 2.25126C16.5872 2.41416 16.9162 2.64847 17.1896 2.94039C17.463 3.23232 17.6753 3.57597 17.814 3.95114C17.9526 4.32631 18.0149 4.72542 17.997 5.12499C18.5848 5.27613 19.1305 5.55904 19.5928 5.9523C20.0551 6.34556 20.4218 6.83886 20.6652 7.39484C20.9086 7.95081 21.0223 8.55488 20.9976 9.1613C20.973 9.76772 20.8107 10.3606 20.523 10.895C21.0288 11.3059 21.4266 11.8342 21.6817 12.4339C21.9368 13.0336 22.0415 13.6866 21.9867 14.336C21.9318 14.9854 21.7192 15.6115 21.3672 16.16C21.0152 16.7085 20.5345 17.1626 19.967 17.483C20.0371 18.0252 19.9953 18.5761 19.8441 19.1015C19.693 19.627 19.4357 20.1158 19.0882 20.5379C18.7407 20.9601 18.3104 21.3065 17.8238 21.5557C17.3372 21.805 16.8046 21.9519 16.259 21.9873C15.7134 22.0227 15.1664 21.9459 14.6516 21.7616C14.1369 21.5773 13.6654 21.2894 13.2663 20.9157C12.8671 20.5421 12.5488 20.0906 12.331 19.5891C12.1133 19.0876 12.0006 18.5467 12 18V4.99999Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/> <path id="Vector_3" d="M12 5V18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/> </g> </svg>Mental math</button>
+  </div>
+  <button class="a btn tipbtn" id="b1next" style="left:39px;top:630px">Next <img src="assets/arrow-right.svg" alt="" width="20" height="20"></button>
+</section>
+
+<!-- 5. Build tip 2 -->
+<section class="scr" id="b2">
+  <img class="a blob" src="assets/blob-top.svg" alt=""><img class="a wave" src="assets/wave-bottom.svg" alt="">
+  <h1 class="a k title">BUILD YOUR TIP</h1>
+  <div class="a prog"><button data-go="b1" aria-label="Back to step 1"></button><span class="cur"></span><button data-go="math" class="fwd" aria-label="Step 3: see the math"></button><button data-go="save" class="fwd" aria-label="Step 4: save"></button></div>
+  <label class="a k h36" for="bill" id="billLbl" style="left:20px;top:203px;width:285px">Bill Amount</label>
+  <div class="a field" id="field"><span class="cur">$</span><input id="bill" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="help"></div>
+  <p class="a help" id="help" hidden>Enter your bill amount to continue</p>
+  <h2 class="a k h36" style="left:20px;top:358px;width:285px">Tip Percentage</h2>
+  <div class="a chips" id="chips" role="group" aria-label="Tip percentage">
+    <button class="chip" data-p="10" aria-pressed="false">10%</button><button class="chip" data-p="15" aria-pressed="false">15%</button><button class="chip" data-p="20" aria-pressed="false">20%</button><button class="chip" data-p="25" aria-pressed="false">25%</button>
+  </div>
+  <p class="a hint" id="hint">We will provide more feedback once you have selected a tip amount</p>
+  <img class="a face" id="face" alt="" hidden>
+  <p class="a fb" id="fb" aria-live="polite"></p>
+  <button class="a btn tipbtn" id="b2next" style="left:15px;top:700px" hidden>See the Math <img src="assets/arrow-right.svg" alt="" width="20" height="20"></button>
+</section>
+
+<!-- 6. See the math -->
+<section class="scr" id="math">
+  <img class="a blob" src="assets/blob-top.svg" alt=""><img class="a wave" src="assets/wave-bottom.svg" alt="">
+  <h1 class="a k title">BUILD YOUR TIP</h1>
+  <div class="a prog"><button data-go="b1" aria-label="Back to step 1"></button><button data-go="b2" aria-label="Back to step 2"></button><span class="cur"></span><button data-go="save" aria-label="Step 4: save"></button></div>
+  <h2 class="a k h36" style="left:20px;top:176px;width:285px">See the Math</h2>
+  <div class="a res k"><p id="mOf"></p><p id="mTip"></p></div>
+  <div class="a card steps" id="steps"><p class="k" style="font-size:24px">Step by Step:</p><div id="stepRows" style="display:contents"></div></div>
+  <div class="a line k" style="left:20px;top:600px;width:362px"><p style="font-size:28px">Total with tip</p><p id="mTot" style="font-size:36px;color:var(--teal)"></p></div>
+  <button class="a btn tipbtn" id="mathNext" style="left:16px;top:690px">Save to Tip Jar <img src="assets/arrow-right.svg" alt="" width="20" height="20"></button>
+</section>
+
+<!-- 7. Saved -->
+<section class="scr" id="save">
+  <img class="a blob" src="assets/blob-top.svg" alt=""><img class="a wave" src="assets/wave-bottom.svg" alt="">
+  <h1 class="a k title">BUILD YOUR TIP</h1>
+  <div class="a prog"><button data-go="b1" aria-label="Back to step 1"></button><button data-go="b2" aria-label="Back to step 2"></button><button data-go="math" aria-label="Back to step 3"></button><span class="cur"></span></div>
+  <div class="a" style="left:148px;top:176px;width:105.05px;height:148.47px">
+    <img class="a" src="assets/jar2-body.svg" alt="" style="left:0;top:11.48%;width:99.9%;height:88.51%">
+    <img class="a" src="assets/jar2-lid.svg" alt="" style="left:9.22%;top:0;width:79.59%;height:10.16%">
+    <img class="a" src="assets/jar2-shade.svg" alt="" style="left:50.82%;top:30.43%;width:49.18%;height:69.57%;mix-blend-mode:multiply">
+    <img class="a" src="assets/jar2-label.svg" alt="" style="left:17.33%;top:38.74%;width:64.42%;height:30.79%">
+  </div>
+  <div class="a" style="left:20px;top:336.5px;width:362px;text-align:center;display:flex;flex-direction:column;gap:2px">
+    <p class="k" style="font-size:40px">You’re all set!</p><p class="kr" style="font-size:22px">Your tip has been saved to your Tip Jar.</p>
+  </div>
+  <div class="a card" style="top:449.5px;padding:20px 24px">
+    <div class="line"><p class="kr" style="font-size:24px">Bill</p><p class="k" id="sBill" style="font-size:26px;color:var(--teal)"></p></div>
+    <div class="line"><p class="kr" style="font-size:24px" id="sTipL"></p><p class="k" id="sTip" style="font-size:26px;color:var(--teal)"></p></div>
+    <div style="height:1.5px;background:var(--teal);opacity:.35"></div>
+    <div class="line k"><p style="font-size:30px">Total</p><p id="sTot" style="font-size:36px;color:var(--teal)"></p></div>
+  </div>
+  <button class="a btn tipbtn" id="done" style="left:16px;top:690px">Done <img src="assets/arrow-right.svg" alt="" width="20" height="20"></button>
+</section>
+
+<!-- Scan complete modal -->
+<div class="dim" id="scanModal" role="dialog" aria-modal="true" aria-labelledby="scT">
+  <div class="panel" style="padding:16px 26px 30px 27px">
+    <div style="display:flex;flex-direction:column;gap:24px;align-items:center;width:235px">
+      <h2 id="scT" class="k" style="font-size:36px;color:var(--bg)">SCAN COMPLETE!</h2>
+      <button class="btn full" id="calc">Calculate Tip <img src="assets/arrow-dark.svg" alt="" width="16" height="16"></button>
+      <button class="btn full ob" id="tfm">Tip For Me <img src="assets/arrow-light.svg" alt="" width="16" height="16"></button>
+      <button class="del" id="delScan"><img src="assets/trash.svg" alt="" width="20" height="20">DELETE SCAN</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings modal -->
+<div class="dim" id="setModal" role="dialog" aria-modal="true" aria-labelledby="stT">
+  <div class="panel sp">
+    <header><span style="width:24px"></span><h2 id="stT">SETTINGS</h2><button id="setX" aria-label="Close settings" style="width:24px;height:24px"><img class="fill" src="assets/close.svg" alt=""></button></header>
+    <div style="display:flex;flex-direction:column;gap:8px"><p class="k" style="font-size:24px">Default tip</p>
+      <div class="dt" id="dt" role="group" aria-label="Default tip"><button data-p="10">10%</button><button data-p="15">15%</button><button data-p="20">20%</button><button data-p="25">25%</button></div></div>
+    <div class="tg"><span id="ruL">Round up total</span><button role="switch" id="ru" aria-labelledby="ruL"><img class="fill" alt=""></button></div>
+    <div class="tg"><span id="smL">Show math steps</span><button role="switch" id="sm" aria-labelledby="smL"><img class="fill" alt=""></button></div>
+    <button class="btn full" id="setDone">Done</button>
+  </div>
+</div>
+
+</div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const SAMPLE=198;
+const FB={
+  10:{face:'assets/face-10.svg',top:477,ft:589,t:'Looking at your bill amount and tip percentage, you may not have been happy with this service. If you were, selecting a different percentage will better reflect your experience'},
+  15:{face:'assets/face-15.svg',top:491,ft:603,t:'Looking at your bill amount and tip percentage, it seems your service was okay. If it was better, pick a higher percentage'},
+  20:{face:'assets/face-20.svg',top:495,ft:607,t:'Looking at your bill amount and tip percentage, it looks like you had great service! 20% is a standard tip for a good experience'},
+  25:{face:'assets/face-25.svg',top:492,ft:604,t:'Looking at your bill amount and tip percentage, it looks like your service was amazing! Your server will appreciate the extra thanks!'}
+};
+let set={def:20,round:false,steps:true};
+try{Object.assign(set,JSON.parse(localStorage.getItem('tipjar-settings')||'{}'))}catch(e){}
+const st={bill:null,pct:null,method:null,manual:false};
+const money=n=>'$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const r2=n=>Math.round(n*100)/100;
+
+function calc(){
+  const b=st.bill||0,p=st.pct||set.def;
+  let tip=r2(b*p/100),tot=r2(b+tip);
+  if(set.round&&tot%1){tot=Math.ceil(tot);tip=r2(tot-b)}
+  return {b,p,tip,tot,exact:r2(b*p/100)};
+}
+function steps(b,p){
+  const t10=r2(b/10),h=r2(t10/2),t20=r2(t10*2),m=money;
+  return {10:['Start with your bill: '+m(b),'Move the decimal 1 place left: '+m(t10),'That’s your 10% tip!'],
+    15:['Move the decimal 1 place left: '+m(t10),'Take half of that for 5%: '+m(h),'Add them together: '+m(r2(t10+h))],
+    20:['Move the decimal 1 place left: '+m(t10),'Double it: '+m(t20),'That’s your 20% tip!'],
+    25:['Move the decimal 1 place left: '+m(t10),'Double it for 20%: '+m(t20),'Add half of 10% ('+m(h)+'): '+m(r2(t20+h))]}[p];
+}
+
+function show(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+  if(id==='b2')renderB2();
+  if(id==='math')renderMath();
+  if(id==='save')renderSave();
+  if(id==='scan'){$('shutImg').src='assets/shutter.svg';}
+}
+
+/* landing */
+let lt=setTimeout(()=>show('home'),2600);
+const leave=()=>{clearTimeout(lt);show('home')};
+$('landing').addEventListener('click',leave);
+$('landing').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')leave()});
+
+/* home */
+$('openCam').onclick=()=>show('scan');
+$('manual').onclick=()=>{st.manual=true;st.bill=null;st.pct=null;show('b2');setTimeout(()=>$('bill').focus(),250)};
+$('gear').onclick=()=>openSet();
+
+/* scan */
+const sh=$('shutter');
+sh.addEventListener('pointerdown',()=>{$('shutImg').src='assets/shutter-pressed.svg'});
+sh.addEventListener('click',()=>{$('shutImg').src='assets/shutter-pressed.svg';st.manual=false;st.bill=SAMPLE;st.pct=null;setTimeout(()=>openDim('scanModal'),700)});
+$('calc').onclick=()=>{closeDim('scanModal');show('b1')};
+$('tfm').onclick=()=>{closeDim('scanModal');st.pct=set.def;show('save')};
+$('delScan').onclick=()=>{closeDim('scanModal');reset();show('home')};
+
+/* build 1 */
+document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+  document.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===o));st.method=o.textContent.trim()});
+$('b1next').onclick=()=>show('b2');
+
+/* build 2 */
+function renderB2(){
+  const inp=$('bill');
+  $('billLbl').textContent=st.manual?'Enter Bill Amount':'Bill Amount';
+  inp.value=st.bill?st.bill.toFixed(2):'';
+  $('field').classList.remove('err');$('help').hidden=true;
+  renderTip();
+}
+function renderTip(){
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.p===st.pct));
+  const f=FB[st.pct];
+  $('hint').hidden=!!f;$('face').hidden=!f;$('b2next').hidden=!f;
+  document.querySelectorAll('#b2 .fwd').forEach(b=>b.disabled=!f);
+  if(f){$('face').src=f.face;$('face').style.top=f.top+'px';$('fb').style.top=f.ft+'px';$('fb').textContent=f.t}else $('fb').textContent='';
+}
+$('bill').addEventListener('input',e=>{
+  let v=e.target.value.replace(/[^\d.]/g,'');const i=v.indexOf('.');
+  if(i>-1)v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'').slice(0,2);
+  e.target.value=v;st.bill=parseFloat(v)||null;
+  if(st.bill){$('field').classList.remove('err');$('help').hidden=true}
+});
+$('bill').addEventListener('blur',e=>{if(st.bill)e.target.value=st.bill.toFixed(2)});
+$('bill').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+$('chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;st.pct=+c.dataset.p;renderTip()};
+function needBill(){if(st.bill)return true;$('field').classList.add('err');$('help').hidden=false;$('bill').focus();return false}
+$('b2next').onclick=()=>{if(needBill())show('math')};
+document.querySelectorAll('.prog button').forEach(b=>b.onclick=()=>{
+  const go=b.dataset.go;
+  if((go==='math'||go==='save')&&(!st.pct||!st.bill)){if(document.querySelector('#b2.on'))needBill();return}
+  show(go)});
+
+/* math */
+function renderMath(){
+  const c=calc();
+  $('mOf').textContent=c.p+'% of '+money(c.b)+' =';
+  $('mTip').textContent=money(c.exact);
+  $('mTot').textContent=money(c.tot);
+  $('steps').style.display=set.steps?'':'none';
+  $('stepRows').innerHTML='';
+  steps(c.b,c.p).forEach((t,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML='<span class="num">'+(i+1)+'</span><p></p>';r.querySelector('p').textContent=t;$('stepRows').append(r)});
+}
+$('mathNext').onclick=()=>show('save');
+
+/* saved */
+function renderSave(){
+  const c=calc();
+  $('sBill').textContent=money(c.b);$('sTipL').textContent='Tip ('+c.p+'%)';$('sTip').textContent=money(c.tip);$('sTot').textContent=money(c.tot);
+}
+function reset(){st.bill=null;st.pct=null;st.method=null;st.manual=false;document.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false'))}
+$('done').onclick=()=>{reset();show('home')};
+
+/* modals */
+let lastFocus=null;
+function openDim(id){lastFocus=document.activeElement;$(id).classList.add('on');setTimeout(()=>$(id).querySelector('button').focus(),50)}
+function closeDim(id){$(id).classList.remove('on');lastFocus&&lastFocus.focus&&lastFocus.focus()}
+document.querySelectorAll('.dim').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.id==='setModal')closeSet()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('setModal').classList.contains('on'))closeSet();else if($('scanModal').classList.contains('on')){closeDim('scanModal');show('home')}}});
+
+/* settings */
+function renderSet(){
+  document.querySelectorAll('#dt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===set.def));
+  [['ru','round'],['sm','steps']].forEach(([id,k])=>{const b=$(id);b.setAttribute('aria-checked',set[k]);b.querySelector('img').src=set[k]?'assets/toggle-on.svg':'assets/toggle-off.svg'});
+}
+function openSet(){renderSet();openDim('setModal')}
+function closeSet(){try{localStorage.setItem('tipjar-settings',JSON.stringify(set))}catch(e){}closeDim('setModal')}
+$('dt').onclick=e=>{const b=e.target.closest('button');if(!b)return;set.def=+b.dataset.p;renderSet()};
+$('ru').onclick=()=>{set.round=!set.round;renderSet()};
+$('sm').onclick=()=>{set.steps=!set.steps;renderSet()};
+$('setX').onclick=closeSet;$('setDone').onclick=closeSet;
+
+/* fit the 402×874 phone to the window */
+function fit(){
+  const s=Math.min(innerWidth/402,innerHeight/874);
+  $('stage').style.transform='translate(-50%,-50%) scale('+s+')';
+}
+addEventListener('resize',fit);fit();
+/* deep link to a screen, e.g. #math, filled with the sample receipt */
+const h=location.hash.slice(1);
+if(['home','scan','b1','b2','math','save'].includes(h)){clearTimeout(lt);if(h!=='home'&&h!=='scan'){st.bill=SAMPLE;st.pct=h==='b1'?null:15}show(h)}
+}
+</script>
+</body>
+</html>

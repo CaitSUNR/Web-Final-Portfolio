@@ -2684,3 +2684,10 @@ html {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.prototype-note {
+  margin-top: var(--space-2);
+  font-size: 0.9rem;
+  font-style: italic;
+  opacity: 0.8;
+}
