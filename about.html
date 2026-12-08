@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Grenze+Gotisch:wght@400;500;600;700&family=Arima:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="page-about">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -25,85 +25,87 @@
     </div>
   </header>
 
-  <main id="main" class="home">
-    <section class="home-section home-section--first" aria-labelledby="page-title">
-      <div class="text-block">
-        <h1 id="page-title" class="text-block__title text-block__title--page">About</h1>
-      </div>
+  <main id="main" class="about">
 
-      <div class="about-intro">
-        <div class="about-portrait" aria-hidden="true">
-          <img src="images/brand/monogram.svg" alt="" width="98" height="132">
-        </div>
-        <div class="about-bio">
-          <p class="about-lede">Graphic design has been a part of my life for as long as I can remember.</p>
-          <p class="body">I’m Cait Stratton, a graphic designer and artist in Reno, Nevada. My interest began when I was five years old, watching my older brother work on projects for his high school design class, and I’ve been designing for nearly seven years since. In all that time I’ve never once lost interest; my hunger to learn more and push my skills further keeps growing.</p>
-        </div>
+    <!-- Hello -->
+    <section class="about-hello" aria-labelledby="page-title">
+      <h1 id="page-title" class="about-hello__title">Hello!<br>I’m a graphic designer &amp; artist<br>living in Sparks, Nevada</h1>
+      <p class="about-hello__email"><a href="mailto:caitstratton@icloud.com">caitstratton@icloud.com</a></p>
+    </section>
+
+    <!-- About Cait: photo left, bio right -->
+    <section class="about-split" aria-labelledby="about-title">
+      <div class="about-split__photo" aria-hidden="true">
+        <img src="images/brand/monogram.svg" alt="" width="98" height="132">
+      </div>
+      <div class="about-split__text">
+        <h2 id="about-title" class="about-h2">About Cait</h2>
+        <p class="body">Graphic design has been a part of my life for as long as I can remember. My interest began when I was five years old, watching my older brother work on projects for his high school design class.</p>
+        <p class="body">I’ve been designing for nearly seven years since, and I’ve never once lost interest. My hunger to learn more and push my skills further keeps growing.</p>
+        <p class="body">I don’t restrict myself to one specialty, and that’s something I deeply value. I aim to be a jack of all trades: a well-rounded designer whose skills are strong and distinctive no matter what I’m designing.</p>
       </div>
     </section>
 
-    <!-- Path -->
-    <section class="home-section" aria-labelledby="path-title">
-      <div class="text-block">
-        <h2 id="path-title" class="text-block__title">My Path</h2>
-      </div>
-      <ol class="about-path">
+    <!-- My Path: dark band, three columns -->
+    <section class="about-band" aria-labelledby="path-title">
+      <h2 id="path-title" class="about-h2 about-band__title">My Path</h2>
+      <ol class="about-cols">
         <li>
-          <h3 class="about-path__title">C3 Media, Spanish Springs High School</h3>
-          <p class="body">By my freshman year I knew graphic design was what I wanted to pursue. I spent all four years in the C3 Media graphic design program, where I helped my teacher-turned-mentor establish an in-house print shop, building my technical skills while helping the program grow through outreach to local middle schools.</p>
+          <p class="about-cols__label">High school</p>
+          <h3 class="about-cols__title">C3 Media</h3>
+          <p class="about-cols__text">Four years in Spanish Springs High School’s graphic design program, where I helped my teacher-turned-mentor establish an in-house print shop and grow the program through outreach to local middle schools.</p>
         </li>
         <li>
-          <h3 class="about-path__title">Graphic Design, University of Nevada, Reno</h3>
-          <p class="body">It was that same teacher who recommended UNR’s Graphic Design program to me, after seeing the passion and attention to detail I bring to design. It set me on the path I’m on today.</p>
+          <p class="about-cols__label">University</p>
+          <h3 class="about-cols__title">UNR Graphic Design</h3>
+          <p class="about-cols__text">That same teacher recommended the University of Nevada, Reno’s Graphic Design program to me after seeing the passion and attention to detail I bring to design. It set me on the path I’m on today.</p>
         </li>
         <li>
-          <h3 class="about-path__title">Undergraduate research, Laika Press</h3>
-          <p class="body">Working with Laika Press, a tight-knit community, has deepened my knowledge of my field and connected me with the art community here in Reno. It also taught me that education doesn’t stop at graduation: it continues your whole life, and the designers who keep learning are the ones who adapt.</p>
+          <p class="about-cols__label">Undergraduate research</p>
+          <h3 class="about-cols__title">Laika Press</h3>
+          <p class="about-cols__text">A tight-knit community that has deepened my knowledge of my field and connected me with the art community here in Reno, and taught me that education continues long after graduation.</p>
         </li>
       </ol>
     </section>
 
     <!-- How I work -->
-    <section class="home-section" aria-labelledby="approach-title">
-      <div class="text-block">
-        <h2 id="approach-title" class="text-block__title">How I Work</h2>
-      </div>
-      <div class="about-approach">
-        <blockquote class="about-quote">I want my practical skills to be what defines me as a designer, not the popularity of the design itself.</blockquote>
-        <p class="body">I don’t restrict myself to one specialty, and that’s something I deeply value. I aim to be a jack of all trades: a well-rounded designer whose skills are strong and distinctive no matter what I’m designing. It matters more to me that everything I complete is quality work than to have one or two “famous” designs. I’m open to criticism and take it as motivation to keep improving.</p>
-      </div>
+    <section class="about-centered" aria-labelledby="approach-title">
+      <h2 id="approach-title" class="about-h2">How I Work</h2>
+      <blockquote class="about-quote">“I want my practical skills to be what defines me as a designer, not the popularity of the design itself.”</blockquote>
+      <p class="body">It matters more to me that everything I complete is quality work than to have one or two “famous” designs. I’m open to criticism and take it as motivation to keep improving.</p>
     </section>
 
-    <!-- What's next -->
-    <section class="home-section" aria-labelledby="next-title">
-      <div class="text-block">
-        <h2 id="next-title" class="text-block__title">What’s Next</h2>
-      </div>
-      <ul class="about-goals">
+    <!-- What's next: three columns -->
+    <section class="about-next" aria-labelledby="next-title">
+      <h2 id="next-title" class="about-h2">What’s Next</h2>
+      <ol class="about-cols about-cols--light">
         <li>
-          <h3 class="about-goals__title">Start in Reno</h3>
-          <p class="caption">Join a local design studio, ideally working on printed pieces like posters and brochures, and learn as much as I can from a close-knit team with more experience.</p>
+          <p class="about-cols__label">First</p>
+          <h3 class="about-cols__title">Start in Reno</h3>
+          <p class="about-cols__text">Join a local design studio, ideally working on printed pieces like posters and brochures, and learn as much as I can from a close-knit team with more experience.</p>
         </li>
         <li>
-          <h3 class="about-goals__title">Go independent</h3>
-          <p class="caption">With more experience in the field, move toward freelancing and, eventually, start my own design firm.</p>
+          <p class="about-cols__label">Then</p>
+          <h3 class="about-cols__title">Go independent</h3>
+          <p class="about-cols__text">With more experience in the field, move toward freelancing and, eventually, start my own design firm.</p>
         </li>
         <li>
-          <h3 class="about-goals__title">Teach</h3>
-          <p class="caption">Teach graphic design, most likely at the secondary level, and pass on what I’ve learned to the next generation of designers.</p>
+          <p class="about-cols__label">Also</p>
+          <h3 class="about-cols__title">Teach</h3>
+          <p class="about-cols__text">Teach graphic design, most likely at the secondary level, and pass on what I’ve learned to the next generation of designers.</p>
         </li>
-      </ul>
+      </ol>
     </section>
 
-    <!-- Contact -->
-    <section class="home-section home-contact-block" id="contact" aria-labelledby="contact-title">
-      <div class="text-block">
-        <h2 id="contact-title" class="text-block__title">Contact</h2>
+    <!-- Contact band -->
+    <section class="about-contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="about-h2">I’d love to hear from you</h2>
+      <p class="about-hello__email"><a href="mailto:caitstratton@icloud.com">caitstratton@icloud.com</a></p>
+      <div class="about-pills">
+        <a class="pill" href="mailto:caitstratton@icloud.com">Email</a>
+        <a class="pill" href="tel:+17752872577">Call</a>
+        <a class="pill" href="case-studies.html">See my work</a>
       </div>
-      <address class="home-contact-block__links">
-        <a href="mailto:caitstratton@icloud.com">caitstratton@icloud.com</a>
-        <a href="tel:+17752872577">775-287-2577</a>
-      </address>
     </section>
   </main>
 
