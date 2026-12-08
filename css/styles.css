@@ -2416,3 +2416,4 @@ html {
 }
 .about-cols__photo--c3    { object-position: 50% 55%; }
 .about-cols__photo--laika { object-position: 70% 50%; }
+.about-cols__photo { width: 75%; }
