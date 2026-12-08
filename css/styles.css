@@ -2152,14 +2152,6 @@ a:hover {
 .about-band .about-cols__label { color: var(--pink); opacity: 0.75; }
 .about-band .about-cols { text-align: left; }
 
-/* Goals */
-.about-next {
-  text-align: center;
-  background: var(--pink-soft);
-}
-
-.about-next .about-cols { text-align: left; }
-
 /* Contact band */
 .about-contact {
   display: flex;
@@ -2250,4 +2242,25 @@ a:hover {
   -webkit-hyphenate-limit-after: 4;
   -webkit-hyphenate-limit-lines: 1;
   hyphenate-limit-lines: 1;
+}
+
+/* ---------- Work page: subsections inside a discipline ---------- */
+
+.work-subsection + .work-subsection { margin-top: var(--space-7); }
+
+.work-subsection__title {
+  margin-bottom: var(--space-4);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--wine);
+}
+
+/* Home hero: two work cards */
+.work-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 46rem;
 }
