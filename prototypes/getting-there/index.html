@@ -132,6 +132,7 @@ img{display:block}
 .toast{position:absolute;left:50%;top:115px;transform:translateX(-50%);background:#fff8ef;color:#004d5e;padding:14px 20px;border-radius:10px;font-weight:600;z-index:50;box-shadow:0 10px 24px rgba(0,0,0,.35);opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.show{opacity:1}
 .chk{width:16px;height:16px;accent-color:#ff6021}
+.xpick{cursor:pointer;transition:border-color .15s,background .15s}.xpick:hover{background:#0b3c48;border-color:rgba(255,96,33,.5)!important}
 select.bare{background:transparent;border:0;outline:none;appearance:none;cursor:pointer}
 select.bare option{background:#012d37}
 .amt{background:transparent;border:0;outline:none;width:500px}
@@ -158,7 +159,7 @@ const st = {
   credit: 'due',     // due | overdue | high | paid
   loading: false,
   contribution: 130,
-  xfer: { amount: '130.00', freq: 'One-time', status: null, failedOnce: false, sending: false },
+  xfer: { amount: '130.00', freq: 'One-time', status: null, failedOnce: false, sending: false, from: 'chk', to: 'goal' },
   pay: { choice: null, amount: '' },
   openAcc: {},
   selAcct: 'goal'
@@ -304,14 +305,14 @@ function accounts() {
     ['sav', 'SAVINGS  /  •••• 3456', 'Wells Fargo', '$2,460.00', 'wellsfargo.png'],
     ['goal', 'GOAL  /  •••• 2345', 'Car Fund', '$4,025.00', 'car.jpg'],
     ['cr', 'CREDIT  /  •••• 4567', 'Capital One', '$586.44 owed', 'capitalone.png']];
-  if (many) rows = rows.concat([['ally', 'SAVINGS  /  •••• 7781', 'Ally High-Yield', '$1,250.00'], ['emf', 'SAVINGS  /  •••• 7790', 'Emergency Fund', '$800.00']]);
+  if (many) rows = rows.concat([['ally', 'SAVINGS  /  •••• 7781', 'Ally High-Yield', '$1,250.00'], ['emf', 'SAVINGS  /  •••• 7790', 'Emergency Fund', '$800.00'], ['venmo', 'CASH  /  •••• 0042', 'Venmo', '$64.18'], ['disc', 'CREDIT  /  •••• 9910', 'Discover it', '$212.30 owed']]);
   if (one) rows = rows.filter(r => r[0] === 'goal');
   const go = { goal: 'goals', cr: 'credit' };
   const rowH = r => `<div class="acctrow ${st.selAcct === r[0] ? 'sel' : ''} ${failed && r[0] === 'chk' ? 'err' : ''}" data-act="sel:${r[0]}" ${go[r[0]] ? `data-dbl="${go[r[0]]}"` : ''} style="${many ? 'padding:10px 24px;row-gap:2px' : ''}">
       ${r[4] ? `<img class="logo-tile" src="${A(r[4])}" alt="${r[2]}" style="grid-row:1 / span 2;width:${many ? 44 : 52}px;height:${many ? 44 : 52}px;object-fit:${r[4] === 'car.jpg' ? 'cover' : 'contain'};align-self:center;margin-right:12px">` : '<span style="grid-row:1 / span 2"></span>'}
       <span class="b14s ${failed && r[0] === 'chk' ? 'red' : 'mint'}" style="white-space:pre">${r[1]}</span><span></span>
       <span class="h24">${r[2]}</span><span class="h24 ${r[0] === 'goal' ? 'or' : ''}" style="text-align:right">${r[3]}</span></div>`;
-  return `<div class="scr fade">${header('accounts')}
+  return `<div class="scr fade" style="min-height:${many ? 1180 : 1024}px">${header('accounts')}
   <div class="abs panel row center" style="left:62px;top:134px;width:1317px;height:248px;gap:32px;padding:32px">
     <div class="well col" style="width:406px;height:185px;padding:16px;text-align:left"><div class="h24">TOTAL ASSETS</div><div class="t72 or">${total}</div><div class="b16s mint" style="padding:12px">${sub}</div></div>
     ${stat('target-o.svg', '“CAR FUND”', 'See Goal Details', 'goals')}
@@ -323,7 +324,7 @@ function accounts() {
       ${failed ? `<div class="banner err2"><span style="flex:none">${warnIco()}</span><div style="flex:1"><div class="b14s">Wells Fargo Checking didn’t sync.</div><div class="b14 mint">Last updated Nov 15, 9:12 AM</div></div><button class="btn light" style="color:#c4161c;font-weight:600" data-act="retrySync">${refreshIco}Try again</button></div>` : ''}
       ${rows.map(rowH).join('')}
       ${one ? `<div class="b16 mint">Only your Car Fund is connected. Add checking, savings, or credit to see your full picture.</div>` : ''}
-      <div class="row" style="gap:16px"><button class="btn light" data-act="connect"><img src="${A('plus.svg')}" alt="">Connect Account</button>${many ? `<button class="btn ghost" data-act="toast:Showing all 8 accounts">Show all 8 accounts</button>` : ''}</div>
+      <div class="row" style="gap:16px"><button class="btn light" data-act="connect"><img src="${A('plus.svg')}" alt="">Connect Account</button></div>
     </div>
     <div class="panel col" style="width:487px;height:580px;padding:16px;gap:20px">
       <div class="h24">Car Fund / •••• 2345</div>
@@ -468,30 +469,46 @@ function goalsEmpty() {
 }
 
 // ---------- TRANSFER ----------
-const XF = { car: 4025, chk: 3280 };
+// transfer-eligible cash accounts (balances update after each transfer)
+const XACCTS = {
+  chk:   { bank: 'Wells Fargo', type: 'Checking', no: '4821', bal: 3280, logo: 'wellsfargo.png' },
+  sav:   { bank: 'Wells Fargo', type: 'Savings', no: '3456', bal: 2460, logo: 'wellsfargo.png' },
+  goal:  { bank: 'Car Fund', type: 'Savings', no: '2345', bal: 4025, logo: 'car.jpg', goal: true },
+  ally:  { bank: 'Ally High-Yield', type: 'Savings', no: '7781', bal: 1250, many: true },
+  emf:   { bank: 'Emergency Fund', type: 'Savings', no: '7790', bal: 800, many: true },
+  venmo: { bank: 'Venmo', type: 'Cash', no: '0042', bal: 64.18, many: true }
+};
+const xList = () => st.accts === 'one' ? ['goal'] : Object.keys(XACCTS).filter(k => !XACCTS[k].many || st.accts === 'many');
+const xName = k => `${XACCTS[k].bank} · ${XACCTS[k].type} •••• ${XACCTS[k].no}`;
+const xShort = k => `${XACCTS[k].goal ? 'Car Fund' : XACCTS[k].bank === 'Wells Fargo' ? XACCTS[k].type : XACCTS[k].bank} •••• ${XACCTS[k].no}`;
+const xLogo = (k, size) => XACCTS[k].logo
+  ? `<img class="logo-tile" src="${A(XACCTS[k].logo)}" alt="${XACCTS[k].bank}" style="width:${size}px;height:${size}px;object-fit:${XACCTS[k].logo === 'car.jpg' ? 'cover' : 'contain'}">`
+  : `<span class="logo-tile row center" style="width:${size}px;height:${size}px;background:#004d5e"><img src="${A('dollar.svg')}" alt="" style="width:${size * .5}px;height:${size * .5}px"></span>`;
+function xValidate() { const l = xList(); if (!l.includes(st.xfer.from)) st.xfer.from = l.find(k => k !== st.xfer.to) || l[0]; if (!l.includes(st.xfer.to)) st.xfer.to = l.includes('goal') ? 'goal' : l.find(k => k !== st.xfer.from); }
 function xferCalc() {
   const raw = st.xfer.amount.replace(/[^0-9.]/g, '');
   const n = parseFloat(raw) || 0;
-  return { n, empty: n <= 0, over: n > XF.chk };
+  return { n, empty: n <= 0, over: n > XACCTS[st.xfer.from].bal };
 }
 function transfer() {
   if (!st.connected) return transferEmpty();
-  const x = st.xfer, c = xferCalc();
+  xValidate();
+  const x = st.xfer, c = xferCalc(), F = XACCTS[x.from], T = XACCTS[x.to];
   const failed = x.status === 'failed';
   return `<div class="scr fade" style="min-height:${failed ? 1100 : 1024}px">${header('transfer')}
   <div class="abs col" style="left:71px;top:132px;width:1275px;gap:18px"><div class="row" style="gap:39px;align-items:flex-start">
     <div class="col" style="width:760px;gap:16px"><div class="h24">Transfer</div>
       <div class="panel col" style="padding:24px;gap:16px">
-        ${failed ? `<div class="banner err"><span style="flex:none">${warnIco('#c4161c')}</span><div style="flex:1"><div class="b16s">Transfer didn’t go through.</div><div class="b14">We couldn’t reach Wells Fargo. No money was moved.</div></div><button class="btn o" data-act="sendXfer">Try again</button></div>` : ''}
+        ${failed ? `<div class="banner err"><span style="flex:none">${warnIco('#c4161c')}</span><div style="flex:1"><div class="b16s">Transfer didn’t go through.</div><div class="b14">We couldn’t reach ${F.goal ? 'your bank' : F.bank}. No money was moved.</div></div><button class="btn o" data-act="sendXfer">Try again</button></div>` : ''}
         <div class="b16s mint">FROM</div>
-        <div class="well row between" style="height:100px;padding:13px 20px"><img class="logo-tile" src="${A('wellsfargo.png')}" alt="Wells Fargo" style="width:74px;height:74px;margin-right:16px"><div class="col" style="height:100%;justify-content:space-between;flex:1"><div class="h24">Wells Fargo · Checking •••• 4821</div><div class="b16 mint">$3,280.00 available</div></div><button class="btn ghost b16s" style="font-weight:600;margin-right:70px" data-act="toast:Only one eligible source account is connected">Change</button></div>
+        <div class="well row between" style="height:100px;padding:13px 20px;gap:16px">${xLogo(x.from, 74)}<div class="col" style="height:100%;justify-content:space-between;flex:1"><div class="h24">${xName(x.from)}</div><div class="b16 mint">${money(F.bal)} available</div></div><button class="btn ghost b16s" style="font-weight:600;margin-right:70px" data-act="pickAcct:from">Change</button></div>
         <div class="b16s mint">TO</div>
-        <div class="well row between" style="height:96px;padding:13px 20px"><div class="col" style="height:100%;justify-content:space-between"><div class="h24">Car Fund · Savings •••• 2345</div><div class="b16 mint">Current balance: $4,025.00</div></div><button class="btn ghost b16s" style="font-weight:600;margin-right:70px" data-act="toast:Car Fund is your only goal account">Change</button></div>
+        <div class="well row between" style="height:96px;padding:13px 20px;gap:16px">${xLogo(x.to, 70)}<div class="col" style="height:100%;justify-content:space-between;flex:1"><div class="h24">${xName(x.to)}</div><div class="b16 mint">Current balance: ${money(T.bal)}</div></div><button class="btn ghost b16s" style="font-weight:600;margin-right:70px" data-act="pickAcct:to">Change</button></div>
         <div class="b16s mint">AMOUNT</div>
         <div class="well row between" id="amtBox" style="height:80px;padding:0 20px;border:2px solid ${c.over ? '#ff3b3b' : 'transparent'}">
           <input class="amt t48" id="amt" inputmode="decimal" placeholder="$0.00" value="${x.amount ? '$' + x.amount : ''}" aria-label="Transfer amount">
           <span class="s20 mint" style="width:76px">USD</span></div>
-        <div id="amtErr" class="b14 red" style="margin-top:-8px;${c.over ? '' : 'display:none'}">Amount is more than the $3,280.00 available in Checking.</div>
+        <div id="amtErr" class="b14 red" style="margin-top:-8px;${c.over ? '' : 'display:none'}">Amount is more than the ${money(F.bal)} available in ${F.goal ? 'Car Fund' : F.bank === 'Wells Fargo' ? F.type : F.bank}.</div>
         <div style="display:grid;grid-template-columns:272px 200px;row-gap:12px;width:489px">
           <span class="b16 mint">Transfer date</span><span class="b16 mint">Frequency</span>
           <span class="h24 nw">Today · Nov 14, 2026</span>
@@ -510,13 +527,15 @@ function transfer() {
 }
 function cmpInner() {
   const x = st.xfer, c = xferCalc(), ok = !c.empty && !c.over;
-  const after = XF.car + (ok ? c.n : 0), pct = after / 6000;
-  const sub = ok ? `${money(c.n)} towards your goal.` : c.over ? 'Fix the amount to see what changes.' : 'Enter an amount to see what changes.';
+  const F = XACCTS[x.from], T = XACCTS[x.to], G = XACCTS.goal;
+  const delta = ok ? (T.goal ? c.n : F.goal ? -c.n : 0) : 0;
+  const after = G.bal + delta, pct = after / 6000;
+  const sub = ok ? (T.goal ? `${money(c.n)} towards your goal.` : F.goal ? `${money(c.n)} out of your goal, into ${xShort(x.to)}.` : `${money(c.n)} into ${xShort(x.to)}. Your goal doesn’t change.`) : c.over ? 'Fix the amount to see what changes.' : 'Enter an amount to see what changes.';
   const note = x.status === 'failed' ? 'Your balances haven’t changed. Nothing moves until a transfer goes through.' : 'You’ll review timing and any fees before confirming. No money has moved yet.';
   const box = (t, b, a, or) => `<div class="well" style="height:110px;padding:14px 16px;position:relative"><div class="b16s">${t}</div><div class="abs s20 mint" style="left:16px;top:54px">${money(b)}</div><div class="abs h24 ${ok && or ? 'or' : ''}" style="right:16px;top:50px">${ok ? money(a) : '—'}</div></div>`;
   return `<div class="t48">See what this move changes.</div><div class="s20 mint">${sub}</div>
     <div class="row between b14 mint"><span>BEFORE</span><span>AFTER TRANSFER</span></div>
-    ${box('Car Fund •••• 2345', XF.car, XF.car + c.n, 1)}${box('Checking •••• 4821', XF.chk, XF.chk - c.n, 0)}
+    ${box(xShort(x.to), T.bal, T.bal + c.n, 1)}${box(xShort(x.from), F.bal, F.bal - c.n, 0)}
     <div class="row between b16"><span class="b16s">${Math.floor(pct * 100)}% of $6,000 goal</span><span class="mint">${money(Math.max(0, 6000 - after), 0)} left to save</span></div>
     <div class="track" style="height:8px;border-radius:99px"><div class="fill" style="width:${(Math.min(1, pct) * 100).toFixed(1)}%;border-radius:99px"></div></div>
     <div class="b16 mint">${note}</div>`;
@@ -627,7 +646,7 @@ const ACTS = {
   fixOverdraft() { st.month = 'typical'; render(); toast('Moved $100 from Emergency Savings to Checking'); },
   retrySync() { st.loading = true; render(); setTimeout(() => { st.loading = false; st.accts = 'three'; if (route === 'accounts') render(); toast('Wells Fargo Checking synced'); }, 1500); },
   adjust() {
-    modal(`<div class="dialog" onclick="event.stopPropagation()"><div class="h24">Adjust weekly contribution</div><div class="b16 mint" style="margin:8px 0 20px">Suggested: $282 a week to reach $6,000 by Dec 31.</div>
+    modal(`<div class="dialog"><div class="h24">Adjust weekly contribution</div><div class="b16 mint" style="margin:8px 0 20px">Suggested: $282 a week to reach $6,000 by Dec 31.</div>
       <input class="inp" id="contrib" inputmode="decimal" value="${st.contribution}" style="font-size:32px;font-weight:700">
       <div class="row between" style="margin-top:24px"><button class="btn" data-act="closeModal">Cancel</button><button class="btn o" data-act="saveContrib">Save contribution</button></div></div>`);
     setTimeout(() => $('#contrib')?.select(), 30);
@@ -644,18 +663,34 @@ const ACTS = {
     setTimeout(() => {
       st.xfer.sending = false;
       if (!st.xfer.failedOnce) { st.xfer.failedOnce = true; st.xfer.status = 'failed'; render(); return; }
-      const n = xferCalc().n; XF.car += n; XF.chk -= n; st.xfer.status = null; st.xfer.amount = ''; render();
-      toast(`Done! ${money(n)} moved to your Car Fund`);
+      const n = xferCalc().n, F = XACCTS[st.xfer.from], T = XACCTS[st.xfer.to]; T.bal = +(T.bal + n).toFixed(2); F.bal = +(F.bal - n).toFixed(2); st.xfer.status = null; st.xfer.amount = ''; render();
+      toast(`Done! ${money(n)} moved to ${xShort(st.xfer.to)}`);
     }, 1100);
   },
   cancelXfer() {
     if (st.xfer.freq === 'Weekly') {
-      modal(`<div class="dialog" onclick="event.stopPropagation()">${warnIco('#ff3b3b', 28)}<div class="h24" style="margin:12px 0">Cancel this recurring transfer?</div>
+      modal(`<div class="dialog">${warnIco('#ff3b3b', 28)}<div class="h24" style="margin:12px 0">Cancel this recurring transfer?</div>
         <div class="b16">Your weekly $130 transfer from Checking to Car Fund will stop. That’s about $780 less saved by your Dec 31 goal.</div><div class="b16" style="margin-top:14px">You can set it up again anytime.</div>
         <div class="row" style="justify-content:flex-end;gap:12px;margin-top:20px"><button class="btn" data-act="closeModal">Keep transfer</button><button class="btn danger" data-act="confirmCancelXfer">Cancel transfer</button></div></div>`);
     } else { st.xfer.amount = ''; st.xfer.freq = ''; st.xfer.status = null; render(); }
   },
   confirmCancelXfer() { modal(''); st.xfer.amount = ''; st.xfer.freq = ''; st.xfer.status = null; render(); toast('Recurring transfer canceled'); },
+  pickAcct(side) {
+    const l = xList();
+    if (l.length < 2) return toast('Connect another account to choose a different one');
+    const other = side === 'from' ? st.xfer.to : st.xfer.from;
+    modal(`<div class="dialog" style="width:560px"><div class="h24">Transfer ${side === 'from' ? 'from' : 'to'}</div>
+      <div class="b16 mint" style="margin:6px 0 16px">${l.length} connected cash accounts${st.accts === 'many' ? '. Credit cards can’t send transfers.' : ''}</div>
+      <div class="col" style="gap:8px;max-height:520px;overflow:auto">${l.map(k => `<button class="well row xpick ${k === st.xfer[side] ? 'cur' : ''}" data-act="setAcct:${side}:${k}" style="gap:16px;padding:12px 16px;text-align:left;border:2px solid ${k === st.xfer[side] ? '#ff6021' : 'transparent'}">
+        ${xLogo(k, 48)}<div style="flex:1"><div class="b16s">${xName(k)}</div><div class="b14 mint">${k === other ? (side === 'from' ? 'Currently the destination · picking it swaps them' : 'Currently the source · picking it swaps them') : money(XACCTS[k].bal) + (side === 'from' ? ' available' : ' balance')}</div></div>
+        ${k === st.xfer[side] ? '<span class="b14s or">Selected</span>' : ''}</button>`).join('')}</div>
+      <div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn" data-act="closeModal">Close</button></div></div>`);
+  },
+  setAcct(arg) {
+    const [side, k] = arg.split(':'), o = side === 'from' ? 'to' : 'from';
+    if (st.xfer[o] === k) st.xfer[o] = st.xfer[side];
+    st.xfer[side] = k; st.xfer.status = null; modal(''); render();
+  },
   cancelPay() { st.pay = { choice: null, amount: '' }; render(); },
   confirmPay() {
     const n = payCalc().n, c = CREDIT[st.credit];
