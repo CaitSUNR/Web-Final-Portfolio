@@ -2653,8 +2653,16 @@ html {
 
 /* Typography page: one wide card on white so the whole specimen shows */
 .featured--type {
-  grid-template-columns: minmax(0, 36rem);
-  justify-content: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+@media (max-width: 760px) {
+  .featured--type {
+    grid-template-columns: minmax(0, 24rem);
+    justify-content: center;
+  }
 }
 
 .featured--type .featured__slide img {
@@ -2690,4 +2698,14 @@ html {
   font-size: 0.9rem;
   font-style: italic;
   opacity: 0.8;
+}
+
+/* Piece pages: captioned figures (Harriz) */
+.piece__figure { margin: 0; }
+
+.piece__figure figcaption {
+  margin-top: var(--space-2);
+  font-size: 0.95rem;
+  text-align: center;
+  opacity: 0.85;
 }
