@@ -105,7 +105,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #5979
     <img class="a" src="assets/jar-lid.svg" alt="" style="left:9.22%;top:0;width:79.59%;height:10.16%">
     <img class="a" src="assets/jar-shade.svg" alt="" style="left:50.82%;top:30.43%;width:49.18%;height:69.57%;mix-blend-mode:multiply">
     <img class="a" src="assets/jar-label.svg" alt="" style="left:17.33%;top:38.74%;width:64.42%;height:30.79%">
-    <div class="a k" style="left:31.58px;top:84px;width:61px;height:26px;display:grid;place-items:center;font-size:36px;color:#21464e;line-height:26px">T</div>
+    <div class="a k" id="tipsTxt" style="left:31.58px;top:84px;width:61px;height:26px;display:grid;place-items:center;font-size:36px;color:#21464e;line-height:26px">T</div>
   </div>
   <img class="a" src="assets/landing-wave.svg" alt="" style="left:1.05px;top:650.3px;width:403.5px;height:224.1px">
 </section>
@@ -262,6 +262,8 @@ function show(id){
 }
 
 /* landing */
+/* TIPS typewriter (Figma: T → TI → TIP → TIPS, after-delay 80ms each) */
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{const el=$('tipsTxt'),w=['T','TI','TIP','TIPS'];let i=0;const t=setInterval(()=>{el.textContent=w[++i];if(i>=w.length-1)clearInterval(t)},80)});
 let lt=setTimeout(()=>show('home'),2600);
 const leave=()=>{clearTimeout(lt);show('home')};
 $('landing').addEventListener('click',leave);
