@@ -2650,3 +2650,14 @@ html {
 @media (max-width: 760px) {
   .featured--packaging { grid-template-columns: minmax(0, 20rem); justify-content: center; }
 }
+
+/* Typography page: one wide card on white so the whole specimen shows */
+.featured--type {
+  grid-template-columns: minmax(0, 36rem);
+  justify-content: center;
+}
+
+.featured--type .featured__slide img {
+  object-fit: contain;
+  background: #fff;
+}
