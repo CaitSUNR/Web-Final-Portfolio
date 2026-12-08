@@ -25,56 +25,95 @@
     </div>
   </header>
 
-  <main id="main" class="cs">
+  <main id="main" class="case-study">
 
-    <!-- Title -->
-    <header class="cs-header">
-      <p class="cs-kicker">UI/UX Case Study</p>
-      <h1 id="title" class="cs-title">Getting There</h1>
-      <p class="cs-subtitle">A Kakeibo-inspired desktop finance app that encourages a college student toward her $6,000 car fund.</p>
-      <dl class="cs-meta">
-        <div><dt>Platform</dt><dd>Desktop web app</dd></div>
-        <div><dt>Role</dt><dd>Research, UX, UI &amp; brand design</dd></div>
-        <div><dt>Tools</dt><dd>Figma, Claude Code</dd></div>
-      </dl>
-    </header>
-
-    <div class="cs-wide">
+    <!-- Hero -->
+    <section class="case-hero" aria-labelledby="title">
+      <h1 id="title" class="text-block__title text-block__title--page">Getting There</h1>
       <div class="hero__banner hero__banner--getting-there">
         <img src="images/kakeibo/logo.svg" alt="Getting There logo: bold wordmark ending in rising orange bars" width="392" height="116">
       </div>
-    </div>
-
-    <!-- Introduction -->
-    <section class="cs-section" id="introduction" aria-labelledby="intro-title">
-      <h2 id="intro-title" class="cs-h2">Introduction</h2>
-      <p class="body">Inspired by the Japanese Kakeibo method, this project explores how financial planning can become a more intentional and engaging experience. The challenge was to create a desktop financial web app that helps a user of our choosing understand where their money goes, recognize spending habits, and work toward a specific savings goal while also having a unique feature that makes it stand out from other financial apps.</p>
-
-      <h3 class="cs-h3">Problem statement</h3>
-      <p class="cs-statement">How can a financial app encourage its user, so that taking control of her finances feels less monumental?</p>
-
-      <h3 class="cs-h3">Project goals</h3>
-      <ol class="cs-goals">
-        <li>Help Ava understand where her money goes.</li>
-        <li>Help her recognize her spending habits.</li>
-        <li>Move her toward one specific goal: $6,000 for a new car by December 31st, 2026.</li>
-        <li>Stand out from other financial apps with a unique feature: encouragement.</li>
-      </ol>
     </section>
 
-    <p class="cs-break" aria-hidden="true">· · ·</p>
+    <!-- Table of contents -->
+    <nav class="card" aria-labelledby="contents-title">
+      <h2 id="contents-title" class="section-title">Content</h2>
+      <hr class="rule">
+      <ol class="toc">
+        <li>
+          <span class="toc__num">01</span>
+          <div>
+            <a href="#challenge">Challenge</a>
+            <span class="toc__sub"><a href="#persona">Persona</a></span>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num">02</span>
+          <div>
+            <a href="#process">Process</a>
+            <span class="toc__sub">
+              <a href="#research">Research</a> &nbsp;·&nbsp;
+              <a href="#wireframes">Wireframes</a> &nbsp;·&nbsp;
+              <a href="#branding">Branding</a> &nbsp;·&nbsp;
+              <a href="#library">Library</a>
+            </span>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num">03</span>
+          <div>
+            <a href="#product">Product</a>
+            <span class="toc__sub">
+              <a href="#product">Product in mockup</a> &nbsp;·&nbsp;
+              <a href="#first-round-vs-final">First round vs. final</a> &nbsp;·&nbsp;
+              <a href="#dashboard">The Dashboard</a> &nbsp;·&nbsp;
+              <a href="#accounts">The Accounts</a> &nbsp;·&nbsp;
+              <a href="#goal">The Goal</a> &nbsp;·&nbsp;
+              <a href="#transfer">The Transfer</a> &nbsp;·&nbsp;
+              <a href="#credit">Credit</a> &nbsp;·&nbsp;
+              <a href="#dashboard-states">Alternate states</a> &nbsp;·&nbsp;
+              <a href="#side-by-side">Side by side</a>
+            </span>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num">04</span>
+          <div><a href="#final-statement">Final Statement</a></div>
+        </li>
+        <li>
+          <span class="toc__num">05</span>
+          <div><a href="#contact">Contact</a></div>
+        </li>
+      </ol>
+    </nav>
 
-    <!-- Discovery -->
-    <section class="cs-section" id="discovery" aria-labelledby="discovery-title">
-      <h2 id="discovery-title" class="cs-h2">Discovery</h2>
+    <!-- 01 Challenge -->
+    <section class="card" id="challenge" aria-labelledby="challenge-title">
+      <h2 id="challenge-title" class="section-title">Challenge</h2>
+      <hr class="rule">
+      <p class="body">Inspired by the Japanese Kakeibo method, this project explores how financial planning can become a more intentional and engaging experience. The challenge was to create a desktop financial web app that helps a user of our choosing understand where their money goes, recognize spending habits, and work toward a specific savings goal while also having a unique feature that makes it stand out from other financial apps.</p>
+      <p class="body">Upon doing research I noticed that most banking and financial tracking apps lacked a sense of humanity with their users. Getting There was designed specifically to be encouraging to the user to make taking control of their finances seem less monumental of a task.</p>
+    </section>
 
-      <h3 class="cs-h3" id="persona">Who it’s for: Ava</h3>
-      <figure class="cs-wide media media--wide fit-cover">
+    <section class="card" id="persona" aria-labelledby="persona-title">
+      <h3 id="persona-title" class="sub-title">Persona</h3>
+      <hr class="rule">
+      <figure class="media media--wide fit-cover">
         <img src="images/kakeibo/persona.png" alt="Persona board for Ava, a college junior saving for a new car" loading="lazy">
       </figure>
       <p class="body">It was targeted toward a fictional user Ava. She is a junior in college who lives at home with their parents, has a part time job, commutes 30+ minutes using a car that is not the most reliable and has bad gas mileage. Managing her finances is difficult as gas is expensive and a good portion of her income goes solely to keeping her car running in order to make it to her job and school. She has a set goal of $6,000 for a new car fund to replace her unreliable vehicle. Her goal has a deadline of December 31st, 2026.</p>
+    </section>
 
-      <h3 class="cs-h3" id="research">Competitive research</h3>
+    <!-- 02 Process -->
+    <section class="card" id="process" aria-labelledby="process-title">
+      <h2 id="process-title" class="section-title">Process</h2>
+      <hr class="rule">
+      <p class="body">Getting There was developed through several stages of planning, exploration, and refinement. The process began with understanding the Kakeibo method and examining existing financial platforms before moving into wireframing, interface development through a defined library of components, and eventually a working html link achievable through the use of Claude Code.</p>
+    </section>
+
+    <section class="card" id="research" aria-labelledby="research-title">
+      <h3 id="research-title" class="sub-title">Research</h3>
+      <hr class="rule">
       <p class="body">I analyzed five existing financial platforms Monarch, Copilot, Fidelity, Rocket Money, and Wells Fargo to understand how they organize accounts, display financial information, handle savings goals, and guide users through transactions. I specifically was looking with interactions with the user in which the programs were offering advice and or encouragement towards their user and their financials. The next step was to then decide what aspects of these websites to integrate into Getting There.</p>
       <div class="findings">
         <div class="finding">
@@ -118,165 +157,20 @@
           </div>
         </div>
       </div>
-
-      <aside class="cs-insight">
-        <p class="cs-insight__label">Key insight</p>
-        <p>Upon doing research I noticed that most banking and financial tracking apps lacked a sense of humanity with their users. Getting There was designed specifically to be encouraging to the user to make taking control of their finances seem less monumental of a task.</p>
-      </aside>
     </section>
 
-    <p class="cs-break" aria-hidden="true">· · ·</p>
-
-    <!-- The solution -->
-    <section class="cs-section" id="solution" aria-labelledby="solution-title">
-      <h2 id="solution-title" class="cs-h2">The solution</h2>
-      <p class="body">I then translated the selected wireframes into high-fidelity desktop interfaces. Developed the dashboard, accounts, goals, and money movement screens while accounting for different financial scenarios, empty states, and interactions. Then when approaching the 5th screen Claude utilized my library of components to create a screen I had not initially planned for defined by my utilization. I then had Claude connect the interfaces into a working web prototype. Tested the navigation and money transfer experience, identified areas for improvement, and refined the design system to support additional screens and functionality as needed.</p>
-      <figure class="cs-wide media media--wide fit-cover">
-        <img src="images/kakeibo/product-mockup.png" alt="Getting There shown in a desktop mockup" loading="lazy">
-      </figure>
-
-      <h3 class="cs-h3" id="dashboard">The Dashboard</h3>
-      <p class="body">The dashboard is Ava’s home base. Her progress toward the $6,000 car fund leads the page in large type, followed by an encouraging message and suggestions for staying on track, while her accounts and recent transactions sit to the right so she can check her money at a glance.</p>
-      <figure class="cs-wide media media--wide fit-contain">
-        <img src="images/kakeibo/screen-dashboard.png" alt="Getting There dashboard screen" loading="lazy">
-      </figure>
-      <p class="cs-label" id="dashboard-states">Alternate states</p>
-      <div class="cs-wide">
-        <div class="grid-2 grid-2--screens">
-          <figure class="media fit-cover"><img src="images/kakeibo/dashboard-good-month.png" alt="Dashboard in a good month" loading="lazy"><figcaption class="caption"><strong>Dashboard</strong> · A good month</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/dashboard-bad-month.png" alt="Dashboard in a bad month" loading="lazy"><figcaption class="caption"><strong>Dashboard</strong> · A bad month</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/dashboard-first-login.png" alt="Dashboard on first login" loading="lazy"><figcaption class="caption"><strong>Dashboard</strong> · First login</figcaption></figure>
-        </div>
-      </div>
-
-      <h3 class="cs-h3" id="accounts">The Accounts</h3>
-      <p class="body">The accounts screen gives a detailed view of Ava’s money, with her total assets, car fund, savings, and debt summarized across the top. Selecting an account, like the car fund, shows its progress toward the goal next to a list of posted transactions.</p>
-      <figure class="cs-wide media media--wide fit-contain">
-        <img src="images/kakeibo/screen-accounts.png" alt="Getting There accounts screen" loading="lazy">
-      </figure>
-      <p class="cs-label">Alternate states</p>
-      <div class="cs-wide">
-        <div class="grid-2 grid-2--screens">
-          <figure class="media fit-cover"><img src="images/kakeibo/accounts-loading.png" alt="Accounts loading" loading="lazy"><figcaption class="caption"><strong>Accounts</strong> · Loading</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/accounts-failed-sync.png" alt="Accounts failed to sync" loading="lazy"><figcaption class="caption"><strong>Accounts</strong> · Failed to sync</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/accounts-single.png" alt="Accounts with a single account" loading="lazy"><figcaption class="caption"><strong>Accounts</strong> · A single account</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/accounts-many.png" alt="Accounts with many accounts" loading="lazy"><figcaption class="caption"><strong>Accounts</strong> · Many accounts</figcaption></figure>
-        </div>
-      </div>
-
-      <h3 class="cs-h3" id="goal">The Goal</h3>
-      <p class="body">The goal screen tracks how close Ava is to her $6,000 target. It holds the app’s one chart, a balance prediction showing where her savings are headed, and pairs it with a suggested weekly contribution and savings milestones to keep her motivated.</p>
-      <figure class="cs-wide media media--wide fit-contain">
-        <img src="images/kakeibo/screen-goal.png" alt="Getting There goal screen" loading="lazy">
-      </figure>
-      <p class="cs-label">Alternate states</p>
-      <div class="cs-wide">
-        <div class="grid-2 grid-2--screens">
-          <figure class="media fit-cover"><img src="images/kakeibo/goal-zero-progress.png" alt="Goal with zero progress" loading="lazy"><figcaption class="caption"><strong>Goal</strong> · Zero progress</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/goal-on-track.png" alt="Goal on track" loading="lazy"><figcaption class="caption"><strong>Goal</strong> · On track</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/goal-behind.png" alt="Goal behind" loading="lazy"><figcaption class="caption"><strong>Goal</strong> · Behind</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/goal-met.png" alt="Goal met" loading="lazy"><figcaption class="caption"><strong>Goal</strong> · Goal met</figcaption></figure>
-        </div>
-      </div>
-
-      <h3 class="cs-h3" id="transfer">The Transfer</h3>
-      <p class="body">The transfer screen lets Ava move money between accounts, like from checking into her car fund. A balance comparison shows how each account will change before she confirms, and transfer tips remind her to leave enough in checking for upcoming bills.</p>
-      <figure class="cs-wide media media--wide fit-contain">
-        <img src="images/kakeibo/screen-transfer.png" alt="Getting There transfer screen" loading="lazy">
-      </figure>
-      <p class="cs-label">Alternate states</p>
-      <div class="cs-wide">
-        <div class="grid-2 grid-2--screens">
-          <figure class="media fit-cover"><img src="images/kakeibo/transfer-empty.png" alt="Transfer form empty" loading="lazy"><figcaption class="caption"><strong>Transfer</strong> · Empty</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/transfer-partial.png" alt="Transfer form partially filled" loading="lazy"><figcaption class="caption"><strong>Transfer</strong> · Partially filled</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/transfer-validation-error.png" alt="Transfer validation error" loading="lazy"><figcaption class="caption"><strong>Transfer</strong> · Validation error</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/transfer-save-failed.png" alt="Transfer save failed" loading="lazy"><figcaption class="caption"><strong>Transfer</strong> · Save failed</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/transfer-destructive-confirm.png" alt="Transfer destructive confirmation" loading="lazy"><figcaption class="caption"><strong>Transfer</strong> · Destructive confirm</figcaption></figure>
-        </div>
-      </div>
-
-      <h3 class="cs-h3" id="credit">Credit</h3>
-      <p class="body">The credit screen shows what Ava owes on her credit card along with her credit limit, available credit, and how much of it she’s using. She can choose a payment amount, see what each option means, and schedule the payment from her checking account.</p>
-      <figure class="cs-wide media media--wide fit-contain">
-        <img src="images/kakeibo/screen-credit.png" alt="Getting There credit screen" loading="lazy">
-      </figure>
-      <p class="cs-label">Alternate states</p>
-      <div class="cs-wide">
-        <div class="grid-2 grid-2--screens">
-          <figure class="media fit-cover"><img src="images/kakeibo/credit-empty.png" alt="Credit empty" loading="lazy"><figcaption class="caption"><strong>Credit</strong> · Empty</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/credit-overdue.png" alt="Credit payment overdue" loading="lazy"><figcaption class="caption"><strong>Credit</strong> · Payment overdue</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/credit-high-utilization.png" alt="Credit high utilization" loading="lazy"><figcaption class="caption"><strong>Credit</strong> · High utilization</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/credit-other-amount-error.png" alt="Credit other amount error" loading="lazy"><figcaption class="caption"><strong>Credit</strong> · Other amount error</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/credit-paid-in-full.png" alt="Credit paid in full" loading="lazy"><figcaption class="caption"><strong>Credit</strong> · Paid in full</figcaption></figure>
-        </div>
-      </div>
-
-      <h3 class="cs-h3" id="first-round-vs-final">What changed</h3>
-      <div class="cs-wide cs-stack">
-        <h4 class="label">Dashboard</h4>
-        <div class="grid-2 grid-2--screens">
-          <figure class="media fit-cover">
-            <img src="images/kakeibo/dashboard-first-round.png" alt="Dashboard, first round" loading="lazy">
-            <figcaption><p class="caption"><strong>First round</strong></p><p class="caption">Led with a pie chart of percent completed and a large “Amazing Job!” banner. The header text ran into the navigation.</p></figcaption>
-          </figure>
-          <figure class="media fit-cover">
-            <img src="images/kakeibo/dashboard-final.png" alt="Dashboard, final" loading="lazy">
-            <figcaption><p class="caption"><strong>Final</strong></p><p class="caption">Leads with the dollars left to her goal and a progress bar, and adds suggestions for staying on track.</p></figcaption>
-          </figure>
-        </div>
-
-        <h4 class="label">Accounts</h4>
-        <div class="grid-2 grid-2--screens">
-          <figure class="media fit-cover">
-            <img src="images/kakeibo/accounts-first-round.png" alt="Accounts, first round" loading="lazy">
-            <figcaption><p class="caption"><strong>First round</strong></p><p class="caption">Four large cards with bank logos, and balances that broke across two lines.</p></figcaption>
-          </figure>
-          <figure class="media fit-cover">
-            <img src="images/kakeibo/accounts-final.png" alt="Accounts, final" loading="lazy">
-            <figcaption><p class="caption"><strong>Final</strong></p><p class="caption">Lists the accounts with the goal account highlighted, adds a car fund card with progress toward $6,000, and a list of posted transactions.</p></figcaption>
-          </figure>
-        </div>
-
-        <h4 class="label">Goal</h4>
-        <div class="grid-2 grid-2--screens">
-          <figure class="media fit-cover">
-            <img src="images/kakeibo/goal-first-round.png" alt="Goal, first round" loading="lazy">
-            <figcaption><p class="caption"><strong>First round</strong></p><p class="caption">Reused the dashboard’s pie chart and congratulations card.</p></figcaption>
-          </figure>
-          <figure class="media fit-cover">
-            <img src="images/kakeibo/goal-final.png" alt="Goal, final" loading="lazy">
-            <figcaption><p class="caption"><strong>Final</strong></p><p class="caption">Shows progress as a bar with the amount to go, then adds a balance prediction chart, a suggested weekly contribution and savings milestones.</p></figcaption>
-          </figure>
-        </div>
-
-        <h4 class="label">Transfer</h4>
-        <div class="grid-2 grid-2--screens">
-          <figure class="media fit-cover">
-            <img src="images/kakeibo/transfer-first-round.png" alt="Transfer, first round" loading="lazy">
-            <figcaption><p class="caption"><strong>First round</strong></p><p class="caption">Only an account picker, with a car photo and placeholder “Balance / Subtitle” text.</p></figcaption>
-          </figure>
-          <figure class="media fit-cover">
-            <img src="images/kakeibo/transfer-final.png" alt="Transfer, final" loading="lazy">
-            <figcaption><p class="caption"><strong>Final</strong></p><p class="caption">A full transfer form with from, to, amount and date, plus a balance comparison that shows what the move changes before she confirms.</p></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <p class="cs-break" aria-hidden="true">· · ·</p>
-
-    <!-- Behind the scenes -->
-    <section class="cs-section" id="process" aria-labelledby="process-title">
-      <h2 id="process-title" class="cs-h2">Behind the scenes</h2>
-      <p class="body">Getting There was developed through several stages of planning, exploration, and refinement. The process began with understanding the Kakeibo method and examining existing financial platforms before moving into wireframing, interface development through a defined library of components, and eventually a working html link achievable through the use of Claude Code.</p>
-
-      <h3 class="cs-h3" id="wireframes">Stage 1: Wireframes</h3>
-      <p class="body">Developed 3 structural approaches for the dashboard, accounts, savings goals, and money movement (aka a transfer) screens each. Playing with different layouts and navigation systems before selecting the direction that best supported the overall product.</p>
-      <figure class="cs-wide media media--wide fit-contain">
+    <section class="card" id="wireframes" aria-labelledby="wireframes-title">
+      <h3 id="wireframes-title" class="sub-title">Wireframes</h3>
+      <hr class="rule">
+      <figure class="media media--wide fit-contain">
         <img src="images/kakeibo/wireframes.png" alt="Getting There wireframes for the dashboard, accounts, goal and transfer screens" loading="lazy">
       </figure>
+      <p class="body">Developed 3 structural approaches for the dashboard, accounts, savings goals, and money movement (aka a transfer) screens each. Playing with different layouts and navigation systems before selecting the direction that best supported the overall product.</p>
+    </section>
 
-      <h3 class="cs-h3" id="branding">Stage 2: Branding</h3>
+    <section class="card" id="branding" aria-labelledby="branding-title">
+      <h3 id="branding-title" class="sub-title">Branding</h3>
+      <hr class="rule">
       <div class="branding">
         <p class="body">I built the visual foundation of Getting There, including its name, typography, color palette, and overall interface style. Focused on creating a clear and approachable financial experience through a unique color combination, dynamic type and a reusable component library. With defined typography, color variables, buttons, navigation elements, data displays, and form components. I also developed component variations and states to maintain consistency across the product.</p>
 
@@ -312,51 +206,210 @@
         </div>
         <p class="caption">Inter Bold makes balances and goal amounts the loudest thing on screen, while Inter Regular handles body copy, labels and captions without competing for attention.</p>
       </div>
+    </section>
 
-      <h3 class="cs-h3" id="library">Stage 3: Component library</h3>
-      <div class="cs-wide">
-        <div class="grid-2">
-          <figure class="media">
-            <div class="tile tile--getting-there"><img src="images/kakeibo/lib-goal-hero.png" alt="Goal hero component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Goal hero</strong> · headline goal with progress at a glance</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--getting-there"><img src="images/kakeibo/lib-transaction-cards.png" alt="Transaction cards component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Transaction cards</strong> · recent spending, categorized</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--getting-there"><img src="images/kakeibo/lib-account-list.png" alt="Account list component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Account list</strong> · balances across every account</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--getting-there"><img src="images/kakeibo/lib-car-fund-card.png" alt="Car fund card component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Car fund card</strong> · large account card for a savings goal</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--getting-there"><img src="images/kakeibo/lib-goal-progress.png" alt="Goal progress bar component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Goal progress</strong> · bar showing distance to the goal</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--getting-there"><img src="images/kakeibo/lib-balance-prediction.png" alt="Balance prediction chart component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Balance prediction</strong> · chart projecting future balance</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--getting-there"><img src="images/kakeibo/lib-suggestions.png" alt="Suggestions component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Suggestions</strong> · posted transactions with a suggested contribution</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--getting-there"><img src="images/kakeibo/lib-balance-comparison.png" alt="Balance comparison component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Balance comparison</strong> · before-and-after preview of a transfer</figcaption>
-          </figure>
-        </div>
+    <section class="card" id="library" aria-labelledby="library-title">
+      <h3 id="library-title" class="sub-title">Library</h3>
+      <hr class="rule">
+      <div class="grid-2">
+        <figure class="media">
+          <div class="tile tile--getting-there"><img src="images/kakeibo/lib-goal-hero.png" alt="Goal hero component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Goal hero</strong> · headline goal with progress at a glance</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--getting-there"><img src="images/kakeibo/lib-transaction-cards.png" alt="Transaction cards component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Transaction cards</strong> · recent spending, categorized</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--getting-there"><img src="images/kakeibo/lib-account-list.png" alt="Account list component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Account list</strong> · balances across every account</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--getting-there"><img src="images/kakeibo/lib-car-fund-card.png" alt="Car fund card component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Car fund card</strong> · large account card for a savings goal</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--getting-there"><img src="images/kakeibo/lib-goal-progress.png" alt="Goal progress bar component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Goal progress</strong> · bar showing distance to the goal</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--getting-there"><img src="images/kakeibo/lib-balance-prediction.png" alt="Balance prediction chart component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Balance prediction</strong> · chart projecting future balance</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--getting-there"><img src="images/kakeibo/lib-suggestions.png" alt="Suggestions component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Suggestions</strong> · posted transactions with a suggested contribution</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--getting-there"><img src="images/kakeibo/lib-balance-comparison.png" alt="Balance comparison component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Balance comparison</strong> · before-and-after preview of a transfer</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 03 Product -->
+    <section class="card" id="product" aria-labelledby="product-title">
+      <h2 id="product-title" class="section-title">Product</h2>
+      <hr class="rule">
+      <figure class="media media--wide fit-cover">
+        <img src="images/kakeibo/product-mockup.png" alt="Getting There shown in a desktop mockup" loading="lazy">
+      </figure>
+      <p class="body">I then translated the selected wireframes into high-fidelity desktop interfaces. Developed the dashboard, accounts, goals, and money movement screens while accounting for different financial scenarios, empty states, and interactions. Then when approaching the 5th screen Claude utilized my library of components to create a screen I had not initially planned for defined by my utilization. I then had Claude connect the interfaces into a working web prototype. Tested the navigation and money transfer experience, identified areas for improvement, and refined the design system to support additional screens and functionality as needed.</p>
+    </section>
+
+    <section class="card" id="first-round-vs-final" aria-labelledby="frvf-title">
+      <h3 id="frvf-title" class="sub-title">First round vs. final</h3>
+      <hr class="rule">
+
+      <h4 class="label">Dashboard</h4>
+      <div class="grid-2 grid-2--screens">
+        <figure class="media fit-cover">
+          <img src="images/kakeibo/dashboard-first-round.png" alt="Dashboard, first round" loading="lazy">
+          <figcaption><p class="caption"><strong>First round</strong></p><p class="caption">Led with a pie chart of percent completed and a large “Amazing Job!” banner. The header text ran into the navigation.</p></figcaption>
+        </figure>
+        <figure class="media fit-cover">
+          <img src="images/kakeibo/dashboard-final.png" alt="Dashboard, final" loading="lazy">
+          <figcaption><p class="caption"><strong>Final</strong></p><p class="caption">Leads with the dollars left to her goal and a progress bar, and adds suggestions for staying on track.</p></figcaption>
+        </figure>
       </div>
 
-      <h3 class="cs-h3" id="side-by-side">Stage 4: Building with Claude</h3>
-      <div class="cs-wide">
-        <div class="grid-2 grid-2--screens">
-          <figure class="media fit-cover"><img src="images/kakeibo/credit-version-1.png" alt="Credit screen, version 1 generated by Claude" loading="lazy"><figcaption class="caption"><strong>Version 1</strong> · Claude generated</figcaption></figure>
-          <figure class="media fit-cover"><img src="images/kakeibo/credit-version-2.png" alt="Credit screen, version 2 revised" loading="lazy"><figcaption class="caption"><strong>Version 2</strong> · Revised</figcaption></figure>
-        </div>
+      <h4 class="label">Accounts</h4>
+      <div class="grid-2 grid-2--screens">
+        <figure class="media fit-cover">
+          <img src="images/kakeibo/accounts-first-round.png" alt="Accounts, first round" loading="lazy">
+          <figcaption><p class="caption"><strong>First round</strong></p><p class="caption">Four large cards with bank logos, and balances that broke across two lines.</p></figcaption>
+        </figure>
+        <figure class="media fit-cover">
+          <img src="images/kakeibo/accounts-final.png" alt="Accounts, final" loading="lazy">
+          <figcaption><p class="caption"><strong>Final</strong></p><p class="caption">Lists the accounts with the goal account highlighted, adds a car fund card with progress toward $6,000, and a list of posted transactions.</p></figcaption>
+        </figure>
+      </div>
+
+      <h4 class="label">Goal</h4>
+      <div class="grid-2 grid-2--screens">
+        <figure class="media fit-cover">
+          <img src="images/kakeibo/goal-first-round.png" alt="Goal, first round" loading="lazy">
+          <figcaption><p class="caption"><strong>First round</strong></p><p class="caption">Reused the dashboard’s pie chart and congratulations card.</p></figcaption>
+        </figure>
+        <figure class="media fit-cover">
+          <img src="images/kakeibo/goal-final.png" alt="Goal, final" loading="lazy">
+          <figcaption><p class="caption"><strong>Final</strong></p><p class="caption">Shows progress as a bar with the amount to go, then adds a balance prediction chart, a suggested weekly contribution and savings milestones.</p></figcaption>
+        </figure>
+      </div>
+
+      <h4 class="label">Transfer</h4>
+      <div class="grid-2 grid-2--screens">
+        <figure class="media fit-cover">
+          <img src="images/kakeibo/transfer-first-round.png" alt="Transfer, first round" loading="lazy">
+          <figcaption><p class="caption"><strong>First round</strong></p><p class="caption">Only an account picker, with a car photo and placeholder “Balance / Subtitle” text.</p></figcaption>
+        </figure>
+        <figure class="media fit-cover">
+          <img src="images/kakeibo/transfer-final.png" alt="Transfer, final" loading="lazy">
+          <figcaption><p class="caption"><strong>Final</strong></p><p class="caption">A full transfer form with from, to, amount and date, plus a balance comparison that shows what the move changes before she confirms.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Screen 1: Dashboard -->
+    <section class="card" id="dashboard" aria-labelledby="dashboard-title">
+      <figure class="media media--wide fit-contain">
+        <img src="images/kakeibo/screen-dashboard.png" alt="Getting There dashboard screen" loading="lazy">
+      </figure>
+      <div class="screen-caption">
+        <h3 id="dashboard-title" class="label">Screen 1: The Dashboard</h3>
+        <p class="caption">The dashboard is Ava’s home base. Her progress toward the $6,000 car fund leads the page in large type, followed by an encouraging message and suggestions for staying on track, while her accounts and recent transactions sit to the right so she can check her money at a glance.</p>
+      </div>
+      <hr class="rule">
+      <h4 class="label" id="dashboard-states">Alternate states</h4>
+      <div class="grid-2 grid-2--screens">
+        <figure class="media fit-cover"><img src="images/kakeibo/dashboard-good-month.png" alt="Dashboard in a good month" loading="lazy"><figcaption class="caption"><strong>Dashboard</strong> · A good month</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/dashboard-bad-month.png" alt="Dashboard in a bad month" loading="lazy"><figcaption class="caption"><strong>Dashboard</strong> · A bad month</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/dashboard-first-login.png" alt="Dashboard on first login" loading="lazy"><figcaption class="caption"><strong>Dashboard</strong> · First login</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Screen 2: Accounts -->
+    <section class="card" id="accounts" aria-labelledby="accounts-title">
+      <figure class="media media--wide fit-contain">
+        <img src="images/kakeibo/screen-accounts.png" alt="Getting There accounts screen" loading="lazy">
+      </figure>
+      <div class="screen-caption">
+        <h3 id="accounts-title" class="label">Screen 2: The Accounts</h3>
+        <p class="caption">The accounts screen gives a detailed view of Ava’s money, with her total assets, car fund, savings, and debt summarized across the top. Selecting an account, like the car fund, shows its progress toward the goal next to a list of posted transactions.</p>
+      </div>
+      <hr class="rule">
+      <h4 class="label">Alternate states</h4>
+      <div class="grid-2 grid-2--screens">
+        <figure class="media fit-cover"><img src="images/kakeibo/accounts-loading.png" alt="Accounts loading" loading="lazy"><figcaption class="caption"><strong>Accounts</strong> · Loading</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/accounts-failed-sync.png" alt="Accounts failed to sync" loading="lazy"><figcaption class="caption"><strong>Accounts</strong> · Failed to sync</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/accounts-single.png" alt="Accounts with a single account" loading="lazy"><figcaption class="caption"><strong>Accounts</strong> · A single account</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/accounts-many.png" alt="Accounts with many accounts" loading="lazy"><figcaption class="caption"><strong>Accounts</strong> · Many accounts</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Screen 3: Goal -->
+    <section class="card" id="goal" aria-labelledby="goal-title">
+      <figure class="media media--wide fit-contain">
+        <img src="images/kakeibo/screen-goal.png" alt="Getting There goal screen" loading="lazy">
+      </figure>
+      <div class="screen-caption">
+        <h3 id="goal-title" class="label">Screen 3: The Goal</h3>
+        <p class="caption">The goal screen tracks how close Ava is to her $6,000 target. It holds the app’s one chart, a balance prediction showing where her savings are headed, and pairs it with a suggested weekly contribution and savings milestones to keep her motivated.</p>
+      </div>
+      <hr class="rule">
+      <h4 class="label">Alternate states</h4>
+      <div class="grid-2 grid-2--screens">
+        <figure class="media fit-cover"><img src="images/kakeibo/goal-zero-progress.png" alt="Goal with zero progress" loading="lazy"><figcaption class="caption"><strong>Goal</strong> · Zero progress</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/goal-on-track.png" alt="Goal on track" loading="lazy"><figcaption class="caption"><strong>Goal</strong> · On track</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/goal-behind.png" alt="Goal behind" loading="lazy"><figcaption class="caption"><strong>Goal</strong> · Behind</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/goal-met.png" alt="Goal met" loading="lazy"><figcaption class="caption"><strong>Goal</strong> · Goal met</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Screen 4: Transfer -->
+    <section class="card" id="transfer" aria-labelledby="transfer-title">
+      <figure class="media media--wide fit-contain">
+        <img src="images/kakeibo/screen-transfer.png" alt="Getting There transfer screen" loading="lazy">
+      </figure>
+      <div class="screen-caption">
+        <h3 id="transfer-title" class="label">Screen 4: The Transfer</h3>
+        <p class="caption">The transfer screen lets Ava move money between accounts, like from checking into her car fund. A balance comparison shows how each account will change before she confirms, and transfer tips remind her to leave enough in checking for upcoming bills.</p>
+      </div>
+      <hr class="rule">
+      <h4 class="label">Alternate states</h4>
+      <div class="grid-2 grid-2--screens">
+        <figure class="media fit-cover"><img src="images/kakeibo/transfer-empty.png" alt="Transfer form empty" loading="lazy"><figcaption class="caption"><strong>Transfer</strong> · Empty</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/transfer-partial.png" alt="Transfer form partially filled" loading="lazy"><figcaption class="caption"><strong>Transfer</strong> · Partially filled</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/transfer-validation-error.png" alt="Transfer validation error" loading="lazy"><figcaption class="caption"><strong>Transfer</strong> · Validation error</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/transfer-save-failed.png" alt="Transfer save failed" loading="lazy"><figcaption class="caption"><strong>Transfer</strong> · Save failed</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/transfer-destructive-confirm.png" alt="Transfer destructive confirmation" loading="lazy"><figcaption class="caption"><strong>Transfer</strong> · Destructive confirm</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Screen 5: Credit -->
+    <section class="card" id="credit" aria-labelledby="credit-title">
+      <figure class="media media--wide fit-contain">
+        <img src="images/kakeibo/screen-credit.png" alt="Getting There credit screen" loading="lazy">
+      </figure>
+      <div class="screen-caption">
+        <h3 id="credit-title" class="label">Screen 5: Credit</h3>
+        <p class="caption">The credit screen shows what Ava owes on her credit card along with her credit limit, available credit, and how much of it she’s using. She can choose a payment amount, see what each option means, and schedule the payment from her checking account.</p>
+      </div>
+      <hr class="rule">
+      <h4 class="label">Alternate states</h4>
+      <div class="grid-2 grid-2--screens">
+        <figure class="media fit-cover"><img src="images/kakeibo/credit-empty.png" alt="Credit empty" loading="lazy"><figcaption class="caption"><strong>Credit</strong> · Empty</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/credit-overdue.png" alt="Credit payment overdue" loading="lazy"><figcaption class="caption"><strong>Credit</strong> · Payment overdue</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/credit-high-utilization.png" alt="Credit high utilization" loading="lazy"><figcaption class="caption"><strong>Credit</strong> · High utilization</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/credit-other-amount-error.png" alt="Credit other amount error" loading="lazy"><figcaption class="caption"><strong>Credit</strong> · Other amount error</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/credit-paid-in-full.png" alt="Credit paid in full" loading="lazy"><figcaption class="caption"><strong>Credit</strong> · Paid in full</figcaption></figure>
+      </div>
+
+      <hr class="rule">
+      <h4 class="label" id="side-by-side">Side by side</h4>
+      <div class="grid-2 grid-2--screens">
+        <figure class="media fit-cover"><img src="images/kakeibo/credit-version-1.png" alt="Credit screen, version 1 generated by Claude" loading="lazy"><figcaption class="caption"><strong>Version 1</strong> · Claude generated</figcaption></figure>
+        <figure class="media fit-cover"><img src="images/kakeibo/credit-version-2.png" alt="Credit screen, version 2 revised" loading="lazy"><figcaption class="caption"><strong>Version 2</strong> · Revised</figcaption></figure>
       </div>
       <div class="critique">
         <div>
@@ -378,15 +431,14 @@
       </div>
     </section>
 
-    <p class="cs-break" aria-hidden="true">· · ·</p>
-
-    <!-- Final thoughts -->
-    <section class="cs-section" id="final-statement" aria-labelledby="final-title">
-      <h2 id="final-title" class="cs-h2">Final thoughts</h2>
+    <!-- 04 Final Statement -->
+    <section class="card" id="final-statement" aria-labelledby="final-title">
+      <h2 id="final-title" class="section-title">Final Statement</h2>
+      <hr class="rule">
       <p class="body">Getting There challenged me to think beyond traditional budgeting dashboards and consider how design can encourage more intentional financial habits. Instead focusing on a specific user and her needs for her financial security. Inspired by Kakeibo, the project focuses on helping users understand their spending, make informed decisions, and work toward meaningful savings goals. Through a consistent design system and interactive financial tools, Getting There makes managing money feel more approachable and purposeful.</p>
-      <p class="cs-thanks">Thanks for reading.</p>
     </section>
 
+    <!-- 05 Contact -->
     <section class="home-contact-block" id="contact" aria-labelledby="contact-title">
       <div class="text-block">
         <h2 id="contact-title" class="text-block__title">Contact</h2>

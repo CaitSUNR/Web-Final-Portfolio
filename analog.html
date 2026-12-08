@@ -25,21 +25,11 @@
     </div>
   </header>
 
-  <main id="main" class="cs">
+  <main id="main" class="case-study">
 
-    <!-- Title -->
-    <header class="cs-header">
-      <p class="cs-kicker">UI/UX Case Study</p>
-      <h1 id="title" class="cs-title">Tip Jar</h1>
-      <p class="cs-subtitle">A mobile app that scans a receipt and walks through the mental math, helping younger diners tip with confidence.</p>
-      <dl class="cs-meta">
-        <div><dt>Platform</dt><dd>Mobile app</dd></div>
-        <div><dt>Role</dt><dd>Research, UX, UI &amp; brand design</dd></div>
-        <div><dt>Deliverables</dt><dd>Sketches, system map, user flow, brand, prototype</dd></div>
-      </dl>
-    </header>
-
-    <div class="cs-wide">
+    <!-- Hero -->
+    <section class="case-hero" aria-labelledby="title">
+      <h1 id="title" class="text-block__title text-block__title--page">Tip Jar</h1>
       <div class="hero__banner hero__banner--tipjar">
         <div class="tipjar-logo" role="img" aria-label="Tip Jar logo: stacked TIP JAR wordmark beside a glass jar">
           <span class="v1"><img src="images/analog/logo-1.svg" alt=""></span>
@@ -53,222 +43,161 @@
           <span class="v9"><img src="images/analog/logo-9.svg" alt=""></span>
         </div>
       </div>
-    </div>
-
-    <!-- Introduction -->
-    <section class="cs-section" id="introduction" aria-labelledby="intro-title">
-      <h2 id="intro-title" class="cs-h2">Introduction</h2>
-      <p class="body">Tipping has become an increasingly uncomfortable experience for younger individuals who struggle with calculating percentages and performing mental math. As younger generations enter adulthood, many find themselves relying on automatic tip suggestions on receipts, calculators, or simply guessing how much they should leave. This lack of confidence can create awkward social situations and contribute to the perception that younger customers are poor tippers.</p>
-
-      <h3 class="cs-h3">Problem statement</h3>
-      <p class="cs-statement">How can I help younger people work out a tip with confidence, instead of relying on calculators, receipt suggestions or guesswork?</p>
-
-      <h3 class="cs-h3">Project goals</h3>
-      <ol class="cs-goals">
-        <li>Pull the bill in by scanning a receipt, so no one has to type it.</li>
-        <li>Break every tip into simple mental-math steps that teach the answer instead of handing it over.</li>
-        <li>Keep the app focused on one task: working out a single tip.</li>
-        <li>Build confidence in everyday calculations and keep an essential skill alive.</li>
-      </ol>
     </section>
 
-    <p class="cs-break" aria-hidden="true">· · ·</p>
+    <!-- Table of contents -->
+    <nav class="card" aria-labelledby="contents-title">
+      <h2 id="contents-title" class="section-title">Content</h2>
+      <hr class="rule">
+      <ol class="toc">
+        <li>
+          <span class="toc__num">01</span>
+          <div>
+            <a href="#challenge">Challenge</a>
+            <span class="toc__sub"><a href="#persona">Persona</a></span>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num">02</span>
+          <div>
+            <a href="#process">Process</a>
+            <span class="toc__sub">
+              <a href="#sketches">Sketches</a> &nbsp;·&nbsp;
+              <a href="#system-map">System Map</a> &nbsp;·&nbsp;
+              <a href="#system-map-rounds">System map: original vs. second round</a> &nbsp;·&nbsp;
+              <a href="#user-flow">User flow</a> &nbsp;·&nbsp;
+              <a href="#user-flow-rounds">User flow: original vs. second round</a> &nbsp;·&nbsp;
+              <a href="#branding">Branding</a> &nbsp;·&nbsp;
+              <a href="#library">Library</a>
+            </span>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num">03</span>
+          <div>
+            <a href="#product">Product</a>
+            <span class="toc__sub">
+              <a href="#scan-your-receipt">Scan Your Receipt</a> &nbsp;·&nbsp;
+              <a href="#receipt-scan">Receipt Scan</a> &nbsp;·&nbsp;
+              <a href="#tipping-habits">Tipping Habits</a> &nbsp;·&nbsp;
+              <a href="#bill-tip">Bill &amp; Tip Percentage</a> &nbsp;·&nbsp;
+              <a href="#see-the-math">See the Math</a> &nbsp;·&nbsp;
+              <a href="#saved">Saved to Tip Jar</a> &nbsp;·&nbsp;
+              <a href="#before-after">Before and after</a>
+            </span>
+          </div>
+        </li>
+        <li>
+          <span class="toc__num">04</span>
+          <div><a href="#final-statement">Final Statement</a></div>
+        </li>
+        <li>
+          <span class="toc__num">05</span>
+          <div><a href="#contact">Contact</a></div>
+        </li>
+      </ol>
+    </nav>
 
-    <!-- Discovery -->
-    <section class="cs-section" id="discovery" aria-labelledby="discovery-title">
-      <h2 id="discovery-title" class="cs-h2">Discovery</h2>
-      <h3 class="cs-h3" id="persona">Who it’s for: Cassie</h3>
-      <figure class="cs-wide media media--wide fit-cover">
+    <!-- 01 Challenge -->
+    <section class="card" id="challenge" aria-labelledby="challenge-title">
+      <h2 id="challenge-title" class="section-title">Challenge</h2>
+      <hr class="rule">
+      <p class="body">Tipping has become an increasingly uncomfortable experience for younger individuals who struggle with calculating percentages and performing mental math. As younger generations enter adulthood, many find themselves relying on automatic tip suggestions on receipts, calculators, or simply guessing how much they should leave. This lack of confidence can create awkward social situations and contribute to the perception that younger customers are poor tippers.</p>
+    </section>
+
+    <section class="card" id="persona" aria-labelledby="persona-title">
+      <h3 id="persona-title" class="sub-title">Persona</h3>
+      <hr class="rule">
+      <figure class="media media--wide fit-cover">
         <img src="images/analog/persona.png" alt="Persona board for Cassie Chapman, 22, an administrative assistant in the Reno/Tahoe area" loading="lazy">
       </figure>
       <p class="body">Cassie Chapman, 22, is an administrative assistant who loves going out to new places around the Reno/Tahoe area. She lives in a two-bedroom apartment with her boyfriend and their two cats; her weekdays are fairly quiet, but on weekends she is out at restaurants, coffee shops and new services, all places where a tip is expected at the end. Right now she tips based on feeling. After watching a few YouTube videos on tip culture she started tipping more than she could afford or less than was socially expected, servers at her regular spots began treating her differently, and she came close to going over budget.</p>
-      <aside class="cs-insight">
-        <p class="cs-insight__label">Key insight</p>
-        <p>Right now she tips based on feeling.</p>
-      </aside>
     </section>
 
-    <p class="cs-break" aria-hidden="true">· · ·</p>
-
-    <!-- The solution -->
-    <section class="cs-section" id="solution" aria-labelledby="solution-title">
-      <h2 id="solution-title" class="cs-h2">The solution</h2>
-      <p class="body">From wireframes into polished mobile screens. I built reusable components, established consistent typography and spacing, and developed the interface around the app's primary interactions outlined in the user flow. I then created a functioning prototype for the flow.</p>
-      <figure class="cs-wide media media--wide fit-contain">
-        <img src="images/analog/product.png" alt="Tip Jar final screens in a phone mockup" loading="lazy">
-      </figure>
-
-      <h3 class="cs-h3">Scanning the bill</h3>
-      <div class="cs-wide">
-        <div class="grid-2">
-          <figure class="media fit-contain" id="scan-your-receipt">
-            <img src="images/analog/screen-scan-your-receipt.png" alt="Tip Jar home screen inviting the user to scan a receipt" loading="lazy">
-            <figcaption class="screen-caption">
-              <p class="label">Scan Your Receipt</p>
-              <p class="caption">The home screen invites users to scan their receipt so Tip Jar can pull in the bill, with an option to enter it manually instead.</p>
-            </figcaption>
-          </figure>
-          <figure class="media fit-contain" id="receipt-scan">
-            <img src="images/analog/screen-receipt-scan.png" alt="Camera view capturing a receipt" loading="lazy">
-            <figcaption class="screen-caption">
-              <p class="label">Receipt Scan</p>
-              <p class="caption">The camera view captures the receipt and reads the total, so users don’t have to type in their bill.</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <h3 class="cs-h3">Choosing a tip</h3>
-      <div class="cs-wide">
-        <div class="grid-2">
-          <figure class="media fit-contain" id="tipping-habits">
-            <img src="images/analog/screen-tipping-habits.png" alt="Screen asking how the user usually figures out a tip" loading="lazy">
-            <figcaption class="screen-caption">
-              <p class="label">Tipping Habits</p>
-              <p class="caption">Asking how users normally figure out a tip lets Tip Jar meet them where they are, whether they use a calculator, receipt suggestions, guessing, or mental math.</p>
-            </figcaption>
-          </figure>
-          <figure class="media fit-contain" id="bill-tip">
-            <img src="images/analog/screen-bill-tip.png" alt="Bill confirmation and tip percentage screen with smiley feedback" loading="lazy">
-            <figcaption class="screen-caption">
-              <p class="label">Bill &amp; Tip Percentage</p>
-              <p class="caption">Users confirm their bill and choose a tip percentage, and the smiley face gives friendly feedback on whether the tip fits their service.</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <h3 class="cs-h3">Seeing the math</h3>
-      <div class="cs-wide">
-        <div class="grid-2">
-          <figure class="media fit-contain" id="see-the-math">
-            <img src="images/analog/screen-see-the-math.png" alt="Step-by-step mental math breakdown screen" loading="lazy">
-            <figcaption class="screen-caption">
-              <p class="label">See the Math</p>
-              <p class="caption">The tip is broken down into simple mental math steps, teaching users how to reach the answer instead of just handing it to them.</p>
-            </figcaption>
-          </figure>
-          <figure class="media fit-contain" id="saved">
-            <img src="images/analog/screen-saved.png" alt="Confirmation screen summarizing bill, tip and total" loading="lazy">
-            <figcaption class="screen-caption">
-              <p class="label">Saved to Tip Jar</p>
-              <p class="caption">The confirmation screen saves the tip to the user’s Tip Jar and shows a clear summary of the bill, tip, and total.</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <h3 class="cs-h3" id="before-after">What changed</h3>
-      <p class="body">During the design process of TipJar I hit a point in which my flow and screens no longer made sense. I revisited the flow as seen above and then tackled the screens. The home page was designed with less options, as well as the entering bill, and math screens. The option for splitting the bill originally listed through my app was cut from the app entirely to smooth the flow and goal of the app.</p>
-      <div class="cs-wide cs-stack">
-        <div class="before-after">
-          <figure class="media"><img src="images/analog/home-before.png" alt="Home screen, before" loading="lazy"><figcaption>Before</figcaption></figure>
-          <figure class="media"><img src="images/analog/home-after.png" alt="Home screen, after" loading="lazy"><figcaption>After</figcaption></figure>
-          <div class="before-after__text">
-            <p class="label">Home</p>
-            <p class="caption">The first home screen was a menu: add a tip, history and help. The final version opens on the one task the app is for, scanning a receipt, with manual entry as a backup.</p>
-          </div>
-        </div>
-
-        <div class="before-after">
-          <figure class="media"><img src="images/analog/bill-before.png" alt="Entering the bill screen, before" loading="lazy"><figcaption>Before</figcaption></figure>
-          <figure class="media"><img src="images/analog/bill-after.png" alt="Entering the bill screen, after" loading="lazy"><figcaption>After</figcaption></figure>
-          <div class="before-after__text">
-            <p class="label">Entering the bill</p>
-            <p class="caption">Version one asked for a category, a split, the amount, a receipt photo and a service rating on a single screen. Now the bill and tip percentage are their own step, and progress dots show where Cassie is.</p>
-          </div>
-        </div>
-
-        <div class="before-after">
-          <figure class="media"><img src="images/analog/math-before.png" alt="Math screen, before" loading="lazy"><figcaption>Before</figcaption></figure>
-          <figure class="media"><img src="images/analog/math-after.png" alt="Math screen, after" loading="lazy"><figcaption>After</figcaption></figure>
-          <div class="before-after__text">
-            <p class="label">The math</p>
-            <p class="caption">The old workspace showed bare numbers, arrows and stacked percentage tabs. The new screen leads with the answer, explains it in three numbered steps and shows the total with tip.</p>
-          </div>
-        </div>
-
-        <div class="before-after">
-          <figure class="media"><img src="images/analog/split-before.png" alt="Split purchase screen, before" loading="lazy"><figcaption>Before</figcaption></figure>
-          <figure class="media"><div class="cut">Cut from the flow</div><figcaption>After</figcaption></figure>
-          <div class="before-after__text">
-            <p class="label">Split purchase</p>
-            <p class="caption">Splitting the bill was one of the idealized features that made the flow loop back on itself. Cutting it kept the app focused on one task: working out a single tip.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <p class="cs-break" aria-hidden="true">· · ·</p>
-
-    <!-- Behind the scenes -->
-    <section class="cs-section" id="process" aria-labelledby="process-title">
-      <h2 id="process-title" class="cs-h2">Behind the scenes</h2>
+    <!-- 02 Process -->
+    <section class="card" id="process" aria-labelledby="process-title">
+      <h2 id="process-title" class="section-title">Process</h2>
+      <hr class="rule">
       <p class="body">The development of Tip Jar moved through several stages, beginning with identifying a declining everyday skill and ending with an interactive mobile experience designed to help users regain confidence in mental math.</p>
+    </section>
 
-      <h3 class="cs-h3" id="sketches">Stage 1: Sketching</h3>
+    <section class="card" id="sketches" aria-labelledby="sketches-title">
+      <h3 id="sketches-title" class="sub-title">Sketches</h3>
       <p class="body">I explored different ways to help users understand tipping through initial sketches and brainstorming. Considered features such as receipt scanning, manual bill entry, visual percentage breakdowns, and interactive math explanations. This was done through a series of 32 ideation sketches, changing format and different element inclusions until 6 were selected to create a user flow.</p>
-      <div class="cs-wide">
-        <div class="grid-2">
-          <figure class="media fit-cover"><img src="images/analog/sketch-1.jpg" alt="Ideation sketch 1" loading="lazy"></figure>
-          <figure class="media fit-cover"><img src="images/analog/sketch-4.jpg" alt="Ideation sketch 4" loading="lazy"></figure>
-          <figure class="media fit-cover"><img src="images/analog/sketch-2.jpg" alt="Ideation sketch 2" loading="lazy"></figure>
-          <figure class="media fit-cover"><img src="images/analog/sketch-5.jpg" alt="Ideation sketch 5" loading="lazy"></figure>
-          <figure class="media fit-cover"><img src="images/analog/sketch-3.jpg" alt="Ideation sketch 3" loading="lazy"></figure>
-          <figure class="media fit-cover"><img src="images/analog/sketch-6.jpg" alt="Ideation sketch 6" loading="lazy"></figure>
-        </div>
+      <div class="grid-2">
+        <figure class="media fit-cover"><img src="images/analog/sketch-1.jpg" alt="Ideation sketch 1" loading="lazy"></figure>
+        <figure class="media fit-cover"><img src="images/analog/sketch-4.jpg" alt="Ideation sketch 4" loading="lazy"></figure>
+        <figure class="media fit-cover"><img src="images/analog/sketch-2.jpg" alt="Ideation sketch 2" loading="lazy"></figure>
+        <figure class="media fit-cover"><img src="images/analog/sketch-5.jpg" alt="Ideation sketch 5" loading="lazy"></figure>
+        <figure class="media fit-cover"><img src="images/analog/sketch-3.jpg" alt="Ideation sketch 3" loading="lazy"></figure>
+        <figure class="media fit-cover"><img src="images/analog/sketch-6.jpg" alt="Ideation sketch 6" loading="lazy"></figure>
       </div>
       <p class="body">After 6 screens were selected I went through another round of sketching to fully idealize what this app would look like when finished. Based around the aspects listed in the previous thumbnails.</p>
+    </section>
 
-      <h3 class="cs-h3" id="system-map">Stage 2: System map</h3>
-      <p class="body">After multiple rounds of sketching what potential screens were to look like. I was tasked with creating a System Map in which the interactions that the user would have could be mapped out. It also details the specific sections within those interactions.</p>
-      <figure class="cs-wide media media--wide fit-contain">
+    <section class="card" id="system-map" aria-labelledby="system-map-title">
+      <h3 id="system-map-title" class="sub-title">System Map</h3>
+      <hr class="rule">
+      <figure class="media media--wide fit-contain">
         <img src="images/analog/system-map.png" alt="Tip Jar system map" loading="lazy">
       </figure>
-      <div class="cs-wide">
-        <div class="compare">
-          <figure class="media">
-            <img src="images/analog/system-map-original.png" alt="Original Tip Jar system map" loading="lazy" style="aspect-ratio: 462 / 133">
-            <figcaption>
-              <p class="label">Original system map</p>
-              <p class="caption">The first map split Tip Jar into adding a bill, comfort with tipping (math lessons, scenario practice and a practice game) and an unlabeled history branch for purchase categories, tip totals and photos of bills. It described a learning app and a record keeper as much as a tipping tool.</p>
-            </figcaption>
-          </figure>
-          <figure class="media">
-            <img src="images/analog/system-map.png" alt="Revised Tip Jar system map" loading="lazy" style="aspect-ratio: 462 / 150">
-            <figcaption>
-              <p class="label">Second round</p>
-              <p class="caption">The revised map is built around the screens Cassie actually moves through: Home, Scan, Build Your Tip and Settings. Practice games, purchase categories and tip history were ruled out, leaving seven screens.</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
+      <p class="body">After multiple rounds of sketching what potential screens were to look like. I was tasked with creating a System Map in which the interactions that the user would have could be mapped out. It also details the specific sections within those interactions.</p>
+    </section>
 
-      <h3 class="cs-h3" id="user-flow">Stage 3: User flow</h3>
-      <p class="body">From the selected 6 screens and the system map I then organized the app's navigation and mapped out the interactions into specific and named screens. Developed a user flow to establish the task a user would be set out while utilizing the app. After much development the flow went from looping upon itself with too many idealized features the task set upon for this product was to scan a receipt and go through the steps of calculating an appropriate tip.</p>
-      <figure class="cs-wide media media--wide fit-contain">
+    <section class="card" id="system-map-rounds" aria-labelledby="system-map-rounds-title">
+      <h3 id="system-map-rounds-title" class="sub-title">Original vs. second round</h3>
+      <hr class="rule">
+      <div class="compare">
+        <figure class="media">
+          <img src="images/analog/system-map-original.png" alt="Original Tip Jar system map" loading="lazy" style="aspect-ratio: 462 / 133">
+          <figcaption>
+            <p class="label">Original system map</p>
+            <p class="caption">The first map split Tip Jar into adding a bill, comfort with tipping (math lessons, scenario practice and a practice game) and an unlabeled history branch for purchase categories, tip totals and photos of bills. It described a learning app and a record keeper as much as a tipping tool.</p>
+          </figcaption>
+        </figure>
+        <figure class="media">
+          <img src="images/analog/system-map.png" alt="Revised Tip Jar system map" loading="lazy" style="aspect-ratio: 462 / 150">
+          <figcaption>
+            <p class="label">Second round</p>
+            <p class="caption">The revised map is built around the screens Cassie actually moves through: Home, Scan, Build Your Tip and Settings. Practice games, purchase categories and tip history were ruled out, leaving seven screens.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card" id="user-flow" aria-labelledby="user-flow-title">
+      <h3 id="user-flow-title" class="sub-title">User flow</h3>
+      <hr class="rule">
+      <figure class="media media--wide fit-contain">
         <img src="images/analog/user-flow.png" alt="Tip Jar user flow" loading="lazy">
       </figure>
-      <div class="cs-wide">
-        <div class="compare">
-          <figure class="media">
-            <img src="images/analog/user-flow-original.png" alt="Original Tip Jar user flow" loading="lazy" style="aspect-ratio: 462 / 150">
-            <figcaption>
-              <p class="label">Original flow</p>
-              <p class="caption">The first flow opened on a home page with an unlabeled choice, then branched into a split purchase path and a “Need help?” path that each ended on their own. Only one route ever saved a tip. In favor of streamlining the app as well as the users flow and interactions the flow was then revamped.</p>
-            </figcaption>
-          </figure>
-          <figure class="media">
-            <img src="images/analog/user-flow-second-round.png" alt="Revised Tip Jar user flow" loading="lazy" style="aspect-ratio: 462 / 312">
-            <figcaption>
-              <p class="label">Second round</p>
-              <p class="caption">The revised flow opens on scanning a receipt, cuts splitting entirely and labels every decision. Scanning and manual entry lead into the same Build Tip steps, and “Tip For Me” skips straight to the math.</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
+      <p class="body">From the selected 6 screens and the system map I then organized the app's navigation and mapped out the interactions into specific and named screens. Developed a user flow to establish the task a user would be set out while utilizing the app. After much development the flow went from looping upon itself with too many idealized features the task set upon for this product was to scan a receipt and go through the steps of calculating an appropriate tip.</p>
+    </section>
 
-      <h3 class="cs-h3" id="branding">Stage 4: Branding</h3>
+    <section class="card" id="user-flow-rounds" aria-labelledby="user-flow-rounds-title">
+      <h3 id="user-flow-rounds-title" class="sub-title">Original vs. second round</h3>
+      <hr class="rule">
+      <div class="compare">
+        <figure class="media">
+          <img src="images/analog/user-flow-original.png" alt="Original Tip Jar user flow" loading="lazy" style="aspect-ratio: 462 / 150">
+          <figcaption>
+            <p class="label">Original flow</p>
+            <p class="caption">The first flow opened on a home page with an unlabeled choice, then branched into a split purchase path and a “Need help?” path that each ended on their own. Only one route ever saved a tip. In favor of streamlining the app as well as the users flow and interactions the flow was then revamped.</p>
+          </figcaption>
+        </figure>
+        <figure class="media">
+          <img src="images/analog/user-flow-second-round.png" alt="Revised Tip Jar user flow" loading="lazy" style="aspect-ratio: 462 / 312">
+          <figcaption>
+            <p class="label">Second round</p>
+            <p class="caption">The revised flow opens on scanning a receipt, cuts splitting entirely and labels every decision. Scanning and manual entry lead into the same Build Tip steps, and “Tip For Me” skips straight to the math.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card" id="branding" aria-labelledby="branding-title">
+      <h3 id="branding-title" class="sub-title">Branding</h3>
+      <hr class="rule">
       <div class="branding">
         <p class="body">The next step to building Tip Jar's identity was through its branding. A cohesive system comprised of a logo, typography, and color palette. Developed a visual direction that would make the app feel approachable, intuitive, and easy to navigate.</p>
 
@@ -314,55 +243,164 @@
         </div>
         <p class="caption">Khand's tall, condensed letterforms make tip amounts and totals stand out, while Inter keeps body copy, buttons and labels clear at small sizes.</p>
       </div>
+    </section>
 
-      <h3 class="cs-h3" id="library">Stage 5: Component library</h3>
-      <div class="cs-wide">
-        <div class="grid-2">
-          <figure class="media">
-            <div class="tile tile--tipjar"><img src="images/analog/lib-settings-modal.png" alt="Settings modal component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Settings modal</strong> · default tip, round-up and show-math toggles</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--tipjar"><img src="images/analog/lib-scan-modal.png" alt="Scan modal component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Scan modal</strong> · scan complete, choose how to tip</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--tipjar"><img src="images/analog/lib-scan-graphic.png" alt="Receipt-scanning illustration" loading="lazy"></div>
-            <figcaption class="caption"><strong>Scan graphic</strong> · receipt-scanning illustration</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--tipjar"><img src="images/analog/lib-option-buttons.png" alt="Option buttons component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Option buttons</strong> · selectable list rows for choices</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--tipjar"><img src="images/analog/lib-tip-chips.png" alt="Tip chips component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Tip chips</strong> · quick-pick tip percentages</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--tipjar"><img src="images/analog/lib-tip-result.png" alt="Tip result component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Tip result</strong> · total with "See the math" breakdown</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--tipjar"><img src="images/analog/lib-step-by-step.png" alt="Step by step math component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Step by step</strong> · the math explained line by line</figcaption>
-          </figure>
-          <figure class="media">
-            <div class="tile tile--tipjar"><img src="images/analog/lib-bill-summary.png" alt="Bill summary component" loading="lazy"></div>
-            <figcaption class="caption"><strong>Bill summary</strong> · bill, tip and total</figcaption>
-          </figure>
+    <section class="card" id="library" aria-labelledby="library-title">
+      <h3 id="library-title" class="sub-title">Library</h3>
+      <hr class="rule">
+      <div class="grid-2">
+        <figure class="media">
+          <div class="tile tile--tipjar"><img src="images/analog/lib-settings-modal.png" alt="Settings modal component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Settings modal</strong> · default tip, round-up and show-math toggles</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--tipjar"><img src="images/analog/lib-scan-modal.png" alt="Scan modal component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Scan modal</strong> · scan complete, choose how to tip</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--tipjar"><img src="images/analog/lib-scan-graphic.png" alt="Receipt-scanning illustration" loading="lazy"></div>
+          <figcaption class="caption"><strong>Scan graphic</strong> · receipt-scanning illustration</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--tipjar"><img src="images/analog/lib-option-buttons.png" alt="Option buttons component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Option buttons</strong> · selectable list rows for choices</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--tipjar"><img src="images/analog/lib-tip-chips.png" alt="Tip chips component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Tip chips</strong> · quick-pick tip percentages</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--tipjar"><img src="images/analog/lib-tip-result.png" alt="Tip result component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Tip result</strong> · total with "See the math" breakdown</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--tipjar"><img src="images/analog/lib-step-by-step.png" alt="Step by step math component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Step by step</strong> · the math explained line by line</figcaption>
+        </figure>
+        <figure class="media">
+          <div class="tile tile--tipjar"><img src="images/analog/lib-bill-summary.png" alt="Bill summary component" loading="lazy"></div>
+          <figcaption class="caption"><strong>Bill summary</strong> · bill, tip and total</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 03 Product -->
+    <section class="card" id="product" aria-labelledby="product-title">
+      <h2 id="product-title" class="section-title">Product</h2>
+      <hr class="rule">
+      <figure class="media media--wide fit-contain">
+        <img src="images/analog/product.png" alt="Tip Jar final screens in a phone mockup" loading="lazy">
+      </figure>
+      <p class="body">From wireframes into polished mobile screens. I built reusable components, established consistent typography and spacing, and developed the interface around the app's primary interactions outlined in the user flow. I then created a functioning prototype for the flow.</p>
+    </section>
+
+    <section class="card" aria-label="Scan Your Receipt and Receipt Scan screens">
+      <div class="grid-2">
+        <figure class="media fit-contain" id="scan-your-receipt">
+          <img src="images/analog/screen-scan-your-receipt.png" alt="Tip Jar home screen inviting the user to scan a receipt" loading="lazy">
+          <figcaption class="screen-caption">
+            <p class="label">Scan Your Receipt</p>
+            <p class="caption">The home screen invites users to scan their receipt so Tip Jar can pull in the bill, with an option to enter it manually instead.</p>
+          </figcaption>
+        </figure>
+        <figure class="media fit-contain" id="receipt-scan">
+          <img src="images/analog/screen-receipt-scan.png" alt="Camera view capturing a receipt" loading="lazy">
+          <figcaption class="screen-caption">
+            <p class="label">Receipt Scan</p>
+            <p class="caption">The camera view captures the receipt and reads the total, so users don’t have to type in their bill.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Tipping Habits and Bill and Tip Percentage screens">
+      <div class="grid-2">
+        <figure class="media fit-contain" id="tipping-habits">
+          <img src="images/analog/screen-tipping-habits.png" alt="Screen asking how the user usually figures out a tip" loading="lazy">
+          <figcaption class="screen-caption">
+            <p class="label">Tipping Habits</p>
+            <p class="caption">Asking how users normally figure out a tip lets Tip Jar meet them where they are, whether they use a calculator, receipt suggestions, guessing, or mental math.</p>
+          </figcaption>
+        </figure>
+        <figure class="media fit-contain" id="bill-tip">
+          <img src="images/analog/screen-bill-tip.png" alt="Bill confirmation and tip percentage screen with smiley feedback" loading="lazy">
+          <figcaption class="screen-caption">
+            <p class="label">Bill &amp; Tip Percentage</p>
+            <p class="caption">Users confirm their bill and choose a tip percentage, and the smiley face gives friendly feedback on whether the tip fits their service.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card" aria-label="See the Math and Saved to Tip Jar screens">
+      <div class="grid-2">
+        <figure class="media fit-contain" id="see-the-math">
+          <img src="images/analog/screen-see-the-math.png" alt="Step-by-step mental math breakdown screen" loading="lazy">
+          <figcaption class="screen-caption">
+            <p class="label">See the Math</p>
+            <p class="caption">The tip is broken down into simple mental math steps, teaching users how to reach the answer instead of just handing it to them.</p>
+          </figcaption>
+        </figure>
+        <figure class="media fit-contain" id="saved">
+          <img src="images/analog/screen-saved.png" alt="Confirmation screen summarizing bill, tip and total" loading="lazy">
+          <figcaption class="screen-caption">
+            <p class="label">Saved to Tip Jar</p>
+            <p class="caption">The confirmation screen saves the tip to the user’s Tip Jar and shows a clear summary of the bill, tip, and total.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card" id="before-after" aria-labelledby="before-after-title">
+      <h3 id="before-after-title" class="sub-title">Before and after</h3>
+      <hr class="rule">
+      <p class="body">During the design process of TipJar I hit a point in which my flow and screens no longer made sense. I revisited the flow as seen above and then tackled the screens. The home page was designed with less options, as well as the entering bill, and math screens. The option for splitting the bill originally listed through my app was cut from the app entirely to smooth the flow and goal of the app.</p>
+
+      <div class="before-after">
+        <figure class="media"><img src="images/analog/home-before.png" alt="Home screen, before" loading="lazy"><figcaption>Before</figcaption></figure>
+        <figure class="media"><img src="images/analog/home-after.png" alt="Home screen, after" loading="lazy"><figcaption>After</figcaption></figure>
+        <div class="before-after__text">
+          <p class="label">Home</p>
+          <p class="caption">The first home screen was a menu: add a tip, history and help. The final version opens on the one task the app is for, scanning a receipt, with manual entry as a backup.</p>
+        </div>
+      </div>
+
+      <div class="before-after">
+        <figure class="media"><img src="images/analog/bill-before.png" alt="Entering the bill screen, before" loading="lazy"><figcaption>Before</figcaption></figure>
+        <figure class="media"><img src="images/analog/bill-after.png" alt="Entering the bill screen, after" loading="lazy"><figcaption>After</figcaption></figure>
+        <div class="before-after__text">
+          <p class="label">Entering the bill</p>
+          <p class="caption">Version one asked for a category, a split, the amount, a receipt photo and a service rating on a single screen. Now the bill and tip percentage are their own step, and progress dots show where Cassie is.</p>
+        </div>
+      </div>
+
+      <div class="before-after">
+        <figure class="media"><img src="images/analog/math-before.png" alt="Math screen, before" loading="lazy"><figcaption>Before</figcaption></figure>
+        <figure class="media"><img src="images/analog/math-after.png" alt="Math screen, after" loading="lazy"><figcaption>After</figcaption></figure>
+        <div class="before-after__text">
+          <p class="label">The math</p>
+          <p class="caption">The old workspace showed bare numbers, arrows and stacked percentage tabs. The new screen leads with the answer, explains it in three numbered steps and shows the total with tip.</p>
+        </div>
+      </div>
+
+      <div class="before-after">
+        <figure class="media"><img src="images/analog/split-before.png" alt="Split purchase screen, before" loading="lazy"><figcaption>Before</figcaption></figure>
+        <figure class="media"><div class="cut">Cut from the flow</div><figcaption>After</figcaption></figure>
+        <div class="before-after__text">
+          <p class="label">Split purchase</p>
+          <p class="caption">Splitting the bill was one of the idealized features that made the flow loop back on itself. Cutting it kept the app focused on one task: working out a single tip.</p>
         </div>
       </div>
     </section>
 
-    <p class="cs-break" aria-hidden="true">· · ·</p>
-
-    <!-- Final thoughts -->
-    <section class="cs-section" id="final-statement" aria-labelledby="final-title">
-      <h2 id="final-title" class="cs-h2">Final thoughts</h2>
+    <!-- 04 Final Statement -->
+    <section class="card" id="final-statement" aria-labelledby="final-title">
+      <h2 id="final-title" class="section-title">Final Statement</h2>
+      <hr class="rule">
       <p class="body">Tip Jar transforms an often uncomfortable experience into an opportunity to learn. By combining receipt scanning, visual math breakdowns, and practical tipping guidance, the app helps younger individuals build confidence in everyday calculations. Ultimately, Tip Jar aims to make mental math more approachable and keep an essential everyday skill alive.</p>
-      <p class="cs-thanks">Thanks for reading.</p>
     </section>
 
+    <!-- 05 Contact -->
     <section class="home-contact-block" id="contact" aria-labelledby="contact-title">
       <div class="text-block">
         <h2 id="contact-title" class="text-block__title">Contact</h2>
