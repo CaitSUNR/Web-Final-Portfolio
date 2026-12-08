@@ -2380,3 +2380,22 @@ html {
     margin-top: -15.792%;  /* 379 / 2400 */
   }
 }
+
+/* Tip Jar product mockup on phones: crop the image's transparent margins
+   (phone spans x 148–472, y 56–728 of 612 × 792) and show the phone at a
+   comfortable size. Crop box: x 124, y 32, 372 × 720. */
+@media (max-width: 600px) {
+  .media--phone {
+    width: 84%;
+    margin-inline: auto;
+    aspect-ratio: 372 / 720;
+    overflow: hidden;
+  }
+
+  .media--phone img {
+    width: 164.516%;       /* 612 / 372 */
+    max-width: none;
+    margin-left: -33.333%; /* 124 / 372 */
+    margin-top: -8.602%;   /* 32 / 372 */
+  }
+}
