@@ -2661,3 +2661,26 @@ html {
   object-fit: contain;
   background: #fff;
 }
+
+/* Case studies: link out to the working prototype */
+.prototype-link { margin-top: var(--space-4); }
+
+.pill--dark {
+  border-color: var(--plum);
+  color: var(--plum);
+}
+
+.pill--dark:hover,
+.pill--dark:focus-visible {
+  background: var(--plum);
+  color: var(--pink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
