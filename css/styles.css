@@ -2001,3 +2001,225 @@ a:hover {
     transition: none;
   }
 }
+
+/* ==========================================================
+   Case study article layout
+   Modelled on a long-form UI/UX case study: one narrow reading
+   column, images that break out wider, kicker + title + meta
+   header, problem statement and numbered goals, insight
+   callouts, "· · ·" breaks between parts.
+   ========================================================== */
+
+.cs {
+  --read: 42rem;    /* reading column, ~672px */
+  --breakout: 70rem; /* wide media, ~1120px */
+  width: 100%;
+  padding: var(--space-6) var(--pad) 0;
+}
+
+/* Everything sits in the reading column unless marked wide */
+.cs > *,
+.cs-section > * {
+  max-width: var(--read);
+  margin-inline: auto;
+}
+
+.cs > .cs-wide,
+.cs > .cs-section,
+.cs-section > .cs-wide {
+  max-width: var(--breakout);
+}
+
+/* Vertical rhythm inside a section */
+.cs-section > * + * { margin-top: var(--space-4); }
+.cs-section > .cs-h3 { margin-top: var(--space-7); }
+.cs-section > .cs-h3 + * { margin-top: var(--space-3); }
+.cs-section > .cs-wide { margin-top: var(--space-5); }
+.cs-section > .cs-wide + * { margin-top: var(--space-5); }
+.cs > .cs-wide { margin-top: var(--space-6); }
+.cs > .cs-section { margin-top: var(--space-7); }
+
+/* Header */
+.cs-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cs-kicker,
+.cs-label,
+.cs-insight__label,
+.cs-meta dt {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.cs-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(3rem, 7vw, 5rem);
+  line-height: 1;
+  color: var(--plum);
+}
+
+.cs-subtitle {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  line-height: 1.45;
+  color: var(--plum);
+}
+
+.cs-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  width: 100%;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-4) 0;
+  border-block: 1px solid var(--color-rule);
+  text-align: left;
+}
+
+.cs-meta dt { font-size: 0.75rem; }
+
+.cs-meta dd {
+  margin: var(--space-1) 0 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Headings */
+.cs-h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  line-height: 1.1;
+  color: var(--plum);
+}
+
+.cs-h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--plum);
+}
+
+.cs .body {
+  max-width: var(--read);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+/* Problem statement: large, set off with a rule */
+.cs-statement {
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--wine);
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  line-height: 1.4;
+  color: var(--plum);
+}
+
+/* Numbered goals */
+.cs-goals {
+  list-style: none;
+  padding: 0;
+  counter-reset: goal;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cs-goals li {
+  counter-increment: goal;
+  display: grid;
+  grid-template-columns: var(--space-6) 1fr;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.cs-goals li::before {
+  content: counter(goal, decimal-leading-zero);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--wine);
+}
+
+/* Key insight callout */
+.cs-insight {
+  padding: var(--space-5);
+  border-radius: var(--radius);
+  background: var(--plum);
+  color: var(--pink);
+}
+
+.cs-insight__label {
+  color: var(--pink);
+  opacity: 0.8;
+  margin-bottom: var(--space-2);
+}
+
+.cs-insight p:not(.cs-insight__label) {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  line-height: 1.45;
+}
+
+/* Section break */
+.cs > .cs-break {
+  margin-top: var(--space-8);
+  text-align: center;
+  font-size: 1.5rem;
+  letter-spacing: 0.5em;
+  color: var(--wine);
+}
+
+.cs > .cs-break + .cs-section { margin-top: var(--space-7); }
+
+/* Captions under media: small and centered, as in the article */
+.cs figcaption,
+.cs figcaption .caption,
+.cs .screen-caption {
+  text-align: center;
+}
+
+.cs .screen-caption .label {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cs-stack { display: flex; flex-direction: column; gap: var(--space-5); }
+
+.cs .media img { border-radius: 10px; }
+.cs .hero__banner { border-radius: var(--radius); box-shadow: 8px 8px 16px rgba(35, 31, 32, 0.19); }
+
+/* Labels inside reused blocks (branding, before/after, critique) */
+.cs .label { text-transform: none; letter-spacing: 0.01em; font-size: 1rem; font-weight: 700; }
+.cs .branding { max-width: none; gap: var(--space-4); }
+.cs .critique { gap: var(--space-4); }
+.cs .critique .caption,
+.cs .before-after__text .caption,
+.cs .finding .caption { font-size: 0.95rem; }
+
+.cs-thanks {
+  font-family: var(--display);
+  font-size: 1.75rem;
+  color: var(--wine);
+}
+
+.cs > .home-contact-block { margin-top: var(--space-8); max-width: none; }
+
+@media (max-width: 600px) {
+  .cs-meta { grid-template-columns: 1fr; gap: var(--space-3); }
+}
+
+.cs .hero__banner { aspect-ratio: 16 / 7; }
+.cs .hero__banner .tipjar-logo { width: 38%; }
+.cs .hero__banner--getting-there img { width: 48%; }
