@@ -2001,3 +2001,55 @@ a:hover {
     transition: none;
   }
 }
+
+/* ---------- Before / after comparisons ---------- */
+
+.ba-pair {
+  gap: var(--space-5) var(--space-4);
+  align-items: start;
+}
+
+.ba-pair figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.ba-tag {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.ba-pair .caption {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--plum);
+}
+
+/* Phone screens: keep the pair a readable size */
+.ba-pair--phone {
+  max-width: 34rem;
+}
+
+.ba-pair--phone .media img,
+.ba-pair--phone .cut {
+  width: 100%;
+  aspect-ratio: 110 / 239;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card > h4.label {
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 600px) {
+  .ba-pair--phone {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
