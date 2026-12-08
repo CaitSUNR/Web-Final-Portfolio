@@ -2614,3 +2614,39 @@ html {
 @media (max-width: 760px) {
   .featured--posters { grid-template-columns: minmax(0, 17rem); justify-content: center; }
 }
+
+/* Work page: Design panel with five cards — three, then two, centered */
+.work-cards--five {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 66rem;
+  margin-inline: auto;
+}
+
+.work-cards--five .work-card { flex: 0 1 calc((100% - 2 * var(--space-5)) / 3); }
+
+@media (max-width: 900px) {
+  .work-cards--five .work-card { flex-basis: calc((100% - var(--space-5)) / 2); }
+}
+
+@media (max-width: 600px) {
+  .work-cards--five .work-card { flex-basis: 100%; }
+}
+
+/* Packaging page: square cards on white so the whole piece shows */
+.featured--packaging {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.featured--packaging .featured__slide img {
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #fff;
+}
+
+@media (max-width: 760px) {
+  .featured--packaging { grid-template-columns: minmax(0, 20rem); justify-content: center; }
+}
