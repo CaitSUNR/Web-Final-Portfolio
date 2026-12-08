@@ -1416,8 +1416,7 @@ a:hover {
    Taken from the branding stationery in Figma (letterhead,
    business cards, envelope): dusty-pink paper, deep plum
    panels with a wine damask pattern, blackletter display type,
-   a soft rounded sans for text, and the S monogram + star
-   ornament borders. Brand SVGs live in images/brand/.
+   a soft rounded sans for text, and the S monogram. Brand SVGs live in images/brand/.
    ========================================================== */
 
 :root {
@@ -1518,18 +1517,8 @@ a:hover {
   background: var(--pink);
 }
 
-.site-header::after {
-  /* scroll-and-star ornament from the letterhead edge */
-  content: "";
-  display: block;
-  height: 24px;
-  margin-top: -0.5rem;
-  background: url("../images/brand/border.svg") center / auto 100% no-repeat;
-  opacity: 0.9;
-}
-
 .site-header__inner {
-  padding-block: 1.1rem 0.6rem;
+  padding-block: 1.1rem;
 }
 
 .site-name::after {
@@ -1680,14 +1669,6 @@ a:hover {
   padding-bottom: 0;
 }
 
-.text-block::after {
-  content: "";
-  display: block;
-  height: 22px;
-  margin-top: 0.75rem;
-  background: url("../images/brand/border.svg") center / auto 100% no-repeat;
-}
-
 .text-block__title,
 .text-block__title--page {
   text-align: center;
@@ -1750,8 +1731,7 @@ a:hover {
 .case-study .section-title {
   text-align: left;
   border-top: 0;
-  padding-top: 1.75rem;
-  background: url("../images/brand/border.svg") left top / auto 18px no-repeat;
+  padding-top: 1rem;
   font-size: clamp(2rem, 3.5vw, 2.75rem);
 }
 
