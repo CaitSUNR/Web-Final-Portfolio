@@ -1410,3 +1410,389 @@ a:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ==========================================================
+   Stationery theme
+   Taken from the branding stationery in Figma (letterhead,
+   business cards, envelope): dusty-pink paper, deep plum
+   panels with a wine damask pattern, blackletter display type,
+   a soft rounded sans for text, and the S monogram + star
+   ornament borders. Brand SVGs live in images/brand/.
+   ========================================================== */
+
+:root {
+  --pink: #cfa3ad;        /* paper */
+  --pink-soft: #d9b5bd;   /* raised surfaces on paper */
+  --plum: #2c111b;        /* panels, envelope */
+  --wine: #5a1932;        /* pattern, monogram, accents */
+  --ink: #231f20;         /* wordmark ink */
+
+  --color-primary: var(--plum);
+  --color-accent: var(--wine);
+  --color-text: var(--plum);
+  --color-muted: var(--wine);
+  --color-faint: #8a4b62;
+  --color-border: rgba(44, 17, 27, 0.35);
+  --color-rule: rgba(44, 17, 27, 0.3);
+  --color-surface: var(--pink-soft);
+  --color-page: var(--pink);
+
+  --display: "Grenze Gotisch", "UnifrakturMaguntia", Georgia, serif;
+  --serif: "Arima", "Trebuchet MS", system-ui, sans-serif; /* body text */
+  --label-font: "Arima", "Trebuchet MS", system-ui, sans-serif;
+  --radius: 14px;
+
+  background: var(--pink);
+  color: var(--plum);
+}
+
+body {
+  background: var(--pink);
+  color: var(--plum);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--wine);
+}
+
+a:hover {
+  color: var(--plum);
+}
+
+:focus-visible {
+  outline: 2px solid var(--wine);
+}
+
+/* Labels: small tracked caps in the text face */
+.site-nav a,
+.site-footer,
+.home-hero__label,
+.label,
+.toc__num,
+.swatch__name {
+  font-family: var(--label-font);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+}
+
+/* Display headings in blackletter */
+.home-hero__tagline,
+.text-block__title,
+.text-block__title--page,
+.section-title,
+.featured__title,
+.project-card__title,
+.intro__title,
+.hero__title,
+.case-study .section-title {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--plum);
+}
+
+.case-study .sub-title {
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--wine);
+}
+
+.caption,
+.home-hero small,
+.home-hero small a {
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  color: var(--wine);
+}
+
+.body {
+  font-size: 1.08rem;
+}
+
+/* ---------- Header: letterhead top ---------- */
+
+.site-header {
+  background: var(--pink);
+}
+
+.site-header::after {
+  /* scroll-and-star ornament from the letterhead edge */
+  content: "";
+  display: block;
+  height: 24px;
+  margin-top: -0.5rem;
+  background: url("../images/brand/border.svg") center / auto 100% no-repeat;
+  opacity: 0.9;
+}
+
+.site-header__inner {
+  padding-block: 1.1rem 0.6rem;
+}
+
+.site-name::after {
+  content: none;
+}
+
+.site-name img {
+  height: 30px;
+  width: auto;
+}
+
+.site-nav a {
+  color: var(--plum);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--wine);
+  border-bottom-color: var(--wine);
+}
+
+/* ---------- Footer: envelope band ---------- */
+
+.site-footer {
+  max-width: none;
+  width: 100%;
+  margin: 6rem 0 0;
+  padding: 2.25rem var(--pad) 2.5rem;
+  border-top: 0;
+  background: var(--plum);
+  color: var(--pink);
+  text-align: center;
+  position: relative;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  translate: -50% 0;
+  width: 24px;
+  height: 24px;
+  background: var(--plum);
+  /* four-point star, as on the stationery */
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+
+.site-footer a {
+  color: var(--pink);
+}
+
+.site-footer a:hover {
+  color: #fff;
+}
+
+/* ---------- Home hero: plum pattern panel ---------- */
+
+.home-hero {
+  max-width: none;
+  margin: 0;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  padding: clamp(3rem, 8vw, 6rem) var(--pad) clamp(2.5rem, 6vw, 4rem);
+  color: var(--pink);
+  background:
+    linear-gradient(rgba(44, 17, 27, 0.72), rgba(44, 17, 27, 0.9)),
+    url("../images/brand/pattern-panel.svg") center top / 360px auto repeat;
+  background-color: var(--plum);
+}
+
+.home-hero__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.home-hero__monogram {
+  width: clamp(4.5rem, 9vw, 7rem);
+  height: auto;
+  filter: brightness(1.9) saturate(0.8); /* lift the wine monogram off the plum */
+}
+
+.home-hero__name {
+  margin: 0;
+}
+
+.home-hero__name img {
+  width: clamp(16rem, 42vw, 34rem);
+  height: auto;
+}
+
+.home-hero__label {
+  color: var(--pink);
+}
+
+.home-hero__mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  order: 2;
+  width: 100%;
+}
+
+.home-hero__tagline {
+  order: -1;
+  margin: 0.5rem 0 0;
+  max-width: 22em;
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  line-height: 1.1;
+  color: var(--pink);
+  text-align: center;
+}
+
+.home-hero__images {
+  width: 100%;
+  max-width: 1200px;
+  margin-top: 1rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.home-hero__image,
+.home-hero__image:not(:last-child) {
+  border-radius: var(--radius);
+  border: 6px solid var(--pink);
+  background: var(--pink);
+  box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.35);
+}
+
+.home-hero__bot {
+  order: 3;
+  align-items: center;
+}
+
+.home-hero small a {
+  color: var(--pink);
+}
+
+/* ---------- Sections ---------- */
+
+.text-block {
+  text-align: center;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.text-block::after {
+  content: "";
+  display: block;
+  height: 22px;
+  margin-top: 0.75rem;
+  background: url("../images/brand/border.svg") center / auto 100% no-repeat;
+}
+
+.text-block__title,
+.text-block__title--page {
+  text-align: center;
+}
+
+.text-block__title {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.text-block__title--page {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.featured__slide img,
+.featured__slide:nth-child(odd) img,
+.featured__slide:nth-child(even) img {
+  border-radius: var(--radius);
+  background: var(--plum);
+  border: 1px solid var(--color-border);
+  box-shadow: 8px 8px 16px rgba(35, 31, 32, 0.19); /* stationery drop shadow */
+}
+
+.featured__title {
+  font-size: 2rem;
+  text-align: center;
+}
+
+.featured__slide {
+  text-align: center;
+  align-items: center;
+}
+
+/* Contact: laid out like the business card */
+.home-contact-block__links {
+  align-items: center;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.home-contact-block__links::before {
+  content: "";
+  width: 4.5rem;
+  height: 6rem;
+  margin-bottom: 0.75rem;
+  background: url("../images/brand/monogram.svg") center / contain no-repeat;
+}
+
+.home-contact-block__links a {
+  color: var(--plum);
+  text-decoration-color: var(--wine);
+}
+
+/* ---------- Case studies ---------- */
+
+.case-hero .hero__banner {
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 16px rgba(35, 31, 32, 0.19);
+}
+
+.case-study .section-title {
+  text-align: left;
+  border-top: 0;
+  padding-top: 1.75rem;
+  background: url("../images/brand/border.svg") left top / auto 18px no-repeat;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.toc {
+  border-left: 3px solid var(--wine);
+}
+
+.toc a {
+  font-family: var(--serif);
+  color: var(--plum);
+}
+
+.toc a:hover {
+  color: var(--wine);
+}
+
+.case-study .media img,
+.case-study .tile,
+.media img,
+.finding img,
+.swatch,
+.logo-plate,
+.tile {
+  border-radius: 10px;
+}
+
+.compare .media img {
+  background: var(--pink-soft);
+}
+
+.cut {
+  background: var(--pink-soft);
+  color: var(--wine);
+  border-radius: 10px;
+}
+
+.finding {
+  border-top-color: var(--color-rule);
+}
+
+.skip-link {
+  background: var(--plum);
+  color: var(--pink);
+}

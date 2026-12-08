@@ -7,7 +7,7 @@
   <meta name="description" content="Portfolio of Cait Stratton, graphic designer. Case studies: Tip Jar and Getting There.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Chivo:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Grenze+Gotisch:wght@400;500;600;700&family=Arima:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <a class="site-name" href="index.html" aria-current="page">Cait Stratton</a>
+      <a class="site-name" href="index.html" aria-current="page"><img src="images/brand/wordmark.svg" alt="Cait Stratton" width="89" height="28"></a>
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="case-studies.html">Case Studies</a></li>
@@ -27,15 +27,14 @@
 
   <main id="main" class="home">
 
-    <!-- Hero: label up top, name + tilted images + tagline in the middle, projects at the bottom -->
+    <!-- Hero: brand panel modelled on the stationery (pattern, monogram, wordmark) -->
     <section class="home-hero">
-      <div class="home-hero__top">
-        <p class="home-hero__label">Graphic Designer</p>
-        <small><a href="mailto:caitstratton@icloud.com">caitstratton@icloud.com</a></small>
+      <div class="home-hero__brand">
+        <img class="home-hero__monogram" src="images/brand/monogram.svg" alt="" width="98" height="132">
+        <h1 class="home-hero__name"><img src="images/brand/wordmark-light.svg" alt="Cait Stratton" width="89" height="28"></h1>
       </div>
 
       <div class="home-hero__mid">
-        <h1 class="home-hero__name">Cait Stratton</h1>
         <div class="home-hero__images" aria-hidden="true">
           <div class="home-hero__image"><img src="images/analog/product.png" alt=""></div>
           <div class="home-hero__image"><img src="images/kakeibo/screen-dashboard.png" alt=""></div>
@@ -46,8 +45,7 @@
       </div>
 
       <div class="home-hero__bot">
-        <p class="home-hero__label">Case Studies</p>
-        <small>Tip Jar · Getting There</small>
+        <small><a href="mailto:caitstratton@icloud.com">caitstratton@icloud.com</a></small>
       </div>
     </section>
 
