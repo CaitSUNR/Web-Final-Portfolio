@@ -2294,3 +2294,48 @@ a:hover {
 
 .back-link a { text-decoration: none; }
 .back-link a:hover { text-decoration: underline; }
+
+/* ==========================================================
+   Phones (≤ 600px)
+   ========================================================== */
+@media (max-width: 600px) {
+
+  /* Case study logo banners: taller box, bigger logo */
+  .case-hero .hero__banner { aspect-ratio: 4 / 3; }
+  .case-hero .hero__banner .tipjar-logo { width: 72%; }
+  .case-hero .hero__banner--getting-there img { width: 84%; }
+
+  /* Single full-width images (product mockups, screens, diagrams,
+     personas): show the whole image at its own shape instead of
+     squeezing it into a short, wide box */
+  .media--wide img,
+  .compare .media img {
+    aspect-ratio: auto !important;
+    height: auto;
+  }
+
+  /* Tip Jar phone screens: one per row, at a readable size */
+  .grid-2 > .media.fit-contain img {
+    aspect-ratio: auto;
+    width: auto;
+    max-width: 68%;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .grid-2 > .media .cut-frame {
+    aspect-ratio: 110 / 239;
+    width: 68%;
+    margin-inline: auto;
+  }
+
+  .cut-frame .cut { width: 100%; height: 100%; }
+
+  /* Color swatches: labels fit inside three-across tiles */
+  .swatch { font-size: 0.68rem; padding: var(--space-1) var(--space-2); }
+  .swatch__name { font-size: 0.58rem; letter-spacing: 0.06em; }
+
+  /* About intro: let the heading wrap naturally */
+  .about-hello__title br { display: none; }
+  .about-hello__title { font-size: 2.1rem; }
+}
