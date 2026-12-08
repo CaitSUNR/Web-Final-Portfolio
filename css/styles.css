@@ -2362,3 +2362,21 @@ html {
   #library .grid-2 { gap: var(--space-4) var(--space-3); }
   #library .caption { font-size: 0.78rem; }
 }
+
+/* Getting There product mockup on phones: the image has wide transparent
+   margins (laptop spans x 872–3120, y 452–2256 of 4096 × 2731), so crop
+   to the laptop plus a small margin and let it fill the column.
+   Crop box: x 796, y 379, 2400 × 1950. */
+@media (max-width: 600px) {
+  .media--laptop {
+    aspect-ratio: 2400 / 1950;
+    overflow: hidden;
+  }
+
+  .media--laptop img {
+    width: 170.667%;      /* 4096 / 2400 */
+    max-width: none;
+    margin-left: -33.167%; /* 796 / 2400 */
+    margin-top: -15.792%;  /* 379 / 2400 */
+  }
+}
