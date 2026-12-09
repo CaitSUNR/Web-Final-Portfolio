@@ -2709,3 +2709,35 @@ html {
   text-align: center;
   opacity: 0.85;
 }
+
+/* Harriz: images pulled from the slides, set straight on the page */
+.piece__section { margin-top: var(--space-7); }
+
+.piece__figs {
+  margin-top: var(--space-5);
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.piece__figs img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.piece__figs--single { max-width: 34rem; margin-inline: auto; }
+.piece__figs--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.piece__figs--gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.piece__figs--gallery .piece__figure { grid-column: span 2; }
+.piece__figs--gallery .piece__figure:nth-child(4),
+.piece__figs--gallery .piece__figure:nth-child(5) { grid-column: span 3; }
+
+@media (max-width: 600px) {
+  .piece__figs--pair,
+  .piece__figs--gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .piece__figs--gallery .piece__figure:nth-child(n) { grid-column: auto; }
+  .piece__figs--gallery .piece__figure:first-child { grid-column: 1 / -1; }
+}
+.piece__figs--wide .piece__figure,
+.piece__figs--single .piece__figure { margin-inline: auto; }
