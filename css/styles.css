@@ -2906,3 +2906,13 @@ html {
 @media (max-width: 600px) {
   .people { grid-template-columns: minmax(0, 1fr); max-width: 20rem; }
 }
+
+/* Harriz: screenshot of the shared Figma canvas */
+.piece__figure--canvas { max-width: 40rem; margin-inline: auto; }
+.piece__figure--canvas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 8px 8px 16px rgba(35, 31, 32, 0.19);
+}
