@@ -73,7 +73,7 @@
   },
   {
     "href": "work/futura-poster.html",
-    "bg": "linear-gradient(90deg, #e1e4e7, #d6d7da)",
+    "bg": "#fff",
     "img": "images/work/futura-poster/thumb.jpg",
     "w": 582,
     "h": 900,
