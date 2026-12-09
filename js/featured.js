@@ -1,8 +1,7 @@
 /*
-  Home page Featured Work: changes on every visit or refresh.
-  The first card alternates between the two case studies and the
-  second steps through the design projects, so a case study is
-  always featured. Without JavaScript the page shows both case studies.
+  Home page Featured Work: on every visit or refresh, both cards show
+  two different works picked at random from the case studies and the
+  design projects. Without JavaScript the page shows both case studies.
 */
 (function () {
   var CASE_STUDIES = [
@@ -100,13 +99,19 @@
   var slides = document.querySelectorAll('.featured--rotating .featured__slide');
   if (slides.length < 2) return;
 
-  var visit = 0;
-  try {
-    visit = parseInt(localStorage.getItem('featuredVisit') || '0', 10) || 0;
-    localStorage.setItem('featuredVisit', String(visit + 1));
-  } catch (e) {
-    visit = Math.floor(Math.random() * 1000);
-  }
+  // Pick two different works at random from everything, avoiding the
+  // exact pair shown last time
+  var pool = CASE_STUDIES.concat(PROJECTS);
+  var last = '';
+  try { last = localStorage.getItem('featuredLast') || ''; } catch (e) {}
+  var a, b, key, tries = 0;
+  do {
+    a = Math.floor(Math.random() * pool.length);
+    b = Math.floor(Math.random() * (pool.length - 1));
+    if (b >= a) b++;
+    key = [a, b].sort(function (x, y) { return x - y; }).join(',');
+  } while (key === last && ++tries < 10);
+  try { localStorage.setItem('featuredLast', key); } catch (e) {}
 
   function fill(slide, item) {
     var img = slide.querySelector('img');
@@ -120,6 +125,6 @@
     slide.querySelector('.caption').textContent = item.caption;
   }
 
-  fill(slides[0], CASE_STUDIES[visit % CASE_STUDIES.length]);
-  fill(slides[1], PROJECTS[visit % PROJECTS.length]);
+  fill(slides[0], pool[a]);
+  fill(slides[1], pool[b]);
 })();
