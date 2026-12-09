@@ -2881,6 +2881,25 @@ html {
   margin-bottom: var(--space-2);
 }
 
+.person__none {
+  aspect-ratio: 538 / 616;
+  margin-bottom: var(--space-2);
+  border-radius: 10px;
+  background: var(--pink-soft);
+  border: 2px dashed var(--wine);
+  display: grid;
+  place-items: center;
+}
+
+.person__none span {
+  font-family: var(--label-font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
 .person__name { margin: 0; }
 .person .caption { margin: 0; }
 
