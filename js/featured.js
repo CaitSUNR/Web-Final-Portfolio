@@ -66,7 +66,7 @@
     "href": "work/druidic-font.html",
     "img": "images/work/druidic-font/thumb.jpg",
     "w": 900,
-    "h": 535,
+    "h": 513,
     "title": "Druidic Font and Specimen Card",
     "caption": "An original typeface inspired by blackletter and gothic type, shown on a specimen card like those on Adobe Fonts."
   },

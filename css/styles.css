@@ -2666,7 +2666,7 @@ html {
 }
 
 .featured--type .featured__slide img {
-  object-fit: contain;
+  object-fit: cover;
   background: #fff;
 }
 
