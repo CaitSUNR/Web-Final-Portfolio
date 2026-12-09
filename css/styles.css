@@ -2743,3 +2743,90 @@ html {
 .piece__figs--single .piece__figure { margin-inline: auto; }
 
 .piece__toc { margin-top: var(--space-6); }
+
+/* Harriz type specimen, set in the real font */
+@font-face {
+  font-family: "Harriz";
+  src: url("../fonts/Harriz.otf") format("opentype");
+  font-display: swap;
+}
+
+.piece__download { margin-top: var(--space-4); text-align: center; }
+
+.specimen p { font-family: "Harriz", var(--display); color: var(--plum); margin: 0; }
+
+.specimen__hero {
+  font-size: clamp(4.5rem, 16vw, 11rem);
+  line-height: 1;
+  text-align: center;
+  margin-top: var(--space-5) !important;
+}
+
+.specimen__facts {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: var(--space-5) 0 0;
+  text-align: center;
+}
+
+.specimen__facts dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.specimen__facts dd { margin: 0; }
+
+.specimen__label {
+  margin-top: var(--space-6);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-rule);
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.specimen__set {
+  margin-top: var(--space-4) !important;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.specimen__waterfall { margin-top: var(--space-3); }
+
+.specimen__row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.specimen__row p {
+  line-height: 1.1;
+  overflow-wrap: normal;
+}
+
+.specimen__px {
+  font-size: 0.8rem;
+  color: var(--wine);
+}
+
+.specimen__text {
+  margin-top: var(--space-4) !important;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  line-height: 1.35;
+}
+
+@media (max-width: 600px) {
+  .specimen__row { grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-3); }
+}
