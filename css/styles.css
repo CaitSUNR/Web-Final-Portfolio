@@ -2830,3 +2830,12 @@ html {
 @media (max-width: 600px) {
   .specimen__row { grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-3); }
 }
+
+.specimen p.specimen__note {
+  font-family: var(--serif);
+  color: var(--color-text);
+  margin-top: var(--space-3);
+}
+
+/* letter-spacing switches ligatures off, and the digraphs are ligatures */
+.specimen__set--lig { letter-spacing: 0; word-spacing: 0.35em; }
