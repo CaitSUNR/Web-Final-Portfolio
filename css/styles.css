@@ -2741,3 +2741,5 @@ html {
 }
 .piece__figs--wide .piece__figure,
 .piece__figs--single .piece__figure { margin-inline: auto; }
+
+.piece__toc { margin-top: var(--space-6); }
