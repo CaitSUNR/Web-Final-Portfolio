@@ -2839,3 +2839,21 @@ html {
 
 /* letter-spacing switches ligatures off, and the digraphs are ligatures */
 .specimen__set--lig { letter-spacing: 0; word-spacing: 0.35em; }
+
+/* Project pages use the case-study layout and heading levels:
+   section titles (h2), sub-titles (h3), labels (h4) */
+.piece-page { max-width: calc(960px + 2 * var(--pad)); }
+.piece-page .case-hero { gap: var(--space-3); }
+.piece-page .piece__toc { margin-top: 0; }
+.piece-page .piece__meta { margin: 0; }
+.piece-page .piece__text { margin: 0; }
+.piece-page .piece__images,
+.piece-page .piece__figs { margin-top: 0; }
+.piece-page .piece__download { margin: 0; text-align: left; }
+.piece__sub { display: flex; flex-direction: column; gap: var(--space-4); }
+.piece__sub + .piece__sub { margin-top: var(--space-5); }
+.piece-page .specimen__set,
+.piece-page .specimen__text,
+.piece-page .specimen__hero { margin: 0 !important; }
+.piece-page .specimen__waterfall { margin-top: 0; }
+.piece-page .specimen .label { margin-top: var(--space-2); }
