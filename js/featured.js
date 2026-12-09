@@ -32,8 +32,8 @@
   {
     "href": "work/personal-stationery.html",
     "img": "images/work/personal-stationery/thumb.jpg",
-    "w": 844,
-    "h": 559,
+    "w": 900,
+    "h": 675,
     "title": "Personal Logo and Stationery Set",
     "caption": "My own CS monogram and stationery set, with swirls, pattern and dark wine colors."
   },
