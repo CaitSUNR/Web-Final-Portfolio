@@ -2908,7 +2908,7 @@ html {
 }
 
 /* Harriz: screenshot of the shared Figma canvas */
-.piece__figure--canvas { max-width: 40rem; margin-inline: auto; }
+.piece__figure--canvas { max-width: 52rem; margin-inline: auto; }
 .piece__figure--canvas img {
   display: block;
   width: 100%;
