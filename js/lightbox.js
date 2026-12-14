@@ -18,9 +18,9 @@
   dialog.innerHTML =
     '<figure class="lightbox__figure"><img class="lightbox__img" alt="">' +
     '<figcaption class="lightbox__caption"></figcaption></figure>' +
-    '<button type="button" class="lightbox__btn lightbox__close" aria-label="Close">&times;</button>' +
-    '<button type="button" class="lightbox__btn lightbox__prev" aria-label="Previous image">&#8249;</button>' +
-    '<button type="button" class="lightbox__btn lightbox__next" aria-label="Next image">&#8250;</button>' +
+    '<button type="button" class="lightbox__btn lightbox__close" aria-label="Close"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+    '<button type="button" class="lightbox__btn lightbox__prev" aria-label="Previous image"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+    '<button type="button" class="lightbox__btn lightbox__next" aria-label="Next image"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>' +
     '<p class="lightbox__count" aria-live="polite"></p>';
   document.body.appendChild(dialog);
 

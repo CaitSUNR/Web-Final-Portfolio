@@ -2919,6 +2919,36 @@ html {
   opacity: 0.85;
 }
 
+/* Round buttons: centre the glyph on the circle by its visible shape, not
+   the font's line box (Harriz and the arrows otherwise sit high). Browsers
+   without text-box trimming just keep the normal line box. */
+.carousel__btn,
+.curve-compare__switch button {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+
+.btn-glyph {
+  display: block;
+  line-height: 1;
+}
+
+/* Drawn arrow, close and chevron icons on the round buttons */
+.btn-icon {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lightbox__btn { padding: 0; }
+.lightbox__btn .btn-icon { width: 1.35rem; height: 1.35rem; }
+.curve-compare__switch .btn-glyph { text-box: trim-both cap alphabetic; }
+
 /* Lightbox: click an image to see it larger */
 .lightbox-trigger { cursor: zoom-in; }
 .lightbox-trigger:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }

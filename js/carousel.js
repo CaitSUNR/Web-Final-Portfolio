@@ -5,6 +5,9 @@
   labels each slide for screen readers.
 */
 (function () {
+  var ARROW_LEFT = '<svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+  var ARROW_RIGHT = '<svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
   document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
     var track = carousel.querySelector('.carousel__track');
     var slides = Array.prototype.slice.call(track.querySelectorAll(':scope > .carousel__slide'));
@@ -20,8 +23,8 @@
     var controls = document.createElement('div');
     controls.className = 'carousel__controls';
 
-    var prev = button('carousel__btn', 'Previous slide', '←');
-    var next = button('carousel__btn', 'Next slide', '→');
+    var prev = button('carousel__btn', 'Previous slide', ARROW_LEFT);
+    var next = button('carousel__btn', 'Next slide', ARROW_RIGHT);
 
     var dots = document.createElement('div');
     dots.className = 'carousel__dots';
@@ -40,7 +43,9 @@
       b.type = 'button';
       b.className = cls;
       b.setAttribute('aria-label', label);
-      b.textContent = text;
+      // arrows are drawn as SVG so they sit exactly in the middle of the
+      // circle, whatever font the page uses
+      if (text) b.innerHTML = text;
       return b;
     }
 
