@@ -3064,7 +3064,7 @@ html {
   padding-bottom: var(--section);
 }
 
-/* Band 1 soft pink, 2 page pink, 3 soft pink, 4 page pink, 5 soft pink */
+/* Band 1 soft pink, 2 page pink, 3 soft pink, 4 page pink, 5 soft pink, 6 page pink */
 .layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title),
 .layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card {
   --band: var(--pink);
@@ -3095,6 +3095,24 @@ html {
   --ink: var(--plum);
   --accent-ink: var(--wine);
   --band-rule: rgba(44, 17, 27, 0.3);
+}
+
+.layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title),
+.layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card {
+  --band: var(--pink);
+  --ink: var(--plum);
+  --accent-ink: var(--wine);
+  --band-rule: rgba(44, 17, 27, 0.3);
+}
+
+/* Project pages keep their narrower 960px column inside the bands */
+.layout-mag.piece-page {
+  max-width: calc(960px + 2 * max(var(--pad), 8vw));
+}
+
+/* Harriz: the cover title is set in the Harriz typeface itself */
+.layout-mag.piece--harriz .text-block__title--page {
+  font-family: "Harriz", var(--display);
 }
 
 /* Contact sits back on the page pink, clear of the last band */
@@ -3234,4 +3252,151 @@ html {
   .carousel--two .carousel__slide {
     flex-basis: 100%;
   }
+}
+
+/* ---------- Contents rail (case studies and project pages) ----------
+   From 1200px wide, the Content list moves into a left column that
+   stays on screen while scrolling; the page content sits to its
+   right. The rail spans every grid row so it can stick for the whole
+   page. Narrower screens keep the list at the top. */
+@media (min-width: 1200px) {
+  .layout-mag {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: var(--space-6);
+    align-content: start;
+  }
+
+  /* The page spans the window: the rail sits at the left edge and the
+     content is centered in the space to its right */
+  .layout-mag,
+  .layout-mag.piece-page {
+    max-width: none;
+    margin-inline: 0;
+    padding-left: var(--pad);
+    padding-right: max(var(--pad), 4vw);
+  }
+
+  .layout-mag > * {
+    grid-column: 2;
+    width: 100%;
+    max-width: 1100px;
+    justify-self: center;
+  }
+
+  .layout-mag.piece-page > * {
+    max-width: 960px;
+  }
+
+  .layout-mag > nav.card {
+    grid-column: 1;
+    grid-row: 1 / span 60;
+    width: auto;
+    max-width: none;
+    justify-self: stretch;
+    align-self: start;
+    position: sticky;
+    top: 6.5rem;
+    z-index: 1;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    margin-bottom: 0;
+    gap: var(--space-3);
+  }
+
+  .layout-mag > nav.card .section-title {
+    font-size: 1.75rem;
+  }
+
+  .layout-mag > nav.card .toc {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .layout-mag > nav.card .toc a,
+  .layout-mag > nav.card .toc__num {
+    font-size: 1.2rem;
+  }
+
+  .layout-mag > nav.card .toc li {
+    grid-template-columns: 2rem 1fr;
+  }
+
+  /* Subsection links make the rail too long; the main sections stay */
+  .layout-mag > nav.card .toc__sub {
+    display: none;
+  }
+
+  /* Images stay inside the content column instead of bleeding into the rail */
+  .layout-mag > .card > .media--wide {
+    margin-inline: 0;
+  }
+}
+
+/* Section being read, marked by js/toc-rail.js */
+.layout-mag .toc a[aria-current="true"] {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.layout-mag .toc li:has(a[aria-current="true"]) .toc__num {
+  color: var(--plum);
+}
+
+/* Hide/show button for the Content list: only in the rail layout */
+.toc-toggle {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .toc-toggle {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--plum);
+    font-family: var(--label-font);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .toc-toggle:hover {
+    background: var(--plum);
+    color: var(--pink);
+  }
+
+  /* Collapsed: only the button stays; the content takes the room */
+  .layout-mag.toc-hidden {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .layout-mag.toc-hidden > nav.card > :not(.toc-toggle) {
+    display: none;
+  }
+}
+
+/* In the rail layout the Content list fades in only after the page
+   title has scrolled out of view (js/toc-rail.js adds .toc-js and
+   .toc-past-title; without the script the list always shows). */
+@media (min-width: 1200px) {
+  .layout-mag > nav.card {
+    transition: opacity 0.3s ease, visibility 0.3s;
+  }
+
+  .layout-mag.toc-js:not(.toc-past-title) > nav.card {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layout-mag > nav.card { transition: none; }
 }
