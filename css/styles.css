@@ -2934,6 +2934,35 @@ html {
   line-height: 1;
 }
 
+/* Drawn arrows inside pill buttons (download, open prototype) */
+.pill-icon {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Pill buttons: the text fonts have more room above the capitals than
+   below, so the label sat a little high. Trim the line box to the capitals
+   and let even padding do the centring, where the browser supports it. */
+@supports (text-box: trim-both cap alphabetic) {
+  .pill {
+    text-box: trim-both cap alphabetic;
+    padding-block: 0.95rem;
+  }
+  @media (min-width: 1200px) {
+    .toc-toggle {
+      text-box: trim-both cap alphabetic;
+      padding-block: 0.6rem;
+    }
+  }
+}
+
 /* Drawn arrow, close and chevron icons on the round buttons */
 .btn-icon {
   display: block;
