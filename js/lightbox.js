@@ -4,7 +4,12 @@
 (function () {
   var imgs = Array.prototype.slice.call(
     document.querySelectorAll('main img')
-  ).filter(function (img) { return !img.closest('a, button, .carousel__btn'); });
+  ).filter(function (img) {
+    // skip images inside links or buttons, decorative ones (empty alt) such
+    // as the pieces that make up the Tip Jar logo, and anything marked
+    // data-no-lightbox (the case study personas)
+    return !img.closest('a, button, [data-no-lightbox]') && img.getAttribute('alt') !== '';
+  });
   if (!imgs.length || !window.HTMLDialogElement) return;
 
   var dialog = document.createElement('dialog');
