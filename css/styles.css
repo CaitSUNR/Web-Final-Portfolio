@@ -2750,6 +2750,54 @@ html {
   .exhibit-gallery__item:hover img { transform: none; }
 }
 
+/* Harriz printed matter carousel: one piece at a time, all at the same
+   height so the slides don't jump, caption underneath */
+.printed-slide {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.printed-slide img {
+  display: block;
+  height: min(32rem, 65vh);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.printed-slide figcaption { text-align: center; font-size: 0.95rem; opacity: 0.85; }
+
+/* Harriz unique details: the letter diagrams sit smaller and centred,
+   with the inline widths keeping their proportions to each other */
+#unique-details .piece__figs {
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  gap: var(--space-4);
+}
+#unique-details .piece__figs--pair { max-width: 42rem; }
+#unique-details .piece__figs--single { max-width: 26rem; }
+
+/* Harriz unique details: a carousel of the letters, one at a time, set in
+   the typeface at about the size of the O in the curvature diagram (its
+   capitals are roughly 0.68em tall) and centred under the paragraph */
+.detail-carousel {
+  width: 100%;
+  max-width: 46rem;
+}
+
+.detail-letter {
+  margin: 0;
+  font-family: "Harriz", var(--display);
+  font-size: min(20rem, 40vw);
+  line-height: 1;
+  color: var(--plum);
+  text-align: center;
+}
+
 /* Lightbox: click an image to see it larger */
 .lightbox-trigger { cursor: zoom-in; }
 .lightbox-trigger:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }
@@ -2928,10 +2976,6 @@ html {
   margin-top: var(--space-5) !important;
 }
 
-/* letter-spacing turns ligatures off: the RR pair keeps none so its
-   ligature shows, and a margin after it matches the tighter fit */
-.specimen__lig { letter-spacing: 0; margin-right: -0.04em; }
-
 .specimen__facts {
   display: flex;
   justify-content: center;
@@ -2949,6 +2993,11 @@ html {
 }
 
 .specimen__facts dd { margin: 0; }
+
+/* With the big word gone, the facts carry the section opening: larger */
+.specimen .specimen__facts { gap: var(--space-4) var(--space-7); }
+.specimen .specimen__facts dt { font-size: 0.95rem; }
+.specimen .specimen__facts dd { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-top: var(--space-1); }
 
 .specimen__label {
   margin-top: var(--space-6);
@@ -3025,9 +3074,6 @@ html {
 .piece-page .specimen__set,
 .piece-page .specimen__text,
 .piece-page .specimen__hero { margin: 0 !important; }
-/* Even spacing around the big HARRIZ: a little air under the section title,
-   and the facts sit just below it instead of far underneath */
-.piece-page .specimen .specimen__hero { margin-top: var(--space-4) !important; }
 .piece-page .specimen__facts { margin-top: 0; }
 .piece-page .specimen__waterfall { margin-top: 0; }
 .piece-page .specimen .label { margin-top: var(--space-2); }
