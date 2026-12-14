@@ -2846,7 +2846,7 @@ html {
 .piece-page { max-width: calc(960px + 2 * var(--pad)); }
 .piece-page .case-hero { gap: var(--space-3); }
 .piece-page .piece__toc { margin-top: 0; }
-.piece-page .piece__meta { margin: 0; }
+.case-study .piece__meta { margin: 0; } /* project pages and case studies */
 .piece-page .piece__text { margin: 0; }
 .piece-page .piece__images,
 .piece-page .piece__figs { margin-top: 0; }
