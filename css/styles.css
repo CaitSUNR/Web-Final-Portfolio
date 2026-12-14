@@ -2671,6 +2671,44 @@ html {
   background: #fff;
 }
 
+/* Harriz card: exhibition photo as the background, name in white Harriz type on top */
+.featured__cover {
+  position: relative;
+  display: block;
+  width: 100%; /* needed: container-type ignores content width */
+  align-self: stretch;
+  container-type: inline-size;
+}
+
+.featured__cover img {
+  display: block;
+}
+
+.featured__cover-type {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+  font-family: "Harriz", var(--display);
+  font-size: 18cqi;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Browsers turn ligatures off wherever letter-spacing is set, so the
+   RR pair sits in its own span with no spacing (keeping the Harriz RR
+   ligature) and a matching negative margin after it */
+.featured__cover-lig {
+  letter-spacing: 0;
+  margin-right: -0.05em;
+}
+
 /* Case studies: link out to the working prototype */
 .prototype-link { margin-top: var(--space-4); }
 
@@ -3065,7 +3103,7 @@ html {
   padding-bottom: var(--section);
 }
 
-/* Band 1 soft pink, 2 page pink, 3 soft pink, 4 page pink, 5 soft pink, 6 page pink */
+/* Band 1 soft pink, 2 page pink, 3 soft pink, 4 page pink, 5 soft pink, 6 page pink, 7 soft pink */
 .layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title),
 .layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card {
   --band: var(--pink);
@@ -3101,6 +3139,14 @@ html {
 .layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title),
 .layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card {
   --band: var(--pink);
+  --ink: var(--plum);
+  --accent-ink: var(--wine);
+  --band-rule: rgba(44, 17, 27, 0.3);
+}
+
+.layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title),
+.layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card {
+  --band: var(--pink-soft);
   --ink: var(--plum);
   --accent-ink: var(--wine);
   --band-rule: rgba(44, 17, 27, 0.3);
