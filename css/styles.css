@@ -2798,6 +2798,119 @@ html {
   text-align: center;
 }
 
+/* Harriz: the star comparison, drawn as SVG on the page. The three
+   columns share their viewBox height, so widths in proportion keep them
+   at one scale */
+.star-compare {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 40rem;
+  /* centred under the 46rem paragraph, which sits at the left of the column */
+  margin-inline: max(0px, calc((min(100%, 46rem) - 40rem) / 2)) auto;
+  color: var(--plum);
+}
+
+.star-compare__item {
+  flex: var(--w) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.star-compare svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+
+.star-compare figcaption {
+  margin-top: var(--space-3);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* Harriz: the O/C curvature diagram, drawn as SVG, centred under the
+   46rem paragraph like the star comparison */
+.curve-compare {
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 0 0 max(0px, calc((min(100%, 46rem) - 26rem) / 2));
+}
+
+.curve-compare svg { display: block; width: 100%; height: auto; overflow: visible; }
+.curve-compare__c,
+.curve-compare__o { transition: fill 0.35s ease; }
+.curve-compare__arrow,
+.curve-compare__label { transition: opacity 0.35s ease; }
+
+/* C (default): the C solid, the O's outline tinted beneath it */
+.curve-compare__c { fill: var(--plum); }
+.curve-compare__o { fill: rgba(44, 17, 27, 0.25); }
+
+/* O: the O solid; the C, still drawn on top, becomes a tint, which only
+   shows where it differs from the O */
+.curve-compare[data-show="o"] .curve-compare__o { fill: var(--plum); }
+.curve-compare[data-show="o"] .curve-compare__c { fill: rgba(44, 17, 27, 0.25); }
+.curve-compare[data-show="o"] :is(.curve-compare__arrow, .curve-compare__label) { opacity: 0; }
+
+.curve-compare svg { cursor: pointer; }
+
+.curve-compare__switch {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.curve-compare__switch button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--plum);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--plum);
+  font-family: "Harriz", var(--display);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.curve-compare__switch button[aria-pressed="true"] {
+  background: var(--plum);
+  color: var(--pink);
+}
+
+.curve-compare__switch button:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .curve-compare__c, .curve-compare__o,
+  .curve-compare__arrow, .curve-compare__label { transition: none; }
+}
+.curve-compare__arrow {
+  fill: none;
+  stroke: rgba(44, 17, 27, 0.25);
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.curve-compare__label {
+  fill: var(--plum);
+  font-family: var(--serif);
+  font-size: 32px;
+  letter-spacing: 0.06em;
+}
+.curve-compare figcaption {
+  margin-top: var(--space-2);
+  font-size: 0.95rem;
+  text-align: center;
+  opacity: 0.85;
+}
+
 /* Lightbox: click an image to see it larger */
 .lightbox-trigger { cursor: zoom-in; }
 .lightbox-trigger:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }
