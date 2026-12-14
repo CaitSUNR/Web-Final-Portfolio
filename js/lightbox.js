@@ -33,15 +33,25 @@
     return imgs.filter(function (other) { return section.contains(other); });
   }
 
+  // The figure's own caption, else a data-caption on the image, else the
+  // heading of the part of the page the image sits in
+  function captionFor(img) {
+    var fig = img.closest('figure');
+    var cap = fig && fig.querySelector('figcaption');
+    if (cap) return cap.textContent.trim();
+    if (img.dataset.caption) return img.dataset.caption;
+    var part = img.closest('.piece__sub, section.card');
+    var heading = part && part.querySelector('.sub-title, .section-title');
+    return heading ? heading.textContent.trim() : '';
+  }
+
   function show(i) {
     index = (i + group.length) % group.length;
     var img = group[index];
     big.src = img.currentSrc || img.src;
     big.alt = img.alt;
-    var fig = img.closest('figure');
-    var cap = fig && fig.querySelector('figcaption');
-    caption.textContent = cap ? cap.textContent : '';
-    caption.hidden = !cap;
+    caption.textContent = captionFor(img);
+    caption.hidden = !caption.textContent;
     count.textContent = (index + 1) + ' / ' + group.length;
   }
 
