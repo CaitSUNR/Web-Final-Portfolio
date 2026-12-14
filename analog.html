@@ -26,7 +26,7 @@
     </div>
   </header>
 
-  <main id="main" class="case-study">
+  <main id="main" class="case-study layout-mag">
 
     <!-- Hero -->
     <section class="case-hero" aria-labelledby="title">
@@ -151,21 +151,23 @@
     <section class="card" id="system-map-rounds" aria-labelledby="system-map-rounds-title">
       <h3 id="system-map-rounds-title" class="sub-title">Original vs. second round</h3>
       <hr class="rule">
-      <div class="compare">
-        <figure class="media">
+      <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="System map: original vs. second round">
+        <div class="compare carousel__track">
+        <figure class="media carousel__slide">
           <img src="images/analog/system-map-original.png" alt="Original Tip Jar system map" loading="lazy" style="aspect-ratio: 462 / 133">
           <figcaption>
             <p class="label">Original system map</p>
             <p class="caption">The first map split Tip Jar into adding a bill, comfort with tipping (math lessons, scenario practice, and a practice game) and an unlabeled history branch for purchase categories, tip totals, and photos of bills. It described a learning app and a record keeper as much as a tipping tool.</p>
           </figcaption>
         </figure>
-        <figure class="media">
+        <figure class="media carousel__slide">
           <img src="images/analog/system-map.png" alt="Revised Tip Jar system map" loading="lazy" style="aspect-ratio: 462 / 150">
           <figcaption>
             <p class="label">Second round</p>
             <p class="caption">The revised map is built around the screens Cassie actually moves through: Home, Scan, Build Your Tip, and Settings. Practice games, purchase categories, and tip history were ruled out, leaving seven screens.</p>
           </figcaption>
         </figure>
+        </div>
       </div>
     </section>
 
@@ -181,21 +183,23 @@
     <section class="card" id="user-flow-rounds" aria-labelledby="user-flow-rounds-title">
       <h3 id="user-flow-rounds-title" class="sub-title">Original vs. second round</h3>
       <hr class="rule">
-      <div class="compare">
-        <figure class="media">
+      <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="User flow: original vs. second round">
+        <div class="compare carousel__track">
+        <figure class="media carousel__slide">
           <img src="images/analog/user-flow-original.png" alt="Original Tip Jar user flow" loading="lazy" style="aspect-ratio: 462 / 150">
           <figcaption>
             <p class="label">Original flow</p>
             <p class="caption">The first flow opened on a home page with an unlabeled choice, then branched into a split purchase path and a “Need help?” path that each ended on their own. Only one route ever saved a tip. To streamline the app and the user’s interactions, the flow was then revamped.</p>
           </figcaption>
         </figure>
-        <figure class="media">
+        <figure class="media carousel__slide">
           <img src="images/analog/user-flow-second-round.png" alt="Revised Tip Jar user flow" loading="lazy" style="aspect-ratio: 462 / 312">
           <figcaption>
             <p class="label">Second round</p>
             <p class="caption">The revised flow opens on scanning a receipt, cuts splitting entirely, and labels every decision. Scanning and manual entry lead into the same Build Tip steps, and “Tip For Me” skips straight to the math.</p>
           </figcaption>
         </figure>
+        </div>
       </div>
     </section>
 
@@ -362,72 +366,76 @@
       <hr class="rule">
       <p class="body">During the design process of Tip Jar I hit a point in which my flow and screens no longer made sense. I revisited the flow as seen above and then tackled the screens. I redesigned the home, bill entry, and math screens with fewer options. The option to split the bill was cut entirely to smooth the flow and keep the app focused on its goal.</p>
 
-      <div class="grid-2">
-        <figure class="media fit-contain">
-          <img src="images/analog/home-before.png" alt="Home screen, before" loading="lazy">
-          <figcaption class="screen-caption">
-            <p class="label">Home · Before</p>
-            <p class="caption">The first home screen was a menu: add a tip, history, and help.</p>
-          </figcaption>
-        </figure>
-        <figure class="media fit-contain">
-          <img src="images/analog/home-after.png" alt="Home screen, after" loading="lazy">
-          <figcaption class="screen-caption">
-            <p class="label">Home · After</p>
-            <p class="caption">The final version opens on the one task the app is for, scanning a receipt, with manual entry as a backup.</p>
-          </figcaption>
-        </figure>
-      </div>
+      <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Before and after">
+        <div class="carousel__track">
+        <div class="grid-2 carousel__slide">
+          <figure class="media fit-contain">
+            <img src="images/analog/home-before.png" alt="Home screen, before" loading="lazy">
+            <figcaption class="screen-caption">
+              <p class="label">Home · Before</p>
+              <p class="caption">The first home screen was a menu: add a tip, history, and help.</p>
+            </figcaption>
+          </figure>
+          <figure class="media fit-contain">
+            <img src="images/analog/home-after.png" alt="Home screen, after" loading="lazy">
+            <figcaption class="screen-caption">
+              <p class="label">Home · After</p>
+              <p class="caption">The final version opens on the one task the app is for, scanning a receipt, with manual entry as a backup.</p>
+            </figcaption>
+          </figure>
+        </div>
 
-      <div class="grid-2">
-        <figure class="media fit-contain">
-          <img src="images/analog/bill-before.png" alt="Entering the bill screen, before" loading="lazy">
-          <figcaption class="screen-caption">
-            <p class="label">Entering the bill · Before</p>
-            <p class="caption">Version one asked for a category, a split, the amount, a receipt photo, and a service rating on a single screen.</p>
-          </figcaption>
-        </figure>
-        <figure class="media fit-contain">
-          <img src="images/analog/bill-after.png" alt="Entering the bill screen, after" loading="lazy">
-          <figcaption class="screen-caption">
-            <p class="label">Entering the bill · After</p>
-            <p class="caption">Now the bill and tip percentage are their own step, and progress dots show where Cassie is.</p>
-          </figcaption>
-        </figure>
-      </div>
+        <div class="grid-2 carousel__slide">
+          <figure class="media fit-contain">
+            <img src="images/analog/bill-before.png" alt="Entering the bill screen, before" loading="lazy">
+            <figcaption class="screen-caption">
+              <p class="label">Entering the bill · Before</p>
+              <p class="caption">Version one asked for a category, a split, the amount, a receipt photo, and a service rating on a single screen.</p>
+            </figcaption>
+          </figure>
+          <figure class="media fit-contain">
+            <img src="images/analog/bill-after.png" alt="Entering the bill screen, after" loading="lazy">
+            <figcaption class="screen-caption">
+              <p class="label">Entering the bill · After</p>
+              <p class="caption">Now the bill and tip percentage are their own step, and progress dots show where Cassie is.</p>
+            </figcaption>
+          </figure>
+        </div>
 
-      <div class="grid-2">
-        <figure class="media fit-contain">
-          <img src="images/analog/math-before.png" alt="Math screen, before" loading="lazy">
-          <figcaption class="screen-caption">
-            <p class="label">The math · Before</p>
-            <p class="caption">The old workspace showed bare numbers, arrows, and stacked percentage tabs.</p>
-          </figcaption>
-        </figure>
-        <figure class="media fit-contain">
-          <img src="images/analog/math-after.png" alt="Math screen, after" loading="lazy">
-          <figcaption class="screen-caption">
-            <p class="label">The math · After</p>
-            <p class="caption">The new screen leads with the answer, explains it in three numbered steps, and shows the total with tip.</p>
-          </figcaption>
-        </figure>
-      </div>
+        <div class="grid-2 carousel__slide">
+          <figure class="media fit-contain">
+            <img src="images/analog/math-before.png" alt="Math screen, before" loading="lazy">
+            <figcaption class="screen-caption">
+              <p class="label">The math · Before</p>
+              <p class="caption">The old workspace showed bare numbers, arrows, and stacked percentage tabs.</p>
+            </figcaption>
+          </figure>
+          <figure class="media fit-contain">
+            <img src="images/analog/math-after.png" alt="Math screen, after" loading="lazy">
+            <figcaption class="screen-caption">
+              <p class="label">The math · After</p>
+              <p class="caption">The new screen leads with the answer, explains it in three numbered steps, and shows the total with tip.</p>
+            </figcaption>
+          </figure>
+        </div>
 
-      <div class="grid-2">
-        <figure class="media fit-contain">
-          <img src="images/analog/split-before.png" alt="Split purchase screen, before" loading="lazy">
-          <figcaption class="screen-caption">
-            <p class="label">Split purchase · Before</p>
-            <p class="caption">Splitting the bill was one of the idealized features that made the flow loop back on itself.</p>
-          </figcaption>
-        </figure>
-        <figure class="media fit-contain">
-          <div class="cut-frame"><div class="cut">Cut from the flow</div></div>
-          <figcaption class="screen-caption">
-            <p class="label">Split purchase · After</p>
-            <p class="caption">Cutting it kept the app focused on one task: working out a single tip.</p>
-          </figcaption>
-        </figure>
+        <div class="grid-2 carousel__slide">
+          <figure class="media fit-contain">
+            <img src="images/analog/split-before.png" alt="Split purchase screen, before" loading="lazy">
+            <figcaption class="screen-caption">
+              <p class="label">Split purchase · Before</p>
+              <p class="caption">Splitting the bill was one of the idealized features that made the flow loop back on itself.</p>
+            </figcaption>
+          </figure>
+          <figure class="media fit-contain">
+            <div class="cut-frame"><div class="cut">Cut from the flow</div></div>
+            <figcaption class="screen-caption">
+              <p class="label">Split purchase · After</p>
+              <p class="caption">Cutting it kept the app focused on one task: working out a single tip.</p>
+            </figcaption>
+          </figure>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -460,6 +468,7 @@
   <footer class="site-footer">
     <p>&copy; 2026 Cait Stratton · <a href="index.html">Home</a> · <a href="kakeibo.html">Next project: Getting There →</a></p>
   </footer>
+  <script src="js/carousel.js" defer></script>
   <script src="js/hyphens.js" defer></script>
 </body>
 </html>

@@ -7,6 +7,7 @@
    ========================================================== */
 
 :root {
+
   /* Portfolio palette */
   --color-primary: #470303;   /* deep maroon: brand, headings */
   --color-neutral: #dfdfdf;   /* light grey: rules, tiles */
@@ -2915,4 +2916,322 @@ html {
   height: auto;
   border-radius: 10px;
   box-shadow: 8px 8px 16px rgba(35, 31, 32, 0.19);
+}
+
+/* ==========================================================
+   Case study magazine layout
+   Applied with .layout-mag on <main class="case-study">.
+   ========================================================== */
+
+/* Magazine spread: huge blackletter section numbers, display
+   titles, small-caps kickers for subsections, and wide images that
+   bleed past the text edges. */
+.layout-mag {
+  counter-reset: mag-section;
+  max-width: 1400px;
+  padding-inline: max(var(--pad), 8vw);
+  gap: var(--space-6);
+}
+
+.layout-mag .text-block__title--page {
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  line-height: 0.9;
+}
+
+/* Contents as an "in this issue" list */
+.layout-mag .toc a {
+  font-family: var(--display);
+  font-size: 1.6rem;
+}
+
+.layout-mag .toc__num {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  color: var(--wine);
+}
+
+/* Main sections: heavy top rule, big number, display title */
+.layout-mag > section.card:has(> .section-title) {
+  counter-increment: mag-section;
+  border-top: 3px solid var(--plum);
+  padding-top: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.layout-mag > section.card:has(> .section-title)::before {
+  content: counter(mag-section, decimal-leading-zero);
+  font-family: var(--display);
+  font-size: clamp(5rem, 12vw, 10rem);
+  line-height: 0.8;
+  color: var(--wine);
+}
+
+.layout-mag .section-title {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 0.95;
+}
+
+/* Subsections: small-caps kicker under a thin rule */
+.layout-mag > section.card:has(> .sub-title) {
+  border-top: 1px solid var(--color-rule);
+  padding-top: var(--space-4);
+}
+
+.layout-mag .sub-title {
+  font-family: var(--label-font);
+  font-size: 0.95rem;
+  font-style: normal;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--wine);
+}
+
+@media (min-width: 900px) {
+  /* Number and title side by side */
+  .layout-mag > section.card:has(> .section-title) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-5);
+  }
+
+  .layout-mag > section.card:has(> .section-title) > * {
+    grid-column: 1 / -1;
+  }
+
+  .layout-mag > section.card:has(> .section-title)::before {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .layout-mag > section.card:has(> .section-title) > .section-title {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .layout-mag .toc {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+}
+
+/* Wide images bleed past the text edges */
+@media (min-width: 1100px) {
+  .layout-mag > .card > .media--wide {
+    margin-inline: calc(-1 * min(6vw, 6rem));
+    max-width: none;
+  }
+}
+
+/* Magazine bands: like the About page, each main section and its
+   subsections sit on a full-width band, alternating soft pink and
+   the page pink. A band starts at each main section (a card with a
+   .section-title) and runs through the cards after it; the sibling
+   selectors below count how many main sections came before a card.
+   The band color is painted edge to edge with border-image, so it
+   does not change the layout or cause sideways scrolling. */
+.layout-mag {
+  --band: var(--pink-soft);
+  --ink: var(--plum);
+  --accent-ink: var(--wine);
+  --band-rule: rgba(44, 17, 27, 0.3);
+  gap: 0;
+}
+
+.layout-mag > .case-hero,
+.layout-mag > nav.card {
+  margin-bottom: var(--space-6);
+}
+
+.layout-mag > section.card {
+  border-image: conic-gradient(var(--band) 0 0) fill 0 // 0 100vw;
+  padding-block: var(--space-4);
+  margin: 0;
+}
+
+.layout-mag > section.card:has(> .section-title) {
+  border-top: 0;
+  padding-top: var(--section);
+}
+
+/* The last card of each band gets room before the next band starts */
+.layout-mag > section.card:has(+ section.card:has(> .section-title)),
+.layout-mag > section.card:has(+ :not(section.card)) {
+  padding-bottom: var(--section);
+}
+
+/* Band 1 soft pink, 2 page pink, 3 soft pink, 4 page pink, 5 soft pink */
+.layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title),
+.layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card {
+  --band: var(--pink);
+  --ink: var(--plum);
+  --accent-ink: var(--wine);
+  --band-rule: rgba(44, 17, 27, 0.3);
+}
+
+.layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title),
+.layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card {
+  --band: var(--pink-soft);
+  --ink: var(--plum);
+  --accent-ink: var(--wine);
+  --band-rule: rgba(44, 17, 27, 0.3);
+}
+
+.layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title),
+.layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card {
+  --band: var(--pink);
+  --ink: var(--plum);
+  --accent-ink: var(--wine);
+  --band-rule: rgba(44, 17, 27, 0.3);
+}
+
+.layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title),
+.layout-mag > section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card:has(> .section-title) ~ section.card {
+  --band: var(--pink-soft);
+  --ink: var(--plum);
+  --accent-ink: var(--wine);
+  --band-rule: rgba(44, 17, 27, 0.3);
+}
+
+/* Contact sits back on the page pink, clear of the last band */
+.layout-mag > .home-contact-block {
+  margin-top: var(--space-6);
+}
+
+/* Text colors follow the band (both bands use plum and wine) */
+.layout-mag > section.card {
+  color: var(--ink);
+  --color-text: var(--ink);
+  --color-muted: var(--accent-ink);
+  --color-faint: var(--accent-ink);
+  --color-rule: var(--band-rule);
+  --color-border: var(--band-rule);
+}
+
+.layout-mag > section.card :is(.section-title, .label, .body, .screen-caption, .prototype-note) {
+  color: var(--ink);
+}
+
+.layout-mag > section.card :is(.sub-title, .caption),
+.layout-mag > section.card:has(> .section-title)::before {
+  color: var(--accent-ink);
+}
+
+/* ---------- Carousel (comparison sections) ----------
+   A horizontal scroll-snap strip: one slide per comparison pair (or
+   per image for stacked comparisons). js/carousel.js adds the
+   previous/next buttons, counter and dots. */
+.carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.carousel > .carousel__track {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-5);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carousel > .carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel > .carousel__track:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.carousel .carousel__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.carousel__btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel__btn:hover:not(:disabled) {
+  background: var(--color-text);
+  color: var(--color-surface);
+}
+
+.carousel__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.carousel__dots {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.carousel__dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-text);
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel__dot[aria-current="true"] {
+  background: var(--color-text);
+}
+
+.carousel__count {
+  min-width: 3.5em;
+  text-align: center;
+  font-family: var(--label-font);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel > .carousel__track { scroll-behavior: auto; }
+}
+
+/* Two slides in view at once (alternate states). Phones show one. */
+.carousel--two .carousel__slide {
+  flex-basis: calc((100% - var(--space-4)) / 2);
+}
+
+.carousel--two > .carousel__track {
+  gap: var(--space-4);
+}
+
+@media (max-width: 600px) {
+  .carousel--two .carousel__slide {
+    flex-basis: 100%;
+  }
 }
