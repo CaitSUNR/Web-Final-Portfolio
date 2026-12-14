@@ -29,7 +29,7 @@
   <main id="main" class="case-study layout-mag piece-page piece--harriz">
     <section class="case-hero" aria-labelledby="page-title">
       <p class="back-link"><a href="../typography.html">← Typography</a></p>
-      <h1 id="page-title" class="text-block__title text-block__title--page">Harriz</h1>
+      <h1 id="page-title" class="text-block__title text-block__title--page">Ha<span class="title-lig">rr</span>iz</h1>
     </section>
     <nav class="card piece__toc" aria-labelledby="contents-title">
       <h2 id="contents-title" class="section-title">Content</h2>
@@ -265,23 +265,15 @@
     <section class="card" id="exhibition" aria-labelledby="exhibition-title">
       <h2 id="exhibition-title" class="section-title">Exhibition</h2>
       <hr class="rule">
-      <div class="piece__figs piece__figs--wide">
-          <figure class="piece__figure"><img src="../images/work/harriz/exhibition-3.jpg" alt="Gallery wall with HOV and ACME sketches, two Eskerrik Asko posters, large A, I, T and Z prints, playing cards and the Harriz booklet" width="2000" height="1333" loading="lazy"></figure>
-      </div>
-      <div class="piece__figs piece__figs--pair">
-          <figure class="piece__figure"><img src="../images/work/harriz/exhibition-1.jpg" alt="A red gallery wall hung with three rows of large letter prints and the boards they were printed from" width="1163" height="2000" loading="lazy"></figure>
-          <figure class="piece__figure"><img src="../images/work/harriz/exhibition-2.jpg" alt="Close view of printed letters A, M and T on the red wall, with the printing boards above and below" width="1333" height="2000" loading="lazy"></figure>
-      </div>
-      <div class="piece__figs piece__figs--pair">
-          <figure class="piece__figure"><img src="../images/work/harriz/exhibition-4.jpg" alt="Playing cards and the open Harriz booklet pinned to the wall" width="1333" height="2000" loading="lazy"></figure>
-          <figure class="piece__figure"><img src="../images/work/harriz/exhibition-5.jpg" alt="Twelve hand-drawn sketch sheets of HOV, BASQUE, ACME and letter studies" width="1333" height="2000" loading="lazy"></figure>
-      </div>
-      <div class="piece__figs piece__figs--wide">
-          <figure class="piece__figure"><img src="../images/work/harriz/exhibition-6.jpg" alt="Close view of the open Harriz booklet spreads: cover, alphabet, numerals, special characters, and ligatures and accents" width="2000" height="1333" loading="lazy"></figure>
-      </div>
-      <div class="piece__figs piece__figs--pair">
-          <figure class="piece__figure"><img src="../images/work/harriz/exhibition-7.jpg" alt="Two green Eskerrik Asko interview panel posters above a large orange A print" width="1333" height="2000" loading="lazy"></figure>
-          <figure class="piece__figure"><img src="../images/work/harriz/exhibition-8.jpg" alt="Gold Harriz booklets with diamond cutouts and a patterned card in clear holders on a shelf" width="1333" height="2000" loading="lazy"></figure>
+      <div class="exhibit-gallery">
+        <figure class="exhibit-gallery__item exhibit-gallery__item--wide"><img src="../images/work/harriz/exhibition-3.jpg" alt="Gallery wall with HOV and ACME sketches, two Eskerrik Asko posters, large A, I, T and Z prints, playing cards and the Harriz booklet" width="2000" height="1333" loading="lazy"></figure>
+        <figure class="exhibit-gallery__item exhibit-gallery__item--tall"><img src="../images/work/harriz/exhibition-1.jpg" alt="A red gallery wall hung with three rows of large letter prints and the boards they were printed from" width="1163" height="2000" loading="lazy"></figure>
+        <figure class="exhibit-gallery__item exhibit-gallery__item--third"><img src="../images/work/harriz/exhibition-2.jpg" alt="Close view of printed letters A, M and T on the red wall, with the printing boards above and below" width="1333" height="2000" loading="lazy"></figure>
+        <figure class="exhibit-gallery__item exhibit-gallery__item--third"><img src="../images/work/harriz/exhibition-4.jpg" alt="Playing cards and the open Harriz booklet pinned to the wall" width="1333" height="2000" loading="lazy"></figure>
+        <figure class="exhibit-gallery__item exhibit-gallery__item--third"><img src="../images/work/harriz/exhibition-5.jpg" alt="Twelve hand-drawn sketch sheets of HOV, BASQUE, ACME and letter studies" width="1333" height="2000" loading="lazy"></figure>
+        <figure class="exhibit-gallery__item exhibit-gallery__item--third"><img src="../images/work/harriz/exhibition-8.jpg" alt="Gold Harriz booklets with diamond cutouts and a patterned card in clear holders on a shelf" width="1333" height="2000" loading="lazy"></figure>
+        <figure class="exhibit-gallery__item exhibit-gallery__item--tall"><img src="../images/work/harriz/exhibition-7.jpg" alt="Two green Eskerrik Asko interview panel posters above a large orange A print" width="1333" height="2000" loading="lazy"></figure>
+        <figure class="exhibit-gallery__item exhibit-gallery__item--wide"><img src="../images/work/harriz/exhibition-6.jpg" alt="Close view of the open Harriz booklet spreads: cover, alphabet, numerals, special characters, and ligatures and accents" width="2000" height="1333" loading="lazy"></figure>
       </div>
     </section>
     <nav class="piece__pager" aria-label="More work">
@@ -305,6 +297,7 @@
     <p>&copy; 2026 Cait Stratton</p>
   </footer>
   <script src="../js/toc-rail.js" defer></script>
+  <script src="../js/lightbox.js" defer></script>
   <script src="../js/hyphens.js" defer></script>
 </body>
 </html>
