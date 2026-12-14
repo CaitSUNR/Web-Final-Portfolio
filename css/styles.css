@@ -2921,10 +2921,16 @@ html {
 
 .specimen__hero {
   font-size: clamp(4.5rem, 16vw, 11rem);
-  line-height: 1;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
   text-align: center;
   margin-top: var(--space-5) !important;
 }
+
+/* letter-spacing turns ligatures off: the RR pair keeps none so its
+   ligature shows, and a margin after it matches the tighter fit */
+.specimen__lig { letter-spacing: 0; margin-right: -0.04em; }
 
 .specimen__facts {
   display: flex;
@@ -3019,6 +3025,10 @@ html {
 .piece-page .specimen__set,
 .piece-page .specimen__text,
 .piece-page .specimen__hero { margin: 0 !important; }
+/* Even spacing around the big HARRIZ: a little air under the section title,
+   and the facts sit just below it instead of far underneath */
+.piece-page .specimen .specimen__hero { margin-top: var(--space-4) !important; }
+.piece-page .specimen__facts { margin-top: 0; }
 .piece-page .specimen__waterfall { margin-top: 0; }
 .piece-page .specimen .label { margin-top: var(--space-2); }
 
