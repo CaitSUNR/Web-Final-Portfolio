@@ -2792,7 +2792,7 @@ html {
 .detail-letter {
   margin: 0;
   font-family: "Harriz", var(--display);
-  font-size: min(20rem, 40vw);
+  font-size: min(15rem, 30vw);
   line-height: 1;
   color: var(--plum);
   text-align: center;
@@ -2834,12 +2834,20 @@ html {
   color: var(--ink);
 }
 
-/* Harriz: the O/C curvature diagram, drawn as SVG, centred under the
-   46rem paragraph like the star comparison */
+/* Harriz: the O/C curvature diagram, drawn as SVG. The letters take up the
+   left 55% of the drawing (the label and arrow sit to their right), so the
+   figure is placed to put the letters, not the whole drawing, under the
+   centre of the 46rem paragraph */
 .curve-compare {
+  --letters: 0.551; /* letter width (x 8 to 500 of 922) / drawing width */
   width: 100%;
   max-width: 26rem;
-  margin: 0 0 0 max(0px, calc((min(100%, 46rem) - 26rem) / 2));
+  margin: 0 0 0 max(0px, calc(min(100%, 46rem) / 2 - 26rem * var(--letters) / 2));
+}
+
+.curve-compare .curve-compare__switch,
+.curve-compare figcaption {
+  width: calc(100% * var(--letters));
 }
 
 .curve-compare svg { display: block; width: 100%; height: auto; overflow: visible; }
