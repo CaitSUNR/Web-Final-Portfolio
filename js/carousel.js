@@ -1,8 +1,7 @@
 /*
   Carousel for comparison sections. The slides are a horizontal
   scroll-snap strip, so they can be swiped or scrolled with no script.
-  This adds previous/next buttons, a "2 / 4" counter (or "2–3 / 5"
-  when two slides show at once) and dots, and
+  This adds previous/next buttons and dots, and
   labels each slide for screen readers.
 */
 (function () {
@@ -23,9 +22,6 @@
 
     var prev = button('carousel__btn', 'Previous slide', '←');
     var next = button('carousel__btn', 'Next slide', '→');
-    var count = document.createElement('p');
-    count.className = 'carousel__count';
-    count.setAttribute('aria-live', 'polite');
 
     var dots = document.createElement('div');
     dots.className = 'carousel__dots';
@@ -36,7 +32,7 @@
       return d;
     });
 
-    controls.append(prev, dots, count, next);
+    controls.append(prev, dots, next);
     carousel.appendChild(controls);
 
     function button(cls, label, text) {
@@ -82,7 +78,6 @@
       var i = current();
       var shown = perView();
       var lastShown = Math.min(slides.length, i + shown);
-      count.textContent = (shown > 1 ? (i + 1) + '–' + lastShown : (i + 1)) + ' / ' + slides.length;
       prev.disabled = i === 0;
       next.disabled = i >= last();
       // Fill the dots of every slide currently in view
@@ -90,6 +85,15 @@
         if (j >= i && j < lastShown) d.setAttribute('aria-current', 'true');
         else d.removeAttribute('aria-current');
       });
+      fitHeight(i, lastShown);
+    }
+
+    // The strip is as tall as the slides in view, so a short slide
+    // (like a wide diagram) doesn't leave a gap sized for a tall one
+    function fitHeight(first, end) {
+      var h = 0;
+      for (var j = first; j < end; j++) h = Math.max(h, slides[j].offsetHeight);
+      if (h) track.style.height = h + 'px';
     }
 
     prev.addEventListener('click', function () { go(current() - 1); });
@@ -100,6 +104,11 @@
       if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); }
     }, { passive: true });
     window.addEventListener('resize', update);
+    // Slide heights change as images load and the page resizes
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function () { update(); });
+      slides.forEach(function (slide) { ro.observe(slide); });
+    }
     update();
   });
 })();

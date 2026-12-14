@@ -3143,7 +3143,7 @@ html {
 /* ---------- Carousel (comparison sections) ----------
    A horizontal scroll-snap strip: one slide per comparison pair (or
    per image for stacked comparisons). js/carousel.js adds the
-   previous/next buttons, counter and dots. */
+   previous/next buttons and dots. */
 .carousel {
   display: flex;
   flex-direction: column;
@@ -3225,15 +3225,6 @@ html {
 
 .carousel__dot[aria-current="true"] {
   background: var(--color-text);
-}
-
-.carousel__count {
-  min-width: 3.5em;
-  text-align: center;
-  font-family: var(--label-font);
-  font-size: 0.9rem;
-  letter-spacing: 0.08em;
-  color: var(--color-text);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3405,4 +3396,15 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .layout-mag > nav.card { transition: none; }
+}
+
+/* Slides keep their own height; js/carousel.js sizes the strip to the
+   slides in view and eases between heights */
+.carousel > .carousel__track {
+  align-items: flex-start;
+  transition: height 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel > .carousel__track { transition: none; }
 }
